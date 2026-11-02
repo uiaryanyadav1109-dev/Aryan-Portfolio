@@ -169,8 +169,10 @@ export async function submitContactForm(formData) {
     );
   }
 
-  // Read environment endpoints (if configured in .env)
-  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  // Read environment endpoints (with active Web3Forms access key fallback)
+  const web3FormsKey =
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+    "a5e12755-5eae-454e-a2fe-129f76fb98f5";
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
   const customApiUrl = import.meta.env.VITE_CONTACT_API_URL;
 

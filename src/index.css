@@ -9551,3 +9551,782 @@ pre,
     font-size: 0.62rem !important;
   }
 }
+
+
+/* ===================================================================
+   UNIVERSAL DEVICE RESPONSIVENESS SYSTEM (ALL SCREENS & FORM FACTORS)
+   Covers: 320px Foldables • 375px–430px Mobile • 768px–1024px Tablets •
+           1280px–1440px Laptops • 1920px+ Ultra-Wide & 4K Displays
+=================================================================== */
+
+/* 1. Global Viewport & Anti-Horizontal Overflow Guard */
+html,
+body {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  padding-left: env(safe-area-inset-left, 0px) !important;
+  padding-right: env(safe-area-inset-right, 0px) !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+/* Fluid Container Constraint */
+.container {
+  width: min(var(--container-max-width, 1180px), calc(100% - 36px)) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Touch Ergonomics & Clean Tap Highlights on Mobile */
+@media (hover: none) and (pointer: coarse) {
+  * {
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  
+  /* Prevent sticky hover transforms on mobile tap */
+  .hero-social-icon:hover,
+  .cert-card:hover,
+  .project-card:hover,
+  .hackathon-card:hover,
+  .career-card:hover,
+  .footer-link-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ===================================================================
+   TABLETS & MEDIUM SCREENS (641px to 1080px)
+=================================================================== */
+@media (max-width: 1080px) {
+  .hero-container {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    text-align: center !important;
+  }
+
+  .hero-content {
+    max-width: 680px !important;
+    margin: 0 auto !important;
+  }
+
+  .hero-buttons {
+    justify-content: center !important;
+  }
+
+  .hero-social-row {
+    justify-content: center !important;
+  }
+
+  .hero-image-wrapper {
+    margin: 20px auto 0 !important;
+  }
+
+  .github-dashboard {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .resume-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+/* ===================================================================
+   MOBILE PHONES & SMALL SCREENS (320px to 640px)
+=================================================================== */
+@media (max-width: 640px) {
+  /* Fluid Section Padding */
+  .section {
+    padding: 60px 0 !important;
+  }
+
+  .container {
+    width: calc(100% - 28px) !important;
+  }
+
+  /* Section Titles */
+  .section-title {
+    margin-bottom: 32px !important;
+  }
+
+  .section-title h2 {
+    font-size: clamp(1.75rem, 6.8vw, 2.3rem) !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 10px !important;
+  }
+
+  .section-title p {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+    padding: 0 4px !important;
+  }
+
+  .section-title > span {
+    font-size: 0.68rem !important;
+    padding: 5px 12px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: auto !important;
+    padding: 100px 0 50px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 8vw, 2.85rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  .hero-role-subtitle {
+    font-size: 0.76rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-role {
+    font-size: clamp(0.95rem, 4vw, 1.2rem) !important;
+    min-height: 34px !important;
+    margin-top: 10px !important;
+  }
+
+  .hero-description {
+    font-size: 0.88rem !important;
+    line-height: 1.65 !important;
+    margin-top: 14px !important;
+    padding: 0 2px !important;
+  }
+
+  .hero-buttons {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin-top: 22px !important;
+  }
+
+  .hero-buttons .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .hero-social-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 24px !important;
+    padding-top: 16px !important;
+  }
+
+  .hero-social-links {
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  .hero-social-icon {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  /* Hero Profile Photo & Floating Badges Sizing */
+  .hero-image-wrapper {
+    width: 100% !important;
+    max-width: 270px !important;
+    height: 270px !important;
+    margin: 16px auto !important;
+  }
+
+  .hero-image {
+    width: 210px !important;
+    height: 210px !important;
+  }
+
+  .hero-image-wrapper::before {
+    width: 240px !important;
+    height: 240px !important;
+  }
+
+  .hero-image-wrapper::after {
+    width: 265px !important;
+    height: 265px !important;
+  }
+
+  .hero-image-glow {
+    width: 250px !important;
+    height: 250px !important;
+  }
+
+  .hero-floating-chip {
+    padding: 5px 11px !important;
+    font-size: 0.68rem !important;
+    gap: 5px !important;
+  }
+
+  .chip-ai {
+    top: 6px !important;
+    left: -4px !important;
+  }
+
+  .chip-dev {
+    top: 48% !important;
+    right: -8px !important;
+  }
+
+  .chip-iot {
+    bottom: 8px !important;
+    left: -2px !important;
+  }
+
+  .hero-scroll {
+    display: none !important;
+  }
+
+  /* Navbar Mobile Sizing */
+  .navbar-container {
+    width: calc(100% - 20px) !important;
+    min-height: 52px !important;
+    padding: 0 14px !important;
+  }
+
+  .logo {
+    font-size: 1.18rem !important;
+  }
+
+  .navbar-actions {
+    gap: 6px !important;
+  }
+
+  .cmd-k-nav-trigger,
+  .theme-toggle,
+  .rain-toggle-btn,
+  .mobile-menu-button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  .cmd-k-nav-trigger svg,
+  .theme-toggle svg,
+  .rain-toggle-btn svg,
+  .mobile-menu-button svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .nav-links.active {
+    top: 64px !important;
+    left: 14px !important;
+    right: 14px !important;
+    padding: 16px !important;
+    gap: 8px !important;
+    border-radius: 16px !important;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem !important;
+    padding: 9px 14px !important;
+  }
+
+  /* Career Snapshot Section */
+  .career-pipeline-card {
+    padding: 24px 16px !important;
+    margin-bottom: 24px !important;
+    border-radius: 16px !important;
+  }
+
+  .career-focus {
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .career-focus-item {
+    font-size: 0.74rem !important;
+    padding: 6px 14px !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .career-focus-line {
+    width: 2px !important;
+    height: 12px !important;
+    flex: none !important;
+  }
+
+  .career-connector {
+    margin: 10px 0 !important;
+  }
+
+  .career-product {
+    padding: 18px 14px !important;
+    width: 100% !important;
+  }
+
+  .career-product h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .career-product p {
+    font-size: 0.84rem !important;
+  }
+
+  .career-card {
+    padding: 16px 18px !important;
+    min-height: auto !important;
+    gap: 12px !important;
+  }
+
+  .career-card-icon {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  /* About Section */
+  .about-content h3 {
+    font-size: 1.6rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .about-content p {
+    font-size: 0.9rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .about-interests {
+    margin-top: 18px !important;
+    padding-top: 16px !important;
+  }
+
+  .interest-chips {
+    gap: 7px !important;
+  }
+
+  .interest-chip {
+    padding: 5px 11px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Skills Section */
+  .skills-search-wrapper {
+    padding: 8px 14px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+  }
+
+  .skills-search-input {
+    font-size: 0.88rem !important;
+  }
+
+  .project-filters {
+    gap: 6px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .filter-btn {
+    padding: 6px 12px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .skill-card {
+    padding: 20px 16px !important;
+  }
+
+  .skill-card h3 {
+    font-size: 1.1rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .skill-tags {
+    gap: 6px !important;
+  }
+
+  .skill-tag {
+    padding: 5px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Projects Section */
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .project-card {
+    padding: 22px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .project-card h3 {
+    font-size: 1.2rem !important;
+  }
+
+  .project-card p {
+    font-size: 0.86rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .project-links {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .project-links .btn {
+    flex: 1 1 auto !important;
+    min-width: 120px !important;
+    justify-content: center !important;
+  }
+
+  /* Project Quick View Modal */
+  .project-modal-backdrop {
+    padding: 14px !important;
+  }
+
+  .project-modal-dialog {
+    max-width: 100% !important;
+    max-height: 88vh !important;
+    padding: 22px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .project-modal-title {
+    font-size: 1.3rem !important;
+  }
+
+  /* Hackathons Section */
+  .hackathons-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .hackathon-card {
+    padding: 22px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .hackathon-card h3 {
+    font-size: 1.2rem !important;
+  }
+
+  .hackathon-desc {
+    font-size: 0.86rem !important;
+  }
+
+  /* Certifications Section */
+  .certifications-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .cert-card {
+    padding: 22px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .cert-title {
+    font-size: 1.15rem !important;
+  }
+
+  .cert-description {
+    font-size: 0.85rem !important;
+  }
+
+  .cert-card-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .cert-action-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .cert-id-text {
+    text-align: center !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* GitHub & LeetCode Section */
+  .github-profile-header {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  .github-avatar-wrap {
+    margin: 0 auto !important;
+  }
+
+  .github-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .github-stats-grid .stat-box {
+    padding: 10px 8px !important;
+  }
+
+  .github-stats-grid .stat-box strong {
+    font-size: 1.25rem !important;
+  }
+
+  .github-stats-grid .stat-box span {
+    font-size: 0.65rem !important;
+  }
+
+  .heatmap-scroll {
+    padding: 14px 10px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .heatmap-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .leetcode-dashboard {
+    padding: 22px 16px !important;
+    border-radius: 16px !important;
+    gap: 20px !important;
+  }
+
+  .leetcode-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  .leetcode-profile {
+    gap: 12px !important;
+  }
+
+  .leetcode-cta-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .leetcode-bottom-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+
+  .leetcode-topics-section {
+    padding: 16px 14px !important;
+  }
+
+  .topics-grid {
+    gap: 6px !important;
+  }
+
+  .topic-chip {
+    padding: 5px 10px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Resume Section */
+  .resume-summary-card,
+  .resume-box {
+    padding: 22px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .resume-buttons {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .resume-buttons .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Contact Section */
+  .contact-info h3 {
+    font-size: 1.7rem !important;
+  }
+
+  .contact-info p {
+    font-size: 0.9rem !important;
+  }
+
+  .contact-location-card,
+  .contact-method-card {
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .contact-form {
+    padding: 24px 16px !important;
+    border-radius: 16px !important;
+    gap: 16px !important;
+  }
+
+  /* Prevent automatic Safari zoom on mobile inputs */
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px !important;
+    padding: 12px 14px !important;
+  }
+
+  .contact-submit-btn {
+    width: 100% !important;
+    min-height: 48px !important;
+  }
+
+  /* Footer Section */
+  .footer {
+    padding: 40px 0 32px !important;
+  }
+
+  .footer-container {
+    gap: 18px !important;
+  }
+
+  .footer-copyright {
+    font-size: 0.82rem !important;
+  }
+
+  .footer-tagline {
+    font-size: 0.68rem !important;
+  }
+
+  /* Floating Back to Top Button */
+  .back-to-top {
+    bottom: 18px !important;
+    right: 14px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Command Palette on Mobile */
+  .cmd-palette-backdrop {
+    padding: 12px !important;
+  }
+
+  .cmd-palette-dialog {
+    width: 100% !important;
+    max-height: 84vh !important;
+    border-radius: 16px !important;
+  }
+
+  .cmd-palette-input {
+    font-size: 16px !important;
+  }
+
+  /* Loading Screen on Mobile */
+  .universe-loading-screen {
+    padding: 16px !important;
+  }
+
+  .universe-stage-card {
+    width: min(420px, 94vw) !important;
+    padding: 24px 16px 20px !important;
+    gap: 13px !important;
+  }
+
+  .universe-orbital-stage {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .universe-name {
+    font-size: 1.25rem !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .universe-tagline {
+    font-size: 0.68rem !important;
+  }
+
+  .universe-status-line {
+    font-size: 0.72rem !important;
+    padding: 4px 10px !important;
+  }
+
+  .universe-telemetry-box {
+    padding: 10px 12px !important;
+    font-size: 0.66rem !important;
+  }
+}
+
+/* ===================================================================
+   ULTRA-COMPACT SCREENS & FOLDABLES (width <= 360px)
+=================================================================== */
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 1.85rem !important;
+  }
+
+  .hero-image-wrapper {
+    max-width: 230px !important;
+    height: 230px !important;
+  }
+
+  .hero-image {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .hero-floating-chip {
+    display: none !important; /* Hide floating satellites on ultra-narrow screens to prevent any clipping */
+  }
+
+  .navbar-container {
+    padding: 0 10px !important;
+  }
+
+  .logo {
+    font-size: 1.05rem !important;
+  }
+
+  .cmd-k-nav-trigger {
+    display: none !important; /* Free up navbar space for essential menu & theme controls */
+  }
+
+  .universe-stage-card {
+    padding: 20px 12px 16px !important;
+  }
+
+  .universe-orbital-stage {
+    width: 105px !important;
+    height: 105px !important;
+  }
+}
+
+/* ===================================================================
+   ULTRA-WIDE & 4K MONITORS (min-width: 1920px)
+=================================================================== */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1340px !important;
+  }
+
+  .hero h1 {
+    font-size: 4.8rem !important;
+  }
+
+  .section {
+    padding: 100px 0 !important;
+  }
+}

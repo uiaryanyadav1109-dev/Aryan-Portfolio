@@ -167,10 +167,13 @@ function App() {
 
   const pathname = currentPath;
 
-  const normalizedPath = pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
-  const isHomePage = normalizedPath === "/";
-  const isResumePath = pathname.startsWith("/resume/");
-  const isCertificatePath = pathname.startsWith("/certificates/");
+  const normalizedPath = pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "").toLowerCase() || "/";
+  const isHomePage =
+    normalizedPath === "/" ||
+    normalizedPath === "/aryan-portfolio" ||
+    normalizedPath.endsWith("/aryan-portfolio");
+  const isResumePath = pathname.includes("/resume/");
+  const isCertificatePath = pathname.includes("/certificates/");
 
   const isNotFound = !isHomePage && !isResumePath && !isCertificatePath;
 

@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Sun, Moon, Search, CloudRain, CloudOff } from "lucide-react";
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 
-const NAV_SECTIONS = [
+const NAV_LINKS = [
+  { id: "projects", label: "Work" },
+  { id: "notes", label: "Notes" },
   { id: "about", label: "About" },
-  { id: "career", label: "Career" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "hackathons", label: "Hackathons" },
-  { id: "certifications", label: "Certifications" },
-  { id: "github", label: "GitHub" },
-  { id: "leetcode", label: "LeetCode" },
+  { id: "lab", label: "Lab" },
+  { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -18,81 +15,17 @@ function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      return savedTheme === "dark";
-    }
-    return true;
-  });
-
-  const [rainIntensity, setRainIntensity] = useState(() => {
-    if (typeof window === "undefined") return "subtle";
-    const saved = localStorage.getItem("aryan_portfolio_rain_mode");
-    if (saved && ["off", "subtle", "normal", "heavy"].includes(saved)) {
-      return saved;
-    }
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return prefersReduced ? "off" : "subtle";
-  });
-
-  useEffect(() => {
-    const handleRainChange = (e) => {
-      const mode = e.detail?.mode;
-      if (mode) setRainIntensity(mode);
-    };
-    window.addEventListener("set-rain-intensity", handleRainChange);
-    return () => window.removeEventListener("set-rain-intensity", handleRainChange);
-  }, []);
-
-  const cycleRain = () => {
-    const order = ["subtle", "normal", "heavy", "off"];
-    const currentIndex = order.indexOf(rainIntensity);
-    const nextMode = order[(currentIndex + 1) % order.length];
-    setRainIntensity(nextMode);
-    localStorage.setItem("aryan_portfolio_rain_mode", nextMode);
-    window.dispatchEvent(
-      new CustomEvent("set-rain-intensity", { detail: { mode: nextMode } })
-    );
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      darkMode ? "dark" : "light"
-    );
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
-
-  // Synchronize with external theme toggle triggers (e.g. Command Palette)
-  useEffect(() => {
-    const handleToggle = () => setDarkMode((prev) => !prev);
-    window.addEventListener("toggle-theme", handleToggle);
-    return () => window.removeEventListener("toggle-theme", handleToggle);
-  }, []);
-
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
 
-      // Scroll Spy logic to detect visible section
-      const allSections = ["home", ...NAV_SECTIONS.map((s) => s.id)];
-      const scrollPos = window.scrollY + 180;
+      const sections = ["home", ...NAV_LINKS.map((link) => link.id)];
+      const scrollPos = window.scrollY + 160;
 
-      for (let i = allSections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(allSections[i]);
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(allSections[i]);
+          setActiveSection(sections[i]);
           break;
         }
       }
@@ -100,106 +33,135 @@ function Navbar() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
+  // Prevent scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
-  const handleOpenCmd = () => {
-    window.dispatchEvent(new CustomEvent("open-command-palette"));
+  const handleLinkClick = (targetId) => {
+    setIsOpen(false);
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
-    <nav className={`navbar ${isScrolled ? "scrolled" : ""}`}>
-      <div className="navbar-container">
+    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
+      <div className="header-container">
+        {/* LOGO / BRAND MONOGRAM */}
         <a
           href="#home"
-          className="logo"
-          onClick={handleLinkClick}
+          className="brand-logo"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          aria-label="Aryan Yadav - Homepage"
         >
-          Aryan<span>.dev</span>
+          <span className="brand-mark">AY</span>
+          <span className="brand-separator">/</span>
+          <span className="brand-title">ARYAN YADAV</span>
+          <span className="brand-status-dot" title="Available for projects & learning" />
         </a>
 
-        <div className={`nav-links ${isOpen ? "active" : ""}`}>
-          {NAV_SECTIONS.map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              onClick={handleLinkClick}
-              className={activeSection === section.id ? "active" : ""}
-            >
-              {section.label}
-            </a>
-          ))}
-        </div>
+        {/* DESKTOP NAVIGATION */}
+        <nav className="desktop-nav" aria-label="Main Navigation">
+          <ul className="nav-list">
+            {NAV_LINKS.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  className={`nav-link ${activeSection === link.id ? "is-active" : ""}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.id);
+                  }}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <div className="navbar-actions">
-          {/* COMMAND PALETTE TRIGGER */}
-          <button
-            type="button"
-            className="cmd-k-nav-trigger"
-            onClick={handleOpenCmd}
-            title="Search & Quick Actions (Ctrl+K or ⌘K)"
-            aria-label="Open Search & Quick Actions"
+        {/* HEADER ACTIONS: RESUME BUTTON */}
+        <div className="header-actions">
+          <a
+            href="/resume/Aryan_Yadav_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="resume-pill-btn"
           >
-            <Search size={18} />
-          </button>
-
-          {/* THEME TOGGLE */}
-          <button
-            className="theme-toggle"
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label={
-              darkMode
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-            }
-            title={
-              darkMode
-                ? "Light Mode"
-                : "Dark Mode"
-            }
-          >
-            {darkMode ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-
-          {/* RAIN ATMOSPHERE TOGGLE */}
-          <button
-            type="button"
-            className={`rain-toggle-btn ${rainIntensity !== "off" ? "active" : ""}`}
-            onClick={cycleRain}
-            title={`Rain Atmosphere: ${rainIntensity.charAt(0).toUpperCase() + rainIntensity.slice(1)} (Click to switch)`}
-            aria-label={`Rain Atmosphere: ${rainIntensity}. Click to cycle mode.`}
-          >
-            {rainIntensity === "off" ? (
-              <CloudOff size={18} />
-            ) : (
-              <CloudRain size={18} />
-            )}
-            <span className={`rain-indicator-dot rain-dot-${rainIntensity}`} />
-          </button>
+            <span>Resume</span>
+            <ArrowUpRight size={14} className="resume-pill-icon" />
+          </a>
 
           {/* MOBILE MENU TOGGLE */}
           <button
-            className="mobile-menu-button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={
-              isOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
-            }
+            type="button"
+            className="mobile-nav-toggle"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
-            {isOpen ? <X size={26} /> : <Menu size={26} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
-    </nav>
+
+      {/* MOBILE DRAWER */}
+      <div className={`mobile-nav-drawer ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
+        <div className="mobile-drawer-inner">
+          <div className="mobile-drawer-eyebrow">NAVIGATION</div>
+          <ul className="mobile-nav-list">
+            {NAV_LINKS.map((link, idx) => (
+              <li key={link.id} style={{ animationDelay: `${idx * 40}ms` }}>
+                <a
+                  href={`#${link.id}`}
+                  className={`mobile-nav-link ${activeSection === link.id ? "is-active" : ""}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.id);
+                  }}
+                >
+                  <span className="mobile-nav-index">0{idx + 1}</span>
+                  <span className="mobile-nav-title">{link.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mobile-drawer-footer">
+            <a
+              href="/resume/Aryan_Yadav_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-lime-outline btn-block"
+              onClick={() => setIsOpen(false)}
+            >
+              <FileText size={16} />
+              <span>View Full Resume (PDF)</span>
+            </a>
+
+            <div className="mobile-drawer-meta">
+              <span>Aryan Yadav • B.Tech CST</span>
+              <span className="text-muted">Kolkata, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }
 

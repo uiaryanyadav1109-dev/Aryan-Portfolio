@@ -1,180 +1,159 @@
-import { useEffect, useState } from "react";
-import { Home, ArrowLeft, Layers, Terminal, AlertCircle } from "lucide-react";
-import RainBackground from "./RainBackground";
+import { useEffect, useState, useRef } from "react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
+/**
+ * ARYAN — FINAL REFINED 404 PAGE
+ * Clean, minimal, and personal editorial 404 experience.
+ *
+ * Content strictly limited to:
+ * - 404 (with Aryan's real personal portrait)
+ * - PAGE NOT FOUND
+ * - Lost somewhere?
+ * - Back to Home
+ * - Explore Projects
+ * - ARYAN YADAV (footer)
+ */
 export default function NotFound({ onNavigate }) {
-  const [currentPath, setCurrentPath] = useState("/");
-  const [copiedDebug, setCopiedDebug] = useState(false);
+  const [portraitLoaded, setPortraitLoaded] = useState(false);
+  const lockupRef = useRef(null);
+  const animFrameRef = useRef(null);
 
-  // Read current URL path and update document title
+  // Set document title cleanly and restore previous title on unmount
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setCurrentPath(window.location.pathname || "/unknown");
-      const previousTitle = document.title;
-      document.title = "404 — Page Not Found | Aryan Yadav";
-
+      const prevTitle = document.title;
+      document.title = "404 // Lost Somewhere? — Aryan Yadav";
       return () => {
-        document.title = previousTitle;
+        document.title = prevTitle;
       };
     }
   }, []);
 
-  // Universal navigation helper
-  const handleNavigate = (targetPath) => {
+  // Subtle mouse-based parallax on desktop without triggering React re-renders
+  useEffect(() => {
+    const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch || prefersReducedMotion) return;
+
+    const handleMouseMove = (e) => {
+      if (animFrameRef.current) return;
+
+      animFrameRef.current = requestAnimationFrame(() => {
+        if (lockupRef.current) {
+          const x = (e.clientX / window.innerWidth - 0.5) * 14;
+          const y = (e.clientY / window.innerHeight - 0.5) * -14;
+          lockupRef.current.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
+        }
+        animFrameRef.current = null;
+      });
+    };
+
+    const handleMouseLeave = () => {
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
+      if (lockupRef.current) {
+        lockupRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+      }
+    };
+  }, []);
+
+  // Safe navigation handler supporting both root and subpath GitHub Pages
+  const handleGo = (target) => {
+    const isGhPages = window.location.pathname.startsWith("/aryan-portfolio");
+    const basePath = isGhPages ? "/aryan-portfolio" : "";
+    let destination = target;
+
+    if (target === "/") {
+      destination = basePath || "/";
+    } else if (target.startsWith("#")) {
+      destination = `${basePath}/${target}`;
+    }
+
     if (onNavigate) {
-      onNavigate(targetPath);
+      onNavigate(destination);
       return;
     }
-
-    if (typeof window !== "undefined") {
-      window.history.pushState({}, "", targetPath);
-      window.dispatchEvent(new Event("popstate"));
-      window.dispatchEvent(
-        new CustomEvent("navigate-to", { detail: { path: targetPath } })
-      );
-    }
+    window.location.href = destination;
   };
 
-  // Smart Go Back handler
-  const handleGoBack = () => {
-    if (typeof window !== "undefined") {
-      if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
-        window.history.back();
-      } else {
-        handleNavigate("/");
-      }
-    }
-  };
-
-  // Copy debug info shortcut
-  const handleCopyDebug = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(
-        `Error 404: Page Not Found\nPath: ${currentPath}\nTimestamp: ${new Date().toISOString()}\nHost: ${window.location.host}`
-      );
-      setCopiedDebug(true);
-      setTimeout(() => setCopiedDebug(false), 2200);
-    }
-  };
+  // Resolved path to Aryan's personal portrait from project assets
+  const portraitPath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/images/developer.png"
+      : "/images/developer.png";
 
   return (
-    <main className="not-found-screen" role="main">
-      {/* Ambient background rain and subtle lighting */}
-      <RainBackground intensity="subtle" />
-      <div className="not-found-ambient-glow" aria-hidden="true" />
-      <div className="not-found-grid-mesh" aria-hidden="true" />
+    <div className="notfound-clean-viewport" role="main">
+      {/* CENTERED EDITORIAL COMPOSITION */}
+      <div className="notfound-clean-stage">
+        {/* HUGE 404 TYPOGRAPHY INTEGRATED WITH ANIMATED PORTRAIT */}
+        <div ref={lockupRef} className="notfound-visual-lockup">
+          <span className="notfound-num-digit">4</span>
 
-      <div className="not-found-container">
-        {/* Status Telemetry Pill */}
-        <div className="not-found-status-badge">
-          <span className="status-ping-dot" />
-          <span className="status-text">SYSTEM STATUS: PAGE NOT FOUND</span>
-        </div>
-
-        {/* Giant Metallic Rose-Gold 404 Display */}
-        <div className="not-found-hero-code" aria-hidden="true">
-          <span className="code-digit">4</span>
-          <span className="code-digit code-digit-glow">0</span>
-          <span className="code-digit">4</span>
-          <div className="code-radial-reflection" />
-        </div>
-
-        {/* Primary Headings & Narrative */}
-        <div className="not-found-header">
-          <h1 className="not-found-title">
-            404 <span className="title-sep">—</span> PAGE NOT FOUND
-          </h1>
-          <p className="not-found-quote">
-            "Looks like you've wandered into an unknown part of my universe."
-          </p>
-          <p className="not-found-explanation">
-            The page you're looking for doesn't exist, may have been moved, or is temporarily unavailable.
-          </p>
-        </div>
-
-        {/* Developer Terminal Route Inspection Element */}
-        <div className="not-found-terminal" role="region" aria-label="Route diagnostic terminal">
-          <div className="terminal-topbar">
-            <div className="terminal-dots" aria-hidden="true">
-              <span className="t-dot t-dot-red" />
-              <span className="t-dot t-dot-yellow" />
-              <span className="t-dot t-dot-green" />
+          {/* ARYAN'S PERSONAL ANIMATED PORTRAIT (EXACTLY ONCE) */}
+          <div className="notfound-portrait-orb" data-cursor="ARYAN">
+            <div className={`portrait-mask-container ${portraitLoaded ? "is-loaded" : ""}`}>
+              <img
+                src={portraitPath}
+                alt="Aryan Yadav"
+                className="portrait-photo"
+                onLoad={() => setPortraitLoaded(true)}
+                loading="eager"
+              />
             </div>
-            <div className="terminal-title">
-              <Terminal size={13} className="terminal-icon" />
-              <span>route_debugger.sh — 80x24</span>
-            </div>
-            <button
-              type="button"
-              className="terminal-copy-btn"
-              onClick={handleCopyDebug}
-              title="Copy diagnostic report"
-            >
-              {copiedDebug ? "COPIED!" : "COPY LOG"}
-            </button>
           </div>
 
-          <div className="terminal-body">
-            <div className="terminal-line text-muted">
-              <span className="t-prompt">$</span> agy route:verify --target="{currentPath}"
-            </div>
-            <div className="terminal-line text-info">
-              <span className="t-arrow">&gt;</span> initializing navigation protocol...
-            </div>
-            <div className="terminal-line text-info">
-              <span className="t-arrow">&gt;</span> searching requested route: <strong className="t-highlight">"{currentPath}"</strong>
-            </div>
-            <div className="terminal-line text-error">
-              <span className="t-badge">ERROR 404:</span> RESOURCE NOT FOUND IN MANIFEST
-            </div>
-            <div className="terminal-line text-success">
-              <span className="t-arrow">&gt;</span> redirect destination: <span className="t-resolved">HOME (/)</span>
-            </div>
-            <div className="terminal-line terminal-cursor-line">
-              <span className="t-prompt">$</span> awaiting user command<span className="t-cursor">_</span>
-            </div>
-          </div>
+          <span className="notfound-num-digit">4</span>
         </div>
 
-        {/* Interactive Action Buttons */}
-        <div className="not-found-actions">
+        {/* REFINED EDITORIAL METADATA & HEADLINE */}
+        <div className="notfound-copy-block">
+          <div className="notfound-meta-eyebrow">PAGE NOT FOUND</div>
+          <h1 className="notfound-clean-title">Lost somewhere?</h1>
+        </div>
+
+        {/* TWO FUNCTIONAL ACTION BUTTONS */}
+        <div className="notfound-clean-actions">
           <button
             type="button"
-            className="btn-404 btn-404-primary"
-            onClick={() => handleNavigate("/")}
-            title="Navigate to portfolio homepage"
+            className="btn btn-lime magnetic-target"
+            onClick={() => handleGo("/")}
+            data-cursor="HOME"
           >
-            <Home size={17} />
+            <ArrowLeft size={15} />
             <span>Back to Home</span>
           </button>
 
           <button
             type="button"
-            className="btn-404 btn-404-secondary"
-            onClick={handleGoBack}
-            title="Return to previous page in browser history"
+            className="btn btn-outline magnetic-target"
+            onClick={() => handleGo("#projects")}
+            data-cursor="PROJECTS"
           >
-            <ArrowLeft size={17} />
-            <span>Go Back</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn-404 btn-404-secondary btn-404-projects"
-            onClick={() => handleNavigate("/#projects")}
-            title="Explore featured development projects"
-          >
-            <Layers size={17} />
             <span>Explore Projects</span>
+            <ArrowUpRight size={14} className="btn-icon-subtle" />
           </button>
-        </div>
-
-        {/* Minimal Footer Signature */}
-        <div className="not-found-footer-hint">
-          <AlertCircle size={13} className="hint-icon" />
-          <span>If you believe this route is broken, please feel free to reach out via the Contact section.</span>
         </div>
       </div>
-    </main>
+
+      {/* MINIMAL FOOTER ONLY */}
+      <footer className="notfound-minimal-footer">
+        <span>ARYAN YADAV</span>
+      </footer>
+    </div>
   );
 }

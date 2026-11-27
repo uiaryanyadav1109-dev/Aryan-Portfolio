@@ -1,137 +1,104 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowDown,
-  Sparkles,
-  Award,
-  FileText,
-  Mail,
-  Code2,
-  Cpu,
-} from "lucide-react";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-const roles = [
-  "Aspiring AI/ML Engineer",
-  "Full-Stack Developer",
-  "Generative AI Enthusiast",
-  "Rapid Hackathon Builder",
-  "Hardware & IoT Explorer",
-];
-
+/**
+ * ARYAN YADAV — PERSONAL HERO SECTION
+ * Authentic, grounded editorial introduction featuring
+ * Aryan's actual personal portrait, genuine academic background,
+ * verified hackathon achievements, and clean action links.
+ */
 function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  const handleImageMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -(y * 12), y: x * 12 });
-  };
-
-  const handleImageMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
-
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        const nextText = currentRole.substring(0, text.length + 1);
-        setText(nextText);
-
-        if (nextText === currentRole) {
-          setTimeout(() => {
-            setIsDeleting(true);
-          }, 1400);
-        }
-      } else {
-        const nextText = currentRole.substring(0, text.length - 1);
-        setText(nextText);
-
-        if (nextText === "") {
-          setIsDeleting(false);
-          setRoleIndex((prevIndex) => (prevIndex + 1) % roles.length);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, roleIndex]);
+  const portraitPath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/images/developer.png"
+      : "/images/developer.png";
 
   return (
-    <section id="home" className="hero">
-      <div className="container hero-container">
-        {/* LEFT SIDE */}
-        <div className="hero-content fade-up">
-
-          <h1>
-            Hi, I'm <span className="gradient-text">Aryan Yadav.</span>
-          </h1>
-
-          <div className="hero-role-wrapper">
-            <div className="hero-role-subtitle">
-              Aspiring AI/ML Engineer • Full-Stack Developer • Generative AI Enthusiast
+    <section id="home" className="hero-editorial-section">
+      <div className="container hero-editorial-grid">
+        {/* LEFT COLUMN: AUTHENTIC PERSONAL INTRODUCTION */}
+        <div className="hero-editorial-left">
+          <div className="hero-meta-status-row">
+            <div className="hero-location-tag">
+              <MapPin size={13} className="hero-tag-icon" />
+              <span>Kolkata, India • JIS College of Engineering</span>
             </div>
-            <div className="hero-role">
-              Specializing in <span className="gradient-text">{text}</span>
-              <span className="cursor">|</span>
+
+            <div className="hero-availability-tag">
+              <span className="availability-pulse-dot" />
+              <span>Open to Software Engineering &amp; AI Internships</span>
             </div>
           </div>
 
-          <p className="hero-description">
-            I'm a Computer Science student passionate about AI, full-stack
-            development, and building technology that solves real-world
-            problems. Through projects and hackathons, I explore new ideas,
-            develop practical solutions, and continuously strengthen my
-            engineering skills.
+          <h1 className="hero-headline">
+            Aryan Yadav.
+            <span className="hero-headline-sub">
+              Building practical software, systems telemetry, &amp; applied AI.
+            </span>
+          </h1>
+
+          <p className="hero-sublead">
+            I am a Computer Science &amp; Technology undergraduate who enjoys
+            understanding how software works from the ground up. I build
+            practical tools — from campus facility reporting platforms and
+            infrastructure monitoring agents to clinical AI workflows and
+            cadastral GIS geometry engines.
           </p>
 
-          {/* 4 PRIMARY CALL-TO-ACTION BUTTONS */}
-          <div className="hero-buttons">
-            <a href="#projects" className="btn btn-primary">
-              <Sparkles size={17} />
-              View Projects
-            </a>
+          {/* AUTHENTIC HIGHLIGHTS */}
+          <ul className="hero-highlights-list">
+            <li>
+              <span className="highlight-bullet">•</span>
+              <span>
+                <strong>Smart India Hackathon (SIH) Top 11 Finalist</strong> —
+                Scored 92/100 nationally with NLAMS AI.
+              </span>
+            </li>
+            <li>
+              <span className="highlight-bullet">•</span>
+              <span>
+                <strong>Full-Stack &amp; Systems</strong> — Python, FastAPI, React,
+                Node.js, PostgreSQL, Docker.
+              </span>
+            </li>
+            <li>
+              <span className="highlight-bullet">•</span>
+              <span>
+                <strong>Applied AI &amp; LLM Workflows</strong> — Contextual
+                reasoning, RAG indexing, and conversational safety bounds.
+              </span>
+            </li>
+          </ul>
 
-            <a href="#certifications" className="btn btn-secondary">
-              <Award size={17} />
-              Explore Certifications
+          {/* ACTION BUTTONS & LINKS */}
+          <div className="hero-action-cluster">
+            <a href="#projects" className="btn btn-lime">
+              <span>View Projects</span>
+              <ArrowDown size={14} className="action-arrow-down" />
             </a>
 
             <a
               href="/resume/Aryan_Yadav_Resume.pdf"
-              download="Aryan_Yadav_Resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="btn btn-secondary"
+              download="Aryan_Yadav_Resume.pdf"
+              className="btn btn-outline"
+              title="Download Aryan Yadav's Resume (PDF)"
             >
-              <FileText size={17} />
-              Download Resume
+              <FileText size={14} />
+              <span>Download Resume</span>
+              <ArrowUpRight size={13} className="btn-icon-subtle" />
             </a>
 
-            <a href="#contact" className="btn btn-secondary">
-              <Mail size={17} />
-              Contact Me
-            </a>
-          </div>
-
-          {/* SOCIAL LINKS ROW */}
-          <div className="hero-social-row">
-            <span className="hero-social-label">Connect:</span>
-            <div className="hero-social-links">
+            <div className="hero-social-strip">
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
                 target="_blank"
                 rel="noreferrer"
-                className="hero-social-icon"
-                title="GitHub Profile"
-                aria-label="GitHub Profile"
+                className="social-icon-btn"
+                aria-label="GitHub Profile (@uiaryanyadav1109-dev)"
+                title="GitHub Profile (@uiaryanyadav1109-dev)"
               >
                 <FaGithub size={17} />
               </a>
@@ -140,83 +107,39 @@ function Hero() {
                 href="https://www.linkedin.com/in/aryan-yadav-dev01/"
                 target="_blank"
                 rel="noreferrer"
-                className="hero-social-icon"
-                title="LinkedIn Profile"
+                className="social-icon-btn"
                 aria-label="LinkedIn Profile"
+                title="LinkedIn Profile"
               >
                 <FaLinkedin size={17} />
-              </a>
-
-              <a
-                href="https://www.instagram.com/itz.aryxn._.01/"
-                target="_blank"
-                rel="noreferrer"
-                className="hero-social-icon"
-                title="Instagram Profile"
-                aria-label="Instagram Profile"
-              >
-                <FaInstagram size={17} />
-              </a>
-
-              <a
-                href="https://leetcode.com/u/aryanyadav_11/"
-                target="_blank"
-                rel="noreferrer"
-                className="hero-social-icon"
-                title="LeetCode Profile"
-                aria-label="LeetCode Profile"
-              >
-                <Code2 size={17} />
               </a>
             </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE — PHOTO WITH 3D TILT & FLOATING BADGES */}
-        <div
-          className="hero-image-wrapper"
-          onMouseMove={handleImageMouseMove}
-          onMouseLeave={handleImageMouseLeave}
-          style={{
-            transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-            transition:
-              tilt.x === 0 && tilt.y === 0
-                ? "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
-                : "transform 0.1s ease-out",
-          }}
-        >
-          <div className="hero-image-glow"></div>
+        {/* RIGHT COLUMN: ARYAN'S ACTUAL PERSONAL PORTRAIT */}
+        <div className="hero-editorial-right">
+          <div className="hero-portrait-card">
+            <div className="hero-portrait-frame">
+              <img
+                src={portraitPath}
+                alt="Aryan Yadav"
+                className="hero-portrait-image"
+                loading="eager"
+              />
+            </div>
 
-          <img
-            src="/images/developer.png"
-            alt="Aryan Yadav - AI/ML Engineer & Full-Stack Developer"
-            className="hero-image"
-          />
-
-          {/* Floating tech satellite chips */}
-          <div className="hero-floating-chip chip-ai" title="AI & Machine Learning">
-            <Sparkles size={13} className="chip-icon-ai" />
-            <span>AI / ML & LLMs</span>
-          </div>
-
-          <div className="hero-floating-chip chip-dev" title="Full-Stack Engineering">
-            <Code2 size={13} className="chip-icon-dev" />
-            <span>Full-Stack</span>
-          </div>
-
-          <div className="hero-floating-chip chip-iot" title="IoT & Embedded Hardware">
-            <Cpu size={13} className="chip-icon-iot" />
-            <span>IoT & Hardware</span>
+            <div className="hero-portrait-caption">
+              <div className="caption-name">Aryan Yadav</div>
+              <div className="caption-detail">
+                CS &amp; Technology Student • Builder
+              </div>
+              <div className="caption-sub">
+                Exploring systems, full-stack engineering, and AI
+              </div>
+            </div>
           </div>
         </div>
-
-        <a
-          href="#about"
-          className="hero-scroll"
-          aria-label="Scroll to About section"
-        >
-          <ArrowDown size={18} />
-        </a>
       </div>
     </section>
   );

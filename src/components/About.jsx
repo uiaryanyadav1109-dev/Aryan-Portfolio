@@ -1,192 +1,166 @@
-import {
-  GraduationCap,
-  BrainCircuit,
-  Code2,
-  Cpu,
-  Rocket,
-  Gamepad2,
-  Sparkles,
-  Headphones,
-  Film,
-  Compass,
-} from "lucide-react";
+import { GraduationCap, BrainCircuit, Code2, Cpu, Compass, Sparkles } from "lucide-react";
 
-const interests = [
-  { icon: Code2, label: "Coding", desc: "Software & Systems Architecture" },
-  { icon: Gamepad2, label: "Gaming", desc: "Strategy & Immersive RPGs" },
-  { icon: BrainCircuit, label: "AI / ML", desc: "Deep Learning & Generative AI" },
-  { icon: Headphones, label: "Music", desc: "Lo-Fi, Synthwave & Beats" },
-  { icon: Film, label: "Anime", desc: "Storytelling & Visual Art" },
-  { icon: Compass, label: "Travelling", desc: "Exploring New Horizons & Cultures" },
-  { icon: Rocket, label: "Exploring New Tech", desc: "Tinkering with Cutting-Edge Tools" },
-];
-
-const snapshotItems = [
+const personalChapters = [
   {
-    icon: GraduationCap,
-    label: "Education",
-    value: "B.Tech — CST",
-    accent: "mono",
+    num: "01",
+    tag: "SOUND & COMPOSITION",
+    title: "Music & Instruments",
+    desc: "Playing instruments, studying chord progressions, and exploring analog and synthwave textures. Music demands the same structural discipline as clean code — harmony, timing, and elimination of noise.",
   },
   {
-    icon: BrainCircuit,
-    label: "Focus",
-    value: "AI / ML",
-    accent: "mono",
+    num: "02",
+    tag: "VISUAL THINKING",
+    title: "Drawing & Concepts",
+    desc: "Freehand sketching and perspective study. Sketching by hand forces clear spatial visualization before writing a single CSS rule or system diagram.",
   },
   {
-    icon: Code2,
-    label: "Development",
-    value: "Full-Stack",
-    accent: "mono",
+    num: "03",
+    tag: "INQUIRY",
+    title: "Reading & Writing",
+    desc: "Digging through engineering whitepapers, systems architecture essays, and speculative literature. Writing forces clear articulation of complex technical trade-offs.",
   },
   {
-    icon: Cpu,
-    label: "Hardware",
-    value: "IoT / Embedded",
-    accent: "mono",
-  },
-  {
-    icon: Rocket,
-    label: "Building",
-    value: "Real-World Products",
-    accent: "mono",
-  },
-  {
-    icon: Gamepad2,
-    label: "Interests",
-    value: "Tech & Gaming",
-    accent: "mono",
+    num: "04",
+    tag: "ENDURANCE",
+    title: "Trekking & Exploration",
+    desc: "Long-distance trekking and navigating mountain trails. Spending days outside in rugged environments resets perspective and builds mental endurance for intense engineering sprints.",
   },
 ];
 
 function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section about-editorial-section">
       <div className="container">
+        {/* SECTION HEADER */}
+        <div className="editorial-section-header">
+          <div className="header-meta-tag">
+            <span className="mono-num">03</span>
+            <span className="meta-divider">—</span>
+            <span className="meta-label">BACKGROUND &amp; PHILOSOPHY</span>
+          </div>
 
-        <div className="section-title">
-          <span>About Me</span>
-          <h2>
-            Building at the intersection of <span className="gradient-text">AI & Software</span>.
+          <h2 className="editorial-title">
+            About <span className="highlight-text">Aryan Yadav</span>.
           </h2>
 
-          <p>
-            I'm a Computer Science student passionate about
-            building intelligent software, full-stack products,
-            and technology that solves real-world problems.
+          <p className="editorial-lead">
+            An undergraduate computer science student exploring where computational
+            reasoning meets tangible software.
           </p>
         </div>
 
-        <div className="about-grid">
+        {/* TWO-COLUMN EDITORIAL STORY */}
+        <div className="about-editorial-grid">
+          {/* LEFT: ESSAY & PHILOSOPHY */}
+          <div className="about-story-col">
+            <div className="story-paragraph lead-p">
+              I am currently pursuing my <strong>B.Tech in Computer Science &amp; Technology</strong> at
+              JIS College of Engineering (Kolkata). Rather than confining myself to a single layer of the
+              stack, I find the greatest satisfaction in understanding how disparate computational pieces
+              interlock — from raw microcontroller telemetry and Linux daemons to browser rendering engines
+              and generative AI reasoning.
+            </div>
 
-          {/* About Content */}
-          <div className="about-content">
+            <div className="story-paragraph">
+              My engineering approach centers around building useful tools. Whether architecting a decentralized
+              campus issue resolution platform (CampusFixIt), building a cloud resource monitoring agent (GreenOps), or
+              shortlisting 11th nationwide in the Smart India Hackathon with cadastral GIS automation, I treat
+              every challenge as an empirical laboratory to test assumptions against real-world constraints.
+            </div>
 
-            <h3>
-              Turning ideas into
-              <span className="gradient-text">
-                {" "}working products.
-              </span>
-            </h3>
+            <div className="story-paragraph">
+              I do not claim decades of legacy architecture experience; I am an energetic undergraduate builder
+              who reads source code, learns relentlessly, respects clean modularity, and genuinely loves the
+              craft of engineering software that people rely on.
+            </div>
 
-            <p>
-              I'm currently pursuing my{" "}
-              <span className="about-highlight">
-                B.Tech in Computer Science & Technology
-              </span>{" "}
-              at JIS College of Engineering.
-            </p>
+            {/* MINIMAL ANCHORS SPEC */}
+            <div className="about-anchors-grid">
+              <div className="anchor-item">
+                <GraduationCap size={15} className="anchor-icon" />
+                <div>
+                  <strong>EDUCATION:</strong>
+                  <span>B.Tech in CST (2023 — Present)</span>
+                </div>
+              </div>
 
-            <p>
-              My interests span across{" "}
-              <span className="about-highlight">
-                Artificial Intelligence, Machine Learning,
-                Generative AI, Full-Stack Development,
-                Hardware and IoT.
-              </span>
-            </p>
+              <div className="anchor-item">
+                <BrainCircuit size={15} className="anchor-icon" />
+                <div>
+                  <strong>CORE FASCINATION:</strong>
+                  <span>Reasoning Systems &amp; LLM Context</span>
+                </div>
+              </div>
 
-            <p>
-              I enjoy participating in hackathons,
-              experimenting with new technologies, and
-              turning ideas into practical solutions.
-            </p>
+              <div className="anchor-item">
+                <Code2 size={15} className="anchor-icon" />
+                <div>
+                  <strong>DAILY STACK:</strong>
+                  <span>FastAPI, React, Python, TypeScript</span>
+                </div>
+              </div>
 
-            {/* PERSONAL INTERESTS & PASSIONS */}
-            <div className="about-interests">
-              <span className="about-interests-eyebrow">
-                <Sparkles size={12} className="about-interests-sparkle" />
-                INTERESTS & PASSIONS
-              </span>
+              <div className="anchor-item">
+                <Cpu size={15} className="anchor-icon" />
+                <div>
+                  <strong>TANGIBLE TECH:</strong>
+                  <span>ESP32 Microcontrollers &amp; IoT</span>
+                </div>
+              </div>
+            </div>
 
-              <div className="interest-chips">
-                {interests.map((item) => (
-                  <div
-                    className="interest-chip"
-                    key={item.label}
-                    title={item.desc}
-                  >
-                    <item.icon size={15} className="interest-icon-svg" />
-                    <span className="interest-text">{item.label}</span>
+            {/* GENUINE CURRENTLY EXPLORING CARD */}
+            <div className="currently-exploring-card">
+              <div className="exploring-header">
+                <Compass size={15} className="exploring-icon" />
+                <span className="exploring-tag">CURRENTLY EXPLORING // ACTIVE LEARNING</span>
+              </div>
+              <ul className="exploring-list">
+                <li>
+                  <span className="exploring-bullet">•</span>
+                  <span>
+                    <strong>Agentic Tool-Calling Loops</strong> — Multi-step task decomposition and stateful graph agents using LangGraph &amp; FastAPI.
+                  </span>
+                </li>
+                <li>
+                  <span className="exploring-bullet">•</span>
+                  <span>
+                    <strong>Edge Model Inference</strong> — Testing quantified Llama 3.2 3B &amp; WebGPU ONNX runtimes for zero-cloud client processing.
+                  </span>
+                </li>
+                <li>
+                  <span className="exploring-bullet">•</span>
+                  <span>
+                    <strong>Low-Latency Audio Telemetry</strong> — WebSocket streaming and FFT audio spectral anomaly scoring for voice security.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* RIGHT: BEYOND THE TERMINAL */}
+          <div className="about-passions-col">
+            <div className="passions-card">
+              <div className="passions-header">
+                <span className="passions-tag">DISCIPLINES • BEYOND THE KEYBOARD</span>
+                <span className="passions-subline">Perspective gained away from the keyboard.</span>
+              </div>
+
+              <div className="passions-list">
+                {personalChapters.map((ch) => (
+                  <div key={ch.num} className="passion-entry">
+                    <div className="passion-top">
+                      <span className="passion-num">{ch.num}</span>
+                      <span className="passion-tag-micro">{ch.tag}</span>
+                    </div>
+                    <h4 className="passion-heading">{ch.title}</h4>
+                    <p className="passion-desc">{ch.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
-
           </div>
-
-
-          {/* Developer Snapshot */}
-          <div className="about-card snapshot-card spotlight-card">
-
-            <div className="snapshot-header">
-              <div>
-                <span className="snapshot-eyebrow">
-                  DEVELOPER PROFILE
-                </span>
-
-                <h3>
-                  Developer Snapshot
-                </h3>
-              </div>
-
-              <div className="snapshot-status">
-                <span></span>
-                Building
-              </div>
-            </div>
-
-
-            <div className="snapshot-grid">
-
-              {snapshotItems.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    className={`snapshot-item snapshot-${item.accent}`}
-                    key={item.label}
-                    title={`${item.label}: ${item.value}`}
-                  >
-                    <div className="snapshot-icon">
-                      <Icon size={20} />
-                    </div>
-
-                    <div className="snapshot-info">
-                      <span>{item.label}</span>
-                      <strong>{item.value}</strong>
-                    </div>
-                  </div>
-                );
-              })}
-
-            </div>
-
-          </div>
-
         </div>
-
       </div>
     </section>
   );

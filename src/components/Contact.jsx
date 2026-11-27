@@ -1,17 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
-  Send,
-  CheckCircle2,
-  AlertCircle,
   Mail,
-  Phone,
   Copy,
   Check,
+  ArrowUpRight,
+  Send,
   MapPin,
   Clock,
   Sparkles,
+  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
-
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { submitContactForm } from "../services/contact";
 
 function Contact() {
@@ -22,89 +22,48 @@ function Contact() {
     botcheck: "",
   });
 
-  const [feedback, setFeedback] = useState({
-    type: null, // "success" | "error" | null
-    message: "",
-  });
-
+  const [feedback, setFeedback] = useState({ type: null, message: "" });
   const [sending, setSending] = useState(false);
-  const [copiedField, setCopiedField] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Live Kolkata (IST) time
-  const [localTime, setLocalTime] = useState(() => {
-    return new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Kolkata",
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true,
-    }).format(new Date());
-  });
+  const directEmail = "uiaryanyadav1109@gmail.com";
 
-  useEffect(() => {
-    const updateTime = () => {
-      setLocalTime(
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Kolkata",
-          hour: "numeric",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        }).format(new Date())
-      );
-    };
-
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleCopy = (text, field, e) => {
+  const handleCopyEmail = (e) => {
     e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => {
-      setCopiedField(null);
-    }, 2000);
+    navigator.clipboard.writeText(directEmail);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2400);
   };
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (feedback.type === "error") {
       setFeedback({ type: null, message: "" });
     }
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setSending(true);
     setFeedback({ type: null, message: "" });
 
     try {
       const result = await submitContactForm(formData);
-
       setFeedback({
         type: "success",
-        message: result.message,
+        message: result.message || "Thank you! Your message has been sent.",
       });
-
       setFormData({
         name: "",
         email: "",
         message: "",
         botcheck: "",
       });
-    } catch (error) {
+    } catch (err) {
       setFeedback({
         type: "error",
-        message: error.message || "Something went wrong. Please try again.",
+        message: err.message || "Something went wrong. Please reach out via email directly.",
       });
     } finally {
       setSending(false);
@@ -112,241 +71,223 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section contact-editorial-section">
       <div className="container">
-        <div className="section-title">
-          <span>Get In Touch</span>
+        {/* SECTION HEADER */}
+        <div className="editorial-section-header">
+          <div className="header-meta-tag">
+            <span className="mono-num">07</span>
+            <span className="meta-divider">—</span>
+            <span className="meta-label">GET IN TOUCH</span>
+          </div>
 
-          <h2>
-            Let's Build Something <span className="gradient-text">Great</span>.
+          <h2 className="editorial-title">
+            Have an interesting <span className="highlight-text">problem</span> to solve?
           </h2>
 
-          <p>
-            Have an idea, project, hackathon, collaboration or simply want to
-            connect? Feel free to reach out.
+          <p className="editorial-lead">
+            Whether you want to discuss potential internship opportunities, collaborate on
+            a hackathon project, exchange technical ideas, or just talk systems and AI, my
+            inbox is always open.
           </p>
         </div>
 
-        <div className="contact-grid">
-          {/* LEFT: DIRECT CONTACT INFO */}
-          <div className="contact-info">
-            <h3>Let's connect.</h3>
+        {/* TWO-COLUMN CONTACT GRID */}
+        <div className="contact-editorial-grid">
+          {/* LEFT: DIRECT INFO & SOCIALS */}
+          <div className="contact-direct-panel">
+            <div className="direct-email-card">
+              <span className="direct-label">DIRECT EMAIL INBOX</span>
+              <a
+                href={`mailto:${directEmail}`}
+                className="direct-email-address"
+                title="Send email"
+              >
+                {directEmail}
+              </a>
 
-            <p>
-              I'm always interested in discussing interesting ideas, AI
-              projects, full-stack applications and technology experiments.
-            </p>
+              <div className="direct-email-actions">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="btn btn-outline btn-sm"
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedEmail ? "Copied to clipboard!" : "Copy Email"}</span>
+                </button>
 
-            {/* LOCATION & TIME CARD */}
-            <div className="contact-location-card">
-              <div className="contact-location-header">
-                <MapPin size={16} className="contact-location-icon" />
-                <span>
-                  Kolkata, India <strong>(IST)</strong>
-                </span>
-              </div>
-              <div className="contact-location-time">
-                <Clock size={15} className="contact-time-icon" />
-                <span>
-                  Local Time: <strong>{localTime}</strong>
-                </span>
-                <span
-                  className="contact-live-dot"
-                  title="Active timezone"
-                ></span>
+                <a
+                  href={`mailto:${directEmail}`}
+                  className="btn btn-lime btn-sm"
+                >
+                  <Mail size={14} />
+                  <span>Open Mail App</span>
+                </a>
               </div>
             </div>
 
-            {/* DIRECT CONTACT METHODS (EMAIL & PHONE WITH COPY) */}
-            <div className="contact-methods">
-              <div className="contact-method-card">
-                <div className="contact-method-icon">
-                  <Mail size={18} />
-                </div>
-                <div className="contact-method-details">
-                  <span className="contact-method-label">Direct Email</span>
-                  <a
-                    href="mailto:uiaryanyadav1109@gmail.com"
-                    className="contact-method-value"
-                  >
-                    uiaryanyadav1109@gmail.com
-                  </a>
-                </div>
-                <button
-                  type="button"
-                  className={`contact-copy-btn ${
-                    copiedField === "email" ? "copied" : ""
-                  }`}
-                  onClick={(e) =>
-                    handleCopy("uiaryanyadav1109@gmail.com", "email", e)
-                  }
-                  title="Copy email to clipboard"
-                  aria-label="Copy email to clipboard"
-                >
-                  {copiedField === "email" ? (
-                    <>
-                      <Check size={13} />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="contact-method-card">
-                <div className="contact-method-icon">
-                  <Phone size={18} />
-                </div>
-                <div className="contact-method-details">
-                  <span className="contact-method-label">Phone & WhatsApp</span>
-                  <a
-                    href="tel:+916289492367"
-                    className="contact-method-value"
-                  >
-                    +91 6289492367
-                  </a>
-                </div>
-                <button
-                  type="button"
-                  className={`contact-copy-btn ${
-                    copiedField === "phone" ? "copied" : ""
-                  }`}
-                  onClick={(e) =>
-                    handleCopy("+916289492367", "phone", e)
-                  }
-                  title="Copy phone number to clipboard"
-                  aria-label="Copy phone number to clipboard"
-                >
-                  {copiedField === "phone" ? (
-                    <>
-                      <Check size={13} />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="contact-status-card">
-                <Sparkles size={16} className="contact-status-icon" />
-                <span>
-                  Available for AI / Full-Stack opportunities & hackathons • Typically responds within 24h
+            {/* LOCATION & AVAILABILITY */}
+            <div className="contact-specs-card">
+              <div className="spec-row">
+                <span className="spec-label">LOCATION:</span>
+                <span className="spec-value">
+                  <MapPin size={13} className="inline-icon" /> Kolkata, West Bengal, India
                 </span>
               </div>
+
+              <div className="spec-row">
+                <span className="spec-label">STATUS:</span>
+                <span className="spec-value accent-lime">
+                  Available for Summer 2026 Internships
+                </span>
+              </div>
+
+              <div className="spec-row">
+                <span className="spec-label">RESPONSE TIME:</span>
+                <span className="spec-value">Usually within 24 hours</span>
+              </div>
+            </div>
+
+            {/* SOCIAL REACH */}
+            <div className="contact-social-links-grid">
+              <a
+                href="https://github.com/uiaryanyadav1109-dev"
+                target="_blank"
+                rel="noreferrer"
+                className="social-reach-card"
+              >
+                <div className="reach-icon-wrap">
+                  <FaGithub size={20} />
+                </div>
+                <div>
+                  <div className="reach-title">GitHub</div>
+                  <div className="reach-handle">@uiaryanyadav1109-dev</div>
+                </div>
+                <ArrowUpRight size={15} className="reach-arrow" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/aryan-yadav-dev01/"
+                target="_blank"
+                rel="noreferrer"
+                className="social-reach-card"
+              >
+                <div className="reach-icon-wrap">
+                  <FaLinkedin size={20} />
+                </div>
+                <div>
+                  <div className="reach-title">LinkedIn</div>
+                  <div className="reach-handle">Aryan Yadav</div>
+                </div>
+                <ArrowUpRight size={15} className="reach-arrow" />
+              </a>
             </div>
           </div>
 
-          {/* RIGHT: CONTACT FORM */}
-          <form
-            className="contact-form spotlight-card"
-            onSubmit={handleSubmit}
-            noValidate={false}
-          >
-            {/* Anti-spam honeypot field (hidden from genuine users) */}
-            <div
-              style={{
-                display: "none",
-                position: "absolute",
-                left: "-9999px",
-              }}
-              aria-hidden="true"
-            >
-              <label htmlFor="botcheck">Leave this empty</label>
+          {/* RIGHT: WORKING CONTACT FORM */}
+          <div className="contact-form-panel">
+            <form onSubmit={handleSubmit} className="editorial-form" noValidate>
+              <div className="form-header">
+                <h3>Send a Message</h3>
+                <p>Deliver directly to my inbox via Web3Forms.</p>
+              </div>
+
+              {/* FEEDBACK ALERT */}
+              {feedback.type && (
+                <div
+                  className={`form-feedback-alert ${
+                    feedback.type === "success" ? "alert-success" : "alert-error"
+                  }`}
+                  role="alert"
+                >
+                  {feedback.type === "success" ? (
+                    <CheckCircle2 size={16} />
+                  ) : (
+                    <AlertCircle size={16} />
+                  )}
+                  <span>{feedback.message}</span>
+                </div>
+              )}
+
+              {/* HONEYPOT SPAM TRAP */}
               <input
-                id="botcheck"
-                name="botcheck"
                 type="text"
-                tabIndex={-1}
-                autoComplete="off"
+                name="botcheck"
                 value={formData.botcheck}
                 onChange={handleChange}
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
               />
-            </div>
 
-            <div className="form-group">
-              <label htmlFor="name">Name</label>
-
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                minLength={2}
-                maxLength={100}
-                required
-                disabled={sending}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="your@email.com"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={sending}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="message">Message</label>
-
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Tell me about your idea, project, or opportunity..."
-                value={formData.message}
-                onChange={handleChange}
-                minLength={10}
-                maxLength={3000}
-                required
-                disabled={sending}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary contact-submit-btn"
-              disabled={sending}
-            >
-              <Send size={17} />
-
-              {sending ? "Sending..." : "Send Message"}
-            </button>
-
-            {feedback.message && (
-              <div
-                className={`contact-status-banner ${
-                  feedback.type === "success"
-                    ? "status-success"
-                    : "status-error"
-                }`}
-                role="alert"
-              >
-                {feedback.type === "success" ? (
-                  <CheckCircle2 size={18} className="status-banner-icon" />
-                ) : (
-                  <AlertCircle size={18} className="status-banner-icon" />
-                )}
-                <span>{feedback.message}</span>
+              <div className="form-group">
+                <label htmlFor="contact-name">
+                  YOUR NAME <span className="required-star">*</span>
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="e.g. Alex Chen"
+                  value={formData.name}
+                  onChange={handleChange}
+                  disabled={sending}
+                  className="editorial-input"
+                />
               </div>
-            )}
-          </form>
+
+              <div className="form-group">
+                <label htmlFor="contact-email">
+                  YOUR EMAIL <span className="required-star">*</span>
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="e.g. alex@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  disabled={sending}
+                  className="editorial-input"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="contact-message">
+                  YOUR MESSAGE <span className="required-star">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={5}
+                  placeholder="Tell me about the problem, project, or role you'd like to discuss..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  disabled={sending}
+                  className="editorial-textarea"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={sending}
+                className="btn btn-lime btn-submit"
+              >
+                {sending ? (
+                  <span>Transmitting...</span>
+                ) : (
+                  <>
+                    <Send size={15} />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>

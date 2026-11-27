@@ -15,27 +15,38 @@
   />
 
   <meta name="description"
-    content="Aryan Yadav — AI/ML & Full-Stack Developer building modern AI applications, systems, and full-stack software." />
+    content="Aryan Yadav — Engineering & Experiments. Computer Science student exploring AI, systems, and full-stack software." />
 
   <meta name="keywords"
-    content="Aryan Yadav, AI, ML, Full Stack Developer, React, Python, Portfolio, FastAPI, Next.js" />
+    content="Aryan Yadav, AI/ML, Full Stack Developer, Systems, Software Engineering, Python, React, Experiments" />
 
   <meta name="author" content="Aryan Yadav" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#0A0A0A" />
 
   <!-- Open Graph / LinkedIn / Discord -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Aryan Yadav | AI/ML & Full-Stack Developer" />
+  <meta property="og:title" content="Aryan Yadav — Engineering & Experiments" />
   <meta property="og:description"
-    content="AI-powered applications, full-stack products, and experimental engineering by Aryan Yadav." />
+    content="Building things at the intersection of technology and ideas. Systems, AI, and full-stack projects." />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Aryan Yadav | AI/ML & Full-Stack Developer" />
+  <meta name="twitter:title" content="Aryan Yadav — Engineering & Experiments" />
   <meta name="twitter:description"
-    content="AI-powered applications, full-stack products, and experimental engineering by Aryan Yadav." />
+    content="Building things at the intersection of technology and ideas. Systems, AI, and full-stack projects." />
 
-  <title>Aryan Yadav | AI/ML & Full-Stack Developer</title>
+  <title>Aryan Yadav — Engineering & Experiments</title>
+
+  <!-- Synchronous theme initializer to prevent theme flashing -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

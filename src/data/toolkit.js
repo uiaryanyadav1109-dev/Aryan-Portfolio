@@ -1,0 +1,70 @@
+export const toolkitCategories = [
+  {
+    category: "Languages",
+    description: "Core programming languages used for systems, scripting, and web.",
+    skills: ["Python", "C", "C++", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    category: "AI & Machine Learning",
+    description: "Architectures, APIs, and frameworks for intelligent software.",
+    skills: [
+      "Machine Learning",
+      "Generative AI",
+      "Prompt Engineering",
+      "RAG Architecture",
+      "Vector Embeddings",
+      "Google Gemini API",
+      "LLM Workflows",
+    ],
+  },
+  {
+    category: "Full-Stack & Web",
+    description: "Frontend and backend frameworks for performant applications.",
+    skills: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "HTML5 / Canvas",
+      "Tailwind CSS",
+      "REST APIs",
+    ],
+  },
+  {
+    category: "Systems & Hardware",
+    description: "Low-level exploration, embedded prototyping, and compute environments.",
+    skills: [
+      "Embedded C++",
+      "ESP32 & Microcontrollers",
+      "Sensor Interfacing",
+      "Linux / Bash",
+      "Docker (Basics)",
+      "IoT Protocols",
+    ],
+  },
+  {
+    category: "Databases & Storage",
+    description: "Data modeling, relational schemas, and persistent cloud storage.",
+    skills: [
+      "PostgreSQL",
+      "MySQL",
+      "Prisma ORM",
+      "Firebase Auth & Firestore",
+      "Browser Storage (IndexedDB / Local)",
+    ],
+  },
+  {
+    category: "Developer Tools",
+    description: "Workflow tooling, source control, and deployment pipelines.",
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "Vite",
+      "Vercel",
+      "Render",
+    ],
+  },
+];

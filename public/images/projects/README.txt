@@ -1,1 +1,0 @@
-Add medicalai.png, voiceshield.png, nlams.png and saral.png.

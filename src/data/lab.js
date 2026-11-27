@@ -33,7 +33,7 @@ export const labExperiments = [
       "Comparing retrieval recall across recursive text chunking and semantic sentence-window splitters on dense technical documentation and government policy deeds.",
     tags: ["RAG", "Embeddings", "Cosine Similarity", "Python"],
     link: "https://github.com/uiaryanyadav1109-dev",
-    metric: "+18% precision on legal texts",
+    metric: "Semantic boundary evaluation",
   },
   {
     id: "async-task-pipeline",

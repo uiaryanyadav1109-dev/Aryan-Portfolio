@@ -15,7 +15,7 @@ export const certifications = [
     ],
     status: "Verified",
     credentialId: "IICT-08112677285",
-    verifyUrl: "/certificates/Aryan_Yadav_IICT_AI_Readiness.pdf",
+    verifyUrl: null,
     icon: "Landmark",
     highlight: "Govt. of India • In Partnership with Google & YouTube",
   },

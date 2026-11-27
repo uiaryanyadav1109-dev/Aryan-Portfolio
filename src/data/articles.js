@@ -13,8 +13,8 @@ export const articles = [
     solution:
       "Built a hybrid pipeline combining short-time Fourier transform (STFT) spectral analysis with an anomaly classifier that checks for unnatural phase consistency and vocoder artifact frequencies.",
     metrics: [
-      "Sub-140ms end-to-end audio chunk processing",
-      "93.8% detection accuracy on synthetic test vectors",
+      "Streaming chunked audio processing (<200ms per window)",
+      "Evaluation against synthetic vocoder frequency test vectors",
       "Zero plain-text audio storage with in-memory streaming"
     ],
   },
@@ -32,7 +32,7 @@ export const articles = [
     solution:
       "Engineered an automated parsing engine using Gemini for multilingual deed extraction paired with GIS spatial polygon overlap detection to verify plot boundaries automatically.",
     metrics: [
-      "Over 75% reduction in initial deed verification turnaround",
+      "Automated preliminary boundary overlap classification",
       "Instant polygon intersection flagging for dispute prevention",
       "Automated valuation and survey report generation"
     ],
@@ -52,7 +52,7 @@ export const articles = [
       "Implemented optimistic UI updates, streaming response tokens via Server-Sent Events, and multi-tier edge caching for common academic curricula and roadmap trees.",
     metrics: [
       "Instant visual response (<50ms) using optimistic state",
-      "Streaming token delivery reducing perceived wait by 65%",
+      "Streaming token delivery via Server-Sent Events",
       "Structured JSON schema enforcement via Zod"
     ],
   },

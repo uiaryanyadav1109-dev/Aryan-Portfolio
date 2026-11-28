@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Info, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { toolkitCategories } from "../data/toolkit.js";
 
 // Contextual engineering tooltips for skills
@@ -25,7 +25,7 @@ function Toolkit() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">06</span>
+            <span className="mono-num">08</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">ENGINEERING TOOLKIT &amp; SPEC</span>
           </div>

@@ -1,77 +1,55 @@
-import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 /**
- * ARYAN YADAV — PERSONAL HERO SECTION
- * Authentic, grounded editorial introduction featuring
- * Aryan's actual personal portrait, genuine academic background,
- * verified hackathon achievements, and clean action links.
+ * ARYAN YADAV — HERO SECTION
+ * Concise, recruiter-focused introduction featuring Aryan's real portrait,
+ * clear professional identity, and immediate access to projects, resume, and links.
  */
-function Hero() {
-  const portraitPath =
+function Hero({ introPhase = "done" }) {
+  const basePrefix =
     typeof window !== "undefined" &&
     window.location.pathname.startsWith("/aryan-portfolio")
-      ? "/aryan-portfolio/images/developer.png"
-      : "/images/developer.png";
+      ? "/aryan-portfolio"
+      : "";
+  const portraitPath = `${basePrefix}/images/developer.png`;
+  const resumePath = `${basePrefix}/resume/Aryan_Yadav_Resume.pdf`;
+
+  const heroIntroClass =
+    introPhase === "loading" || introPhase === "traveling"
+      ? "intro-awaiting"
+      : introPhase === "revealing"
+      ? "intro-revealing"
+      : "intro-settled";
 
   return (
-    <section id="home" className="hero-editorial-section">
+    <section id="home" className={`hero-editorial-section ${heroIntroClass}`}>
       <div className="container hero-editorial-grid">
-        {/* LEFT COLUMN: AUTHENTIC PERSONAL INTRODUCTION */}
+        {/* LEFT COLUMN: CLEAR IDENTITY & ACTIONS */}
         <div className="hero-editorial-left">
-          <div className="hero-meta-status-row">
-            <div className="hero-location-tag">
-              <MapPin size={13} className="hero-tag-icon" />
-              <span>Kolkata, India • JIS College of Engineering</span>
-            </div>
-
-            <div className="hero-availability-tag">
-              <span className="availability-pulse-dot" />
-              <span>Open to Software Engineering &amp; AI Internships</span>
-            </div>
+          <div className="hero-identity-line">
+            <span>B.Tech Computer Science &amp; Technology</span>
+            <span className="identity-sep" aria-hidden="true">•</span>
+            <span>Kolkata, India</span>
+            <span className="identity-sep" aria-hidden="true">•</span>
+            <span className="identity-status">Open to Internships</span>
           </div>
 
           <h1 className="hero-headline">
-            Aryan Yadav.
+            Aryan Yadav
             <span className="hero-headline-sub">
-              Building practical software, systems telemetry, &amp; applied AI.
+              I build software, explore AI, and turn ideas into working products.
             </span>
           </h1>
 
           <p className="hero-sublead">
-            I am a Computer Science &amp; Technology undergraduate who enjoys
-            understanding how software works from the ground up. I build
-            practical tools — from campus facility reporting platforms and
-            infrastructure monitoring agents to clinical AI workflows and
-            cadastral GIS geometry engines.
+            Computer Science &amp; Technology undergraduate interested in AI/ML,
+            full-stack engineering, and systems. Smart India Hackathon Top 11
+            finalist building practical tools with Python, FastAPI, React, and
+            PostgreSQL.
           </p>
 
-          {/* AUTHENTIC HIGHLIGHTS */}
-          <ul className="hero-highlights-list">
-            <li>
-              <span className="highlight-bullet">•</span>
-              <span>
-                <strong>Smart India Hackathon (SIH) Top 11 Finalist</strong> —
-                Scored 92/100 nationally with NLAMS AI.
-              </span>
-            </li>
-            <li>
-              <span className="highlight-bullet">•</span>
-              <span>
-                <strong>Full-Stack &amp; Systems</strong> — Python, FastAPI, React,
-                Node.js, PostgreSQL, Docker.
-              </span>
-            </li>
-            <li>
-              <span className="highlight-bullet">•</span>
-              <span>
-                <strong>Applied AI &amp; LLM Workflows</strong> — Contextual
-                reasoning, RAG indexing, and conversational safety bounds.
-              </span>
-            </li>
-          </ul>
-
-          {/* ACTION BUTTONS & LINKS */}
+          {/* PRIMARY CTAS & RECRUITER LINKS */}
           <div className="hero-action-cluster">
             <a href="#projects" className="btn btn-lime">
               <span>View Projects</span>
@@ -79,7 +57,7 @@ function Hero() {
             </a>
 
             <a
-              href="/resume/Aryan_Yadav_Resume.pdf"
+              href={resumePath}
               target="_blank"
               rel="noreferrer"
               download="Aryan_Yadav_Resume.pdf"
@@ -98,7 +76,7 @@ function Hero() {
                 rel="noreferrer"
                 className="social-icon-btn"
                 aria-label="GitHub Profile (@uiaryanyadav1109-dev)"
-                title="GitHub Profile (@uiaryanyadav1109-dev)"
+                title="GitHub (@uiaryanyadav1109-dev)"
               >
                 <FaGithub size={17} />
               </a>
@@ -113,11 +91,20 @@ function Hero() {
               >
                 <FaLinkedin size={17} />
               </a>
+
+              <a
+                href="#contact"
+                className="social-icon-btn"
+                aria-label="Contact Aryan Yadav"
+                title="Contact (uiaryanyadav1109@gmail.com)"
+              >
+                <Mail size={16} />
+              </a>
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: ARYAN'S ACTUAL PERSONAL PORTRAIT */}
+        {/* RIGHT COLUMN: ARYAN'S REAL PORTRAIT */}
         <div className="hero-editorial-right">
           <div className="hero-portrait-card">
             <div className="hero-portrait-frame">
@@ -132,10 +119,7 @@ function Hero() {
             <div className="hero-portrait-caption">
               <div className="caption-name">Aryan Yadav</div>
               <div className="caption-detail">
-                CS &amp; Technology Student • Builder
-              </div>
-              <div className="caption-sub">
-                Exploring systems, full-stack engineering, and AI
+                JIS College of Engineering • AI/ML &amp; Full-Stack
               </div>
             </div>
           </div>

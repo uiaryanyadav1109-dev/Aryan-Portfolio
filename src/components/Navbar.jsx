@@ -1,19 +1,34 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
+import { AYMonogram, BrandLockup } from "./BrandLogo";
 
 const NAV_LINKS = [
   { id: "projects", label: "Work" },
   { id: "notes", label: "Notes" },
   { id: "about", label: "About" },
   { id: "lab", label: "Lab" },
-  { id: "journey", label: "Journey" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 
-function Navbar() {
+function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  const hideBrandMonogram = introPhase === "loading" || introPhase === "traveling";
+  const headerIntroClass =
+    introPhase === "loading" || introPhase === "traveling"
+      ? "intro-awaiting"
+      : introPhase === "revealing"
+      ? "intro-revealing"
+      : "intro-settled";
+
+  const resumePath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
+      : "/resume/Aryan_Yadav_Resume.pdf";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,6 +65,10 @@ function Navbar() {
 
   const handleLinkClick = (targetId) => {
     setIsOpen(false);
+    if (isCaseStudy && onNavigate) {
+      onNavigate(`/#${targetId}`);
+      return;
+    }
     const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -57,29 +76,34 @@ function Navbar() {
   };
 
   return (
-    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
+    <header className={`site-header ${isScrolled ? "is-scrolled" : ""} ${headerIntroClass}`}>
       <div className="header-container">
-        {/* LOGO / BRAND MONOGRAM */}
+        {/* LOGO / CUSTOM AY MONOGRAM LOCKUP */}
         <a
           href="#home"
           className="brand-logo"
           onClick={(e) => {
             e.preventDefault();
+            if (isCaseStudy && onNavigate) {
+              onNavigate("/");
+              return;
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           aria-label="Aryan Yadav - Homepage"
         >
-          <span className="brand-mark">AY</span>
-          <span className="brand-separator">/</span>
-          <span className="brand-title">ARYAN YADAV</span>
-          <span className="brand-status-dot" title="Available for projects & learning" />
+          <BrandLockup
+            size={26}
+            svgId="navbar-brand-monogram"
+            hideMonogram={hideBrandMonogram}
+          />
         </a>
 
         {/* DESKTOP NAVIGATION */}
         <nav className="desktop-nav" aria-label="Main Navigation">
           <ul className="nav-list">
-            {NAV_LINKS.map((link) => (
-              <li key={link.id}>
+            {NAV_LINKS.map((link, idx) => (
+              <li key={link.id} style={{ "--nav-idx": idx }}>
                 <a
                   href={`#${link.id}`}
                   className={`nav-link ${activeSection === link.id ? "is-active" : ""}`}
@@ -98,9 +122,10 @@ function Navbar() {
         {/* HEADER ACTIONS: RESUME BUTTON */}
         <div className="header-actions">
           <a
-            href="/resume/Aryan_Yadav_Resume.pdf"
+            href={resumePath}
             target="_blank"
             rel="noreferrer"
+            download="Aryan_Yadav_Resume.pdf"
             className="resume-pill-btn"
           >
             <span>Resume</span>
@@ -123,7 +148,10 @@ function Navbar() {
       {/* MOBILE DRAWER */}
       <div className={`mobile-nav-drawer ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
         <div className="mobile-drawer-inner">
-          <div className="mobile-drawer-eyebrow">NAVIGATION</div>
+          <div className="mobile-drawer-eyebrow">
+            <AYMonogram size={18} />
+            <span>NAVIGATION</span>
+          </div>
           <ul className="mobile-nav-list">
             {NAV_LINKS.map((link, idx) => (
               <li key={link.id} style={{ animationDelay: `${idx * 40}ms` }}>
@@ -144,9 +172,10 @@ function Navbar() {
 
           <div className="mobile-drawer-footer">
             <a
-              href="/resume/Aryan_Yadav_Resume.pdf"
+              href={resumePath}
               target="_blank"
               rel="noreferrer"
+              download="Aryan_Yadav_Resume.pdf"
               className="btn btn-lime-outline btn-block"
               onClick={() => setIsOpen(false)}
             >

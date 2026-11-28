@@ -4,12 +4,15 @@ import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
+import ProjectDetail from "./components/ProjectDetail";
 import GitHubActivity from "./components/GitHubActivity";
 import EngineeringNotes from "./components/EngineeringNotes";
+import NoteDetail from "./components/NoteDetail";
 import Lab from "./components/Lab";
 import About from "./components/About";
-import Journey from "./components/Journey";
-import Certifications from "./components/Certifications";
+import Achievements from "./components/Achievements";
+import AchievementsPage from "./components/AchievementsPage";
+import CurrentlyExploring from "./components/CurrentlyExploring";
 import Toolkit from "./components/Toolkit";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -21,17 +24,23 @@ import InteractiveBackground from "./components/InteractiveBackground";
 import GlobalLamp from "./components/GlobalLamp";
 
 function AppContent() {
-  const [loading, setLoading] = useState(true);
+  const [introPhase, setIntroPhase] = useState(() => {
+    if (typeof window === "undefined") return "done";
+    const p = window.location.pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "").toLowerCase() || "/";
+    const isInitialHome = p === "/" || p === "/aryan-portfolio";
+    return isInitialHome ? "loading" : "done";
+  });
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Fast fallback in case loading is interrupted
+  // Safety fallback so loading screen can never get stuck
   useEffect(() => {
+    if (introPhase === "done") return;
     const timer = setTimeout(() => {
-      setLoading(false);
-    }, 600);
+      setIntroPhase("done");
+    }, 5000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [introPhase]);
 
   // Track global page scroll progress for thin top indicator
   useEffect(() => {
@@ -77,14 +86,88 @@ function AppContent() {
   const normalizedPath =
     pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "").toLowerCase() || "/";
 
-  const isHomePage =
-    normalizedPath === "/" ||
-    normalizedPath === "/aryan-portfolio" ||
-    normalizedPath.endsWith("/aryan-portfolio");
+  const basePath = normalizedPath.startsWith("/aryan-portfolio") ? "/aryan-portfolio" : "";
+  const relativePath = basePath
+    ? normalizedPath.slice(basePath.length) || "/"
+    : normalizedPath;
+
+  const projectMatch = relativePath.match(/^\/projects\/([a-z0-9-]+)$/);
+  const activeProjectId = projectMatch ? projectMatch[1] : null;
+
+  const noteMatch = relativePath.match(/^\/notes\/([a-z0-9-]+)$/);
+  const activeNoteId = noteMatch ? noteMatch[1] : null;
+
+  const isAchievementsPage = relativePath === "/achievements";
+
+  const isHomePage = relativePath === "/";
   const isResumePath = pathname.includes("/resume/");
   const isCertificatePath = pathname.includes("/certificates/");
 
-  const isNotFound = !isHomePage && !isResumePath && !isCertificatePath;
+  const isNotFound =
+    !isHomePage &&
+    !activeProjectId &&
+    !activeNoteId &&
+    !isAchievementsPage &&
+    !isResumePath &&
+    !isCertificatePath;
+
+  const routeKey = activeProjectId
+    ? `project-${activeProjectId}`
+    : activeNoteId
+    ? `note-${activeNoteId}`
+    : isAchievementsPage
+    ? "achievements"
+    : "home";
+
+  // Smooth section reveal via IntersectionObserver (never hides content without JS or reduced motion)
+  useEffect(() => {
+    if (!isHomePage) return;
+    const sections = Array.from(document.querySelectorAll("#main-content .section"));
+    if (!sections.length) return;
+
+    const reduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      sections.forEach((s) => s.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    sections.forEach((sec) => {
+      sec.classList.add("reveal-ready");
+      observer.observe(sec);
+    });
+
+    return () => observer.disconnect();
+  }, [isHomePage]);
+
+  const navigateTo = (target) => {
+    const [rawPath, hash] = target.split("#");
+    const cleanTarget = `${basePath}${rawPath === "/" ? "/" : rawPath}${hash ? `#${hash}` : ""}`;
+    window.history.pushState({}, "", cleanTarget);
+    setCurrentPath(`${basePath}${rawPath || "/"}`);
+    if (hash) {
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
 
   if (isNotFound) {
     return (
@@ -116,8 +199,16 @@ function AppContent() {
       {/* REACTIVE GRID & AMBIENT MOUSE SPOTLIGHT */}
       <InteractiveBackground />
 
-      {/* SEAMLESS LOADING OVERLAY */}
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+      {/* CINEMATIC LOADING SCREEN & FLIP HANDOFF (INITIAL LOAD ONLY) */}
+      {(introPhase === "loading" || introPhase === "traveling") && isHomePage && (
+        <LoadingScreen
+          onStartTravel={() => setIntroPhase("traveling")}
+          onComplete={() => {
+            setIntroPhase("revealing");
+            setTimeout(() => setIntroPhase("done"), 900);
+          }}
+        />
+      )}
 
       {/* TOP SLENDER SCROLL PROGRESS LINE */}
       <div
@@ -127,24 +218,43 @@ function AppContent() {
       />
 
       {/* MINIMAL STICKY NAVIGATION */}
-      <Navbar />
+      <Navbar
+        isCaseStudy={Boolean(activeProjectId || activeNoteId || isAchievementsPage)}
+        onNavigate={navigateTo}
+        introPhase={introPhase}
+      />
 
       {/* MAIN CONTENT STACK */}
       <main id="main-content">
-        <Hero />
-        <Projects />
-        <GitHubActivity />
-        <EngineeringNotes />
-        <Lab />
-        <About />
-        <Journey />
-        <Certifications />
-        <Toolkit />
-        <Contact />
+        <div key={routeKey} className="page-transition-view">
+          {activeProjectId ? (
+            <ProjectDetail projectId={activeProjectId} onNavigate={navigateTo} />
+          ) : activeNoteId ? (
+            <NoteDetail noteId={activeNoteId} onNavigate={navigateTo} />
+          ) : isAchievementsPage ? (
+            <AchievementsPage onNavigate={navigateTo} />
+          ) : (
+            <>
+              <Hero introPhase={introPhase} />
+              <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
+              <GitHubActivity />
+              <EngineeringNotes onOpenNote={(id) => navigateTo(`/notes/${id}`)} />
+              <Lab />
+              <About />
+              <Achievements onOpenAll={() => navigateTo("/achievements")} />
+              <CurrentlyExploring />
+              <Toolkit />
+              <Contact />
+            </>
+          )}
+        </div>
       </main>
 
       {/* MINIMAL OBSIDIAN FOOTER */}
-      <Footer />
+      <Footer
+        onNavigate={navigateTo}
+        isSubPage={Boolean(activeProjectId || activeNoteId || isAchievementsPage)}
+      />
     </div>
   );
 }

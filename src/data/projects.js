@@ -1,254 +1,348 @@
 export const projects = [
   {
     id: "greenops",
+    order: "01",
     title: "GreenOps",
     subtitle: "Infrastructure & Resource Monitoring Agent",
     category: "Systems & Cloud",
-    status: "Active Experiment",
+    status: "Active Prototype",
     featured: true,
-    visualType: "terminal",
-    tagline: "Autonomous telemetry agent profiling idle server overhead and compute efficiency.",
+    featuredRank: 1,
+    visualType: "telemetry",
+    tagline:
+      "Lightweight host telemetry daemon profiling idle server overhead and compute utilization.",
     problem:
-      "Self-hosted server nodes and container clusters frequently run with silent over-provisioning, zombie background processes, and unmonitored power consumption during idle operating windows.",
+      "Self-hosted servers and container clusters frequently run with silent over-provisioning, idle background processes, and unmonitored resource draw during off-peak windows.",
+    whoExperiencesIt:
+      "Developers running self-hosted home labs, student clusters, and small cloud deployments who lack lightweight visibility into idle waste.",
     solution:
-      "A lightweight host telemetry daemon that continuously samples CPU core frequencies, memory allocation, and power draw, computing an efficiency rating and surfacing actionable downsizing recommendations.",
+      "A lightweight Python host telemetry daemon that samples per-core CPU frequencies, memory allocation, and idle intervals, exporting structured metrics to a FastAPI service and React dashboard.",
     description:
-      "GreenOps is an experimental infrastructure monitoring agent engineered to observe system health, measure resource utilization, and compute carbon and power efficiency metrics across local and distributed server nodes.",
+      "GreenOps is an experimental infrastructure monitoring agent engineered to observe system health, measure host utilization, and surface downsizing advisories across local and containerized nodes.",
     contribution:
-      "Architected the host metrics polling daemon in Python, structured the telemetry streaming schema, built the real-time visualization dashboard, and configured resource threshold alerts.",
-    architecture:
-      "Python Daemon (psutil) → Prometheus Exporter → FastAPI REST Endpoint → React Dashboard",
-    tech: [
-      "Python",
-      "FastAPI",
-      "Docker",
-      "Prometheus",
-      "React",
-      "Systems Engineering",
+      "Wrote the host metrics polling daemon in Python using psutil, structured the Prometheus metric export format, built the FastAPI telemetry endpoints, and created the local React dashboard.",
+    architectureFlow: [
+      { layer: "Host OS", detail: "Linux / Container Kernel Counters" },
+      { layer: "Collector", detail: "Python Daemon (psutil)" },
+      { layer: "Metrics", detail: "Prometheus Exporter" },
+      { layer: "API", detail: "FastAPI REST Service" },
+      { layer: "UI", detail: "React Telemetry Dashboard" },
+    ],
+    tech: ["Python", "FastAPI", "Docker", "Prometheus", "React"],
+    techDecisions: [
+      {
+        tech: "Python + psutil",
+        reason:
+          "Provides direct cross-platform access to OS kernel CPU, memory, and process counters without installing heavy third-party binary agents.",
+      },
+      {
+        tech: "FastAPI",
+        reason:
+          "Lightweight async Python framework that integrates cleanly with the collector process and generates typed OpenAPI endpoints.",
+      },
+      {
+        tech: "Prometheus Format",
+        reason:
+          "Follows standard time-series conventions so collected metrics remain compatible with existing observability tooling.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Minimizing observer overhead",
+        resolution:
+          "Tuned the polling interval and avoided spawning subprocesses per tick so sampling does not distort host CPU readings.",
+      },
+      {
+        challenge: "Heterogeneous hardware telemetry",
+        resolution:
+          "Built graceful fallbacks for environments where hardware power sensors are unavailable (such as virtualized cloud containers), relying on CPU/RAM utilization heuristics instead.",
+      },
+    ],
+    features: [
+      { label: "Per-core CPU & memory polling via psutil", state: "Implemented" },
+      { label: "Idle threshold detection (DOWNSIZE_CANDIDATE advisory)", state: "Implemented" },
+      { label: "Prometheus-compatible metric formatting", state: "Implemented" },
+      { label: "Multi-node cluster aggregation", state: "Experimental" },
+    ],
+    testingValidation: [
+      "Verified polling loop stability and JSON/Prometheus payload schemas locally across Ubuntu and Windows development environments.",
+      "Tested container packaging with Docker to confirm clean startup and endpoint reachability.",
+      "Currently benchmarking multi-container resource sampling under simulated load.",
     ],
     github: "https://github.com/uiaryanyadav1109-dev",
     demo: null,
-    metrics: {
-      polling: "500ms interval",
-      daemonOverhead: "< 1.8% CPU footprint",
-      telemetry: "Host metrics stream",
-      efficiency: "Real-time carbon score",
-    },
-    caseStudy: {
-      overview:
-        "Engineered as a proof-of-concept daemon to test how much compute power is wasted in self-hosted home labs and development clusters during off-peak hours.",
-      challenges: [
-        "Keeping the agent's own CPU and memory footprint negligible so observation does not alter host state.",
-        "Accurately estimating energy consumption across heterogeneous CPU architectures without vendor-specific hardware sensors.",
-      ],
-      decisions: [
-        "Opted for a lightweight Python background worker polling OS kernel counters over heavy third-party agent binaries.",
-        "Employed WebSocket event streams for the local dashboard to eliminate polling roundtrips.",
-      ],
-      currentStage: "Benchmarking across Ubuntu server nodes and containerized workloads.",
-    },
-  },
-
-  {
-    id: "campusfixit",
-    title: "CampusFixIt",
-    subtitle: "Campus Infrastructure & Issue Resolution Platform",
-    category: "Full-Stack",
-    status: "Hackathon Build",
-    featured: true,
-    visualType: "civic",
-    tagline: "Transparent incident reporting with geo-tagging, photo attachments, and automated department dispatch.",
-    problem:
-      "College campuses lack a structured, transparent mechanism for students and staff to report physical facility defects. Maintenance complaints get lost in informal chat groups or buried in physical paper logs.",
-    solution:
-      "A centralized incident reporting web platform featuring location tagging, image attachments, automated administrative routing, and public ticket resolution status tracking.",
-    description:
-      "Built to streamline campus maintenance workflows, CampusFixIt enables students and staff to lodge facility tickets in seconds, track repair lifecycles, and maintain transparent accountability.",
-    contribution:
-      "Engineered the full-stack web application, implemented geo-tagged incident logging forms, created role-based administrative dashboards, and integrated status update workflows.",
-    architecture:
-      "React 18 Client → Express & Node.js API → PostgreSQL via Prisma ORM → Leaflet GIS Maps",
-    tech: [
-      "React",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "Leaflet GIS",
-      "REST APIs",
-    ],
-    github: "https://github.com/uiaryanyadav1109-dev",
-    demo: null,
-    metrics: {
-      routing: "Department automated",
-      triage: "Real-time status lifecycle",
-      mapping: "Interactive Leaflet GIS",
-      stack: "Full-Stack PostgreSQL",
-    },
-    caseStudy: {
-      overview:
-        "Conceived and developed during a fast-paced development sprint to solve student facility grievances at college campuses.",
-      challenges: [
-        "Preventing duplicate reports for the same incident when multiple students encounter a broken projector or water line.",
-        "Designing intuitive mobile-first forms so students can lodge a complete ticket with photo and location in under 30 seconds.",
-      ],
-      decisions: [
-        "Used geospatial proximity clustering to group newly submitted complaints occurring within a 15-meter radius of existing open tickets.",
-        "Designed separate portal views for students (intake & tracking) versus administrators (triage, assignment, resolution).",
-      ],
-      currentStage: "Feature complete prototype; exploring campus pilot testing.",
-    },
   },
 
   {
     id: "medicalai",
+    order: "02",
     title: "MedicalAI",
-    subtitle: "AI-Assisted Clinical Intelligence & Preliminary Triage",
-    category: "AI / ML",
+    subtitle: "AI-Assisted Clinical Inquiry & Preliminary Triage",
+    category: "Applied AI / Healthcare",
     status: "Live Deployment",
     featured: true,
+    featuredRank: 2,
     visualType: "clinical",
-    tagline: "Contextual preliminary symptom inquiry, multilingual reasoning, and doctor-patient clinical portals.",
+    tagline:
+      "Structured preliminary symptom inquiry, multilingual reasoning, and patient-doctor portals.",
     problem:
-      "Patients frequently experience anxiety trying to interpret early symptoms online and struggle to organize their health history before doctor appointments, particularly across linguistic barriers.",
+      "Patients often struggle to organize early symptoms and medical context before doctor appointments, especially when navigating technical terminology or language barriers.",
+    whoExperiencesIt:
+      "Patients seeking structured preliminary guidance before clinical visits, and doctors who benefit from organized pre-visit symptom summaries.",
     solution:
-      "An accessible AI-powered healthcare assistant providing structured symptom evaluation, multi-turn reasoning, dedicated patient-doctor portals, and emergency guidance tools.",
+      "An AI-assisted healthcare web application combining Google Gemini 1.5 Flash conversational reasoning with Firebase authentication, dual patient/doctor workflows, and strict non-diagnostic safety guardrails.",
     description:
-      "Combines Google Gemini contextual reasoning with dual-portal workflows for patients and medical staff. Features medicine schedules, QR health record sharing, and emergency action guides.",
+      "MedicalAI pairs multi-turn symptom inquiry with dedicated patient and doctor portals, medicine reminders, and emergency guidance—explicitly scoped as a preliminary support tool rather than a diagnostic replacement.",
     contribution:
-      "Integrated the Gemini conversational API with strict safety pre-prompts, built patient & doctor authentication modules in Firebase, and designed the responsive clinical dashboard.",
+      "Integrated the Google Gemini API with safety pre-prompt guardrails, implemented patient and doctor authentication in Firebase, built the React frontend, and deployed the live application on Render.",
     disclaimer:
-      "MedicalAI provides preliminary guidance for educational and care-support workflows; it is not a clinical diagnostic tool and does not replace professional medical diagnosis.",
-    architecture:
-      "React (Vite) → Node.js / Express Proxy → Google Gemini 1.5 Flash API → Firebase Authentication & Firestore",
-    tech: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "Firebase",
-      "Gemini API",
-      "Healthcare AI",
+      "Educational and preliminary care-support workflow only. MedicalAI is not a clinical diagnostic tool and does not replace professional medical advice.",
+    architectureFlow: [
+      { layer: "Client", detail: "React + Vite Dual Portals" },
+      { layer: "Auth & DB", detail: "Firebase Auth & Firestore" },
+      { layer: "Backend", detail: "Node.js / Express Proxy" },
+      { layer: "Safety Layer", detail: "Non-Diagnostic Pre-Prompts" },
+      { layer: "Inference", detail: "Google Gemini 1.5 Flash" },
+    ],
+    tech: ["React", "Vite", "Node.js", "Firebase", "Gemini API"],
+    techDecisions: [
+      {
+        tech: "Google Gemini 1.5 Flash",
+        reason:
+          "Offers fast conversational turnaround and multilingual comprehension needed for accessible preliminary symptom intake.",
+      },
+      {
+        tech: "Firebase Auth & Firestore",
+        reason:
+          "Enables rapid, secure role separation between patient and doctor accounts with real-time document persistence.",
+      },
+      {
+        tech: "Express API Proxy",
+        reason:
+          "Keeps Gemini API keys strictly server-side and enforces safety system instructions before requests reach the model.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Preventing diagnostic hallucinations",
+        resolution:
+          "Enforced system-level prompt guardrails instructing the model to ask clarifying questions, avoid definitive diagnoses or prescriptions, and direct urgent cases to clinical care.",
+      },
+      {
+        challenge: "Mobile usability in low-bandwidth settings",
+        resolution:
+          "Kept the symptom intake UI lightweight and accessible on mobile screens without heavy client-side assets.",
+      },
+    ],
+    features: [
+      { label: "Multi-turn preliminary symptom inquiry via Gemini", state: "Implemented" },
+      { label: "Firebase authentication & patient/doctor portals", state: "Implemented" },
+      { label: "Live web deployment on Render", state: "Implemented" },
+      { label: "Ongoing conversational safety prompt evaluation", state: "Ongoing" },
+    ],
+    testingValidation: [
+      "Showcased and live-tested at HackInverse 1.0 (JIS University).",
+      "Verified live deployment on Render (medicalai-1.onrender.com) including auth flows and API proxy handling.",
+      "Tested adversarial symptom queries to confirm safety disclaimers and non-diagnostic boundaries trigger consistently.",
     ],
     github: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
     demo: "https://medicalai-1.onrender.com/",
-    metrics: {
-      reasoning: "Multi-turn Gemini API",
-      security: "Firebase Authentication",
-      deployment: "Live on Render",
-      triage: "Emergency action protocols",
-    },
-    caseStudy: {
-      overview:
-        "Showcased at HackInverse 1.0 (JIS University). Built to test how generative AI can structure preliminary symptom dialogues without overstepping into medical diagnosis.",
-      challenges: [
-        "Prompt boundary engineering to prevent the model from generating hallucinated medical prescriptions or definitive diagnoses.",
-        "Handling low-bandwidth connections on mobile devices for emergency triage information.",
-      ],
-      decisions: [
-        "Embedded rigid conversational guardrails requiring the assistant to always emphasize preliminary status and recommend verified clinical consultations.",
-        "Created QR code summary cards that patients can present directly to attending physicians.",
-      ],
-      currentStage: "Live on Render; undergoing prompt evaluation for conversational safety.",
-    },
+  },
+
+  {
+    id: "campusfixit",
+    order: "03",
+    title: "CampusFixIt",
+    subtitle: "Campus Issue Reporting & Management System",
+    category: "Full-Stack Web",
+    status: "Hackathon Build",
+    featured: true,
+    featuredRank: 3,
+    visualType: "civic",
+    tagline:
+      "Geo-tagged campus facility reporting, duplicate clustering, and transparent ticket tracking.",
+    problem:
+      "College campuses rarely have a structured, transparent way to report physical facility defects—maintenance requests get lost in informal group chats or unmonitored paper logs.",
+    whoExperiencesIt:
+      "Students, lab staff, and campus facility administrators dealing with broken projectors, lab hardware, or utilities.",
+    solution:
+      "A centralized full-stack ticketing platform with interactive Leaflet GIS location tagging, image attachments, geospatial duplicate clustering, and role-based administrative dispatch.",
+    description:
+      "Built to streamline campus maintenance workflows, CampusFixIt lets students submit geo-tagged facility tickets quickly while giving maintenance teams a clear triage and status board.",
+    contribution:
+      "Architected the full-stack React and Express application, designed the PostgreSQL schema via Prisma ORM, integrated Leaflet GIS campus mapping, and built separate student and admin portal views.",
+    architectureFlow: [
+      { layer: "Intake UI", detail: "React 18 + Leaflet GIS Map" },
+      { layer: "API Server", detail: "Node.js + Express REST" },
+      { layer: "Clustering", detail: "15m Proximity Deduplication" },
+      { layer: "ORM", detail: "Prisma Client" },
+      { layer: "Database", detail: "PostgreSQL" },
+    ],
+    tech: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Leaflet GIS"],
+    techDecisions: [
+      {
+        tech: "PostgreSQL + Prisma ORM",
+        reason:
+          "Provides relational integrity between users, departments, tickets, and status audit logs with type-safe query generation.",
+      },
+      {
+        tech: "Leaflet GIS",
+        reason:
+          "Lightweight, open-source mapping library that lets students pin exact building/lab coordinates without proprietary map billing.",
+      },
+      {
+        tech: "Separate Student & Admin Views",
+        reason:
+          "Keeps student ticket submission fast while giving maintenance staff dedicated filtering, assignment, and resolution logging.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Duplicate incident reports",
+        resolution:
+          "Added geospatial proximity checks to surface open tickets within a 15-meter radius so multiple students do not flood the queue for the same broken equipment.",
+      },
+      {
+        challenge: "Fast mobile ticket submission",
+        resolution:
+          "Streamlined the intake form into concise fields (category, location pin, photo, short note) for quick reporting between classes.",
+      },
+    ],
+    features: [
+      { label: "Geo-tagged incident submission with Leaflet GIS", state: "Implemented" },
+      { label: "PostgreSQL + Prisma ticket & status lifecycle schema", state: "Implemented" },
+      { label: "Role-based student intake and admin triage views", state: "Implemented" },
+      { label: "Live campus pilot deployment", state: "Planned" },
+    ],
+    testingValidation: [
+      "Validated end-to-end ticket creation, proximity clustering, and status transition workflows locally against PostgreSQL.",
+      "Verified responsive intake forms across mobile and desktop viewports.",
+    ],
+    github: "https://github.com/uiaryanyadav1109-dev",
+    demo: null,
   },
 
   {
     id: "qr-nova",
+    order: "04",
     title: "QR Nova",
-    subtitle: "Privacy-First High-Resolution QR Utility",
+    subtitle: "Privacy-First Client-Side QR Code Studio",
     category: "Developer Tools",
     status: "Completed",
-    featured: true,
+    featured: false,
+    featuredRank: 4,
     visualType: "canvas",
-    tagline: "High-resolution vector QR generator running 100% in-browser with zero telemetry or tracking hops.",
+    tagline:
+      "100% browser-based PNG and SVG vector QR generator with zero tracking redirects.",
     problem:
-      "Free QR code generators on the internet routinely embed advertising, require accounts for basic SVG vector exports, or pass scan data through intermediary redirect URLs that spy on user analytics.",
+      "Many free online QR generators inject tracking redirect URLs, require sign-ups for vector exports, or clutter simple workflows with ads.",
+    whoExperiencesIt:
+      "Developers, students, and event organizers needing clean, print-ready SVG/PNG QR codes without third-party tracking.",
     solution:
-      "A fast, completely client-side QR generator and customizer with error-correction tuning, metadata embedding, and instant PNG/SVG vector export with zero server calls.",
+      "A completely client-side React utility using HTML5 2D Canvas and inline SVG path serialization with configurable error correction (L, M, Q, H) and zero backend calls.",
     description:
-      "A clean, privacy-respecting developer utility designed to create customized, production-ready QR codes directly in the browser engine without tracking cookies or remote requests.",
+      "QR Nova generates high-resolution PNG and crisp SVG vector QR codes directly inside the browser with zero network telemetry or intermediary URLs.",
     contribution:
-      "Developed the HTML5 Canvas generation engine, implemented SVG serialization algorithms, added customizable error-correction matrices, and built a clean minimalist interface.",
-    architecture:
-      "Pure Client-Side React → HTML5 2D Canvas Context → Inline SVG Path Serializer (Zero Backend)",
-    tech: [
-      "React",
-      "JavaScript",
-      "HTML5 Canvas",
-      "SVG Vector",
-      "Web APIs",
+      "Built the client-side React interface, implemented HTML5 Canvas rendering and inline SVG path serialization, and added interactive error-correction level controls.",
+    architectureFlow: [
+      { layer: "Input", detail: "URL / Text + Error Level (L/M/Q/H)" },
+      { layer: "Matrix", detail: "Client-Side QR Encoding" },
+      { layer: "Canvas", detail: "HTML5 2D Canvas PNG Export" },
+      { layer: "Vector", detail: "Pure SVG XML Serializer" },
+    ],
+    tech: ["React", "JavaScript", "HTML5 Canvas", "SVG"],
+    techDecisions: [
+      {
+        tech: "Zero-Backend Architecture",
+        reason:
+          "Guarantees user inputs never leave the browser and eliminates server hosting overhead.",
+      },
+      {
+        tech: "Inline SVG Serialization",
+        reason:
+          "Produces infinitely scalable vector files suitable for symposium posters and print flyers without pixelation.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Crisp vector scaling without antialiasing blur",
+        resolution:
+          "Generated exact integer-grid SVG rect paths directly from the encoded matrix rather than rasterizing and upscaling Canvas bitmaps.",
+      },
+    ],
+    features: [
+      { label: "100% client-side QR matrix generation", state: "Implemented" },
+      { label: "Configurable L / M / Q / H error-correction levels", state: "Implemented" },
+      { label: "Instant PNG & SVG vector export", state: "Implemented" },
+    ],
+    testingValidation: [
+      "Scanned generated PNG and SVG outputs across iOS and Android camera readers at multiple print sizes.",
+      "Verified zero outbound network requests during generation via browser DevTools.",
     ],
     github: "https://github.com/uiaryanyadav1109-dev",
     demo: null,
-    metrics: {
-      privacy: "100% Client-Side",
-      network: "0 server requests",
-      export: "PNG + Crisp SVG Vector",
-      latency: "Instant render (0ms)",
-    },
-    caseStudy: {
-      overview:
-        "Built out of personal frustration with ad-heavy online utilities when generating print-ready QR codes for tech symposium posters and project flyers.",
-      challenges: [
-        "Ensuring generated SVGs scale infinitely without antialiasing artifacts or scanning errors on curved surfaces.",
-        "Supporting error correction levels (L, M, Q, H) dynamically while computing matrix dimensions in pure client JS.",
-      ],
-      decisions: [
-        "Avoided heavy external image libraries in favor of raw 2D Canvas rendering and clean SVG XML serialization.",
-        "Architected as a zero-backend web app so it can be saved locally and used completely offline.",
-      ],
-      currentStage: "Completed and actively utilized for personal and college project distributions.",
-    },
   },
 
   {
     id: "nlams",
+    order: "05",
     title: "NLAMS AI Engine",
-    subtitle: "AI Land Acquisition & GIS Spatial Geometry Verification",
+    subtitle: "Cadastral GIS & Land Deed Verification Engine",
     category: "AI & GIS",
     status: "SIH Top 11 Finalist",
     featured: false,
+    featuredRank: 5,
     visualType: "gis",
-    tagline: "Smart India Hackathon Top 11 finalist engine pairing Shapely polygon auditing with Gemini legal deed parsing.",
+    tagline:
+      "Smart India Hackathon Top 11 finalist engine pairing Shapely polygon auditing with Gemini deed parsing.",
     problem:
-      "Public infrastructure projects suffer multi-year delays due to manual deed classification, polygon boundary disputes, and human error in cadastral deed calculations.",
+      "Public land acquisition reviews face long delays due to conflicting deed descriptions, irregular plot boundaries, and multilingual legal documents.",
+    whoExperiencesIt:
+      "Government land acquisition teams and cadastral surveyors verifying parcel boundaries and deed consistency.",
     solution:
-      "An automated spatial GIS engine pairing Shapely polygon intersection verification with Gemini-driven multilingual deed parsing and automated audit document compilation.",
+      "Automated spatial GIS engine combining Python Shapely polygon intersection checks with Google Gemini multilingual deed parsing and ReportLab PDF summary generation.",
     description:
-      "Shortlisted 11th out of 110+ national teams in the Smart India Hackathon. Automates legal deed analysis, detects cadastral parcel overlaps, and compiles official valuation PDFs.",
+      "Shortlisted 11th among 110+ teams nationwide in the Smart India Hackathon (Score: 92/100). Automates boundary overlap detection and structured deed extraction.",
     contribution:
-      "Engineered the FastAPI backend endpoints, integrated cadastral coordinate parsing via Shapely, and implemented the Gemini legal document extraction pipeline.",
-    architecture:
-      "FastAPI (Python) → Shapely GIS Polygon Engine → Google Gemini Document NLP → ReportLab PDF Compiler",
-    tech: [
-      "Python",
-      "FastAPI",
-      "Gemini API",
-      "Shapely GIS",
-      "ReportLab",
-      "React",
+      "Built the FastAPI backend endpoints, implemented Shapely polygon overlap checks, and integrated Gemini legal document extraction.",
+    architectureFlow: [
+      { layer: "Client", detail: "React Prototype UI" },
+      { layer: "API", detail: "FastAPI (Python)" },
+      { layer: "Geometry", detail: "Shapely Polygon Intersection" },
+      { layer: "NLP", detail: "Google Gemini Deed Extraction" },
+      { layer: "Output", detail: "ReportLab Audit PDF" },
+    ],
+    tech: ["Python", "FastAPI", "Gemini API", "Shapely GIS", "ReportLab", "React"],
+    techDecisions: [
+      {
+        tech: "Shapely GIS",
+        reason:
+          "Provides reliable computational geometry operations (intersects, intersection area) in Python without deploying a heavy GIS server.",
+      },
+      {
+        tech: "FastAPI + ReportLab",
+        reason:
+          "Pairs fast JSON validation with programmatic PDF generation for official audit outputs.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Inconsistent regional deed formatting",
+        resolution:
+          "Used structured Gemini extraction prompts to normalize survey numbers and parcel coordinates into a consistent JSON schema before Shapely validation.",
+      },
+    ],
+    features: [
+      { label: "Shapely polygon overlap & encroachment detection", state: "Implemented" },
+      { label: "Multilingual deed field extraction via Gemini", state: "Implemented" },
+      { label: "Automated audit report PDF compilation", state: "Implemented" },
+    ],
+    testingValidation: [
+      "Evaluated in Smart India Hackathon: shortlisted 11th out of 110+ competing teams with a score of 92/100.",
+      "Tested overlapping and non-overlapping coordinate polygons to verify accurate intersection flagging.",
     ],
     github: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
     demo: "https://niladri21.github.io/NLAMS-1/",
-    metrics: {
-      achievement: "Top 11 of 110+ National Teams",
-      score: "92 / 100 Official SIH Score",
-      geometry: "Shapely polygon intersection",
-      documents: "Multilingual deed parsing",
-    },
-    caseStudy: {
-      overview:
-        "Created for the Smart India Hackathon national initiative. Addressed the complex challenge of automating cadastral survey verification for government land acquisition.",
-      challenges: [
-        "Parsing inconsistent, scanned regional language legal deeds containing complex land valuation formulas.",
-        "Performing real-time geometry polygon overlap tests on large geospatial coordinate arrays.",
-      ],
-      decisions: [
-        "Leveraged Python's Shapely library for robust mathematical topology tests instead of heavy GIS server suites.",
-        "Used Google Gemini to extract named survey numbers and landowner bounds into structured JSON.",
-      ],
-      currentStage: "National Finalist prototype; open source repository available on GitHub.",
-    },
   },
 ];
+

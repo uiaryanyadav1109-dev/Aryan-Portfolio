@@ -1,12 +1,61 @@
 /**
- * GitHub Contributions Service
- * Fetches actual public contribution graph data for Aryan Yadav (@uiaryanyadav1109-dev)
- * Features caching, streak computation, and resilient fallbacks.
+ * GitHub Contributions & Repositories Service
+ * Fetches actual public contribution graph data and repository metadata
+ * for Aryan Yadav (@uiaryanyadav1109-dev) with caching and rate-limit handling.
  */
 
 const USERNAME = "uiaryanyadav1109-dev";
 const CACHE_KEY_PREFIX = "gh_contrib_v1_";
+const REPOS_CACHE_KEY = "gh_featured_repos_v1_" + USERNAME;
 const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour
+
+const FEATURED_REPO_NAMES = [
+  "MedicalAI",
+  "NLAMS-1",
+  "Aryan-Portfolio",
+  "DSA",
+];
+
+// Verified snapshot from public GitHub API used only when offline or rate-limited
+const VERIFIED_REPO_FALLBACK = [
+  {
+    name: "MedicalAI",
+    description:
+      "AI-powered healthcare platform featuring medical chat, patient health records, doctor dashboards, smart triage, and emergency SOS.",
+    language: "TypeScript",
+    stars: 3,
+    updatedAt: "2026-10-14T15:47:18Z",
+    homepage: "https://medicalai-1.onrender.com/",
+    url: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
+  },
+  {
+    name: "NLAMS-1",
+    description: "NLAMS — National Land Acquisition & Management System",
+    language: "JavaScript",
+    stars: 2,
+    updatedAt: "2026-10-01T16:53:18Z",
+    homepage: null,
+    url: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
+  },
+  {
+    name: "Aryan-Portfolio",
+    description: "Personal developer portfolio built with React and Vite.",
+    language: "JavaScript",
+    stars: 2,
+    updatedAt: "2026-11-02T08:33:10Z",
+    homepage: "https://codebyaryan.vercel.app",
+    url: "https://github.com/uiaryanyadav1109-dev/Aryan-Portfolio",
+  },
+  {
+    name: "DSA",
+    description: "Data Structures & Algorithms implementations in Python.",
+    language: "Python",
+    stars: 1,
+    updatedAt: "2026-10-17T12:38:24Z",
+    homepage: null,
+    url: "https://github.com/uiaryanyadav1109-dev/DSA",
+  },
+];
 
 /**
  * Compute current and longest streaks from an ordered array of daily contributions
@@ -20,7 +69,6 @@ export function computeStreaks(contributions = []) {
   let currentStreak = 0;
   let running = 0;
 
-  // contributions are chronologically sorted from oldest to newest
   for (let i = 0; i < contributions.length; i++) {
     const day = contributions[i];
     if (day.count > 0) {
@@ -31,9 +79,7 @@ export function computeStreaks(contributions = []) {
     }
   }
 
-  // Calculate current streak from the end backwards
   let pointer = contributions.length - 1;
-  // If today has 0 commits, check if yesterday was part of a streak
   if (pointer >= 0 && contributions[pointer].count === 0) {
     pointer -= 1;
   }
@@ -63,12 +109,25 @@ export function formatContributionDate(dateStr) {
 }
 
 /**
+ * Format ISO timestamp into concise month/day/year
+ */
+export function formatRepoUpdatedDate(isoStr) {
+  if (!isoStr) return "";
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+/**
  * Fetch GitHub contribution data for a given year ("last" or "2026")
  */
 export async function fetchGitHubContributions(year = "last") {
   const cacheKey = `${CACHE_KEY_PREFIX}${USERNAME}_${year}`;
 
-  // 1. Check local cache
   if (typeof window !== "undefined") {
     try {
       const cached = localStorage.getItem(cacheKey);
@@ -83,7 +142,6 @@ export async function fetchGitHubContributions(year = "last") {
     }
   }
 
-  // 2. Fetch live data
   try {
     const url = `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${year}`;
     const controller = new AbortController();
@@ -109,7 +167,6 @@ export async function fetchGitHubContributions(year = "last") {
           longestStreak: streaks.longestStreak,
         };
 
-        // Save to cache
         if (typeof window !== "undefined") {
           try {
             localStorage.setItem(
@@ -128,7 +185,6 @@ export async function fetchGitHubContributions(year = "last") {
     console.warn("Live GitHub contributions query warning:", err);
   }
 
-  // 3. Fallback: try reading stale cache before returning synthetic structure
   if (typeof window !== "undefined") {
     try {
       const cached = localStorage.getItem(cacheKey);
@@ -142,4 +198,87 @@ export async function fetchGitHubContributions(year = "last") {
   }
 
   return null;
+}
+
+/**
+ * Fetch 4 selected public repositories from GitHub REST API with caching & fallback
+ */
+export async function fetchFeaturedRepositories() {
+  if (typeof window !== "undefined") {
+    try {
+      const cached = localStorage.getItem(REPOS_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.timestamp < CACHE_DURATION_MS && Array.isArray(parsed.data)) {
+          return parsed.data;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(
+      `https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timeoutId);
+
+    if (res.ok) {
+      const repos = await res.json();
+      if (Array.isArray(repos)) {
+        const byName = new Map(repos.map((r) => [r.name, r]));
+        const selected = FEATURED_REPO_NAMES.map((name) => {
+          const live = byName.get(name);
+          const fallback = VERIFIED_REPO_FALLBACK.find((f) => f.name === name);
+          if (!live) return fallback;
+          const cleanDesc = live.description
+            ? live.description.replace(/\*\*/g, "").trim()
+            : fallback?.description || null;
+          return {
+            name: live.name,
+            description: cleanDesc,
+            language: live.language || fallback?.language || null,
+            stars: typeof live.stargazers_count === "number" ? live.stargazers_count : 0,
+            updatedAt: live.updated_at,
+            homepage: live.homepage && live.homepage.trim() ? live.homepage.trim() : null,
+            url: live.html_url,
+          };
+        }).filter(Boolean);
+
+        if (selected.length > 0) {
+          if (typeof window !== "undefined") {
+            try {
+              localStorage.setItem(
+                REPOS_CACHE_KEY,
+                JSON.stringify({ timestamp: Date.now(), data: selected })
+              );
+            } catch {
+              // Ignore quota errors
+            }
+          }
+          return selected;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("Live GitHub repositories query warning:", err);
+  }
+
+  if (typeof window !== "undefined") {
+    try {
+      const cached = localStorage.getItem(REPOS_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed.data)) return parsed.data;
+      }
+    } catch {
+      // Ignore
+    }
+  }
+
+  return VERIFIED_REPO_FALLBACK;
 }

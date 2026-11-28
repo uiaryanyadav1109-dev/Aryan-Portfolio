@@ -105,7 +105,7 @@ export default function NotFound({ onNavigate }) {
           <span className="notfound-num-digit">4</span>
 
           {/* ARYAN'S PERSONAL ANIMATED PORTRAIT (EXACTLY ONCE) */}
-          <div className="notfound-portrait-orb" data-cursor="ARYAN">
+          <div className="notfound-portrait-orb">
             <div className={`portrait-mask-container ${portraitLoaded ? "is-loaded" : ""}`}>
               <img
                 src={portraitPath}
@@ -132,7 +132,6 @@ export default function NotFound({ onNavigate }) {
             type="button"
             className="btn btn-lime magnetic-target"
             onClick={() => handleGo("/")}
-            data-cursor="HOME"
           >
             <ArrowLeft size={15} />
             <span>Back to Home</span>
@@ -142,7 +141,6 @@ export default function NotFound({ onNavigate }) {
             type="button"
             className="btn btn-outline magnetic-target"
             onClick={() => handleGo("#projects")}
-            data-cursor="PROJECTS"
           >
             <span>Explore Projects</span>
             <ArrowUpRight size={14} className="btn-icon-subtle" />
@@ -152,6 +150,7 @@ export default function NotFound({ onNavigate }) {
 
       {/* MINIMAL FOOTER ONLY */}
       <footer className="notfound-minimal-footer">
+        <AYMonogram size={18} />
         <span>ARYAN YADAV</span>
       </footer>
     </div>

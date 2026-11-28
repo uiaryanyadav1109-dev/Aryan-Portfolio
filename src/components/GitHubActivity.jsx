@@ -1,17 +1,28 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { ArrowUpRight, Flame, Trophy, Calendar, RefreshCw } from "lucide-react";
+import { ArrowUpRight, ExternalLink, RefreshCw, Star } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import {
+  fetchFeaturedRepositories,
   fetchGitHubContributions,
   formatContributionDate,
+  formatRepoUpdatedDate,
 } from "../services/githubContributions";
 
 const USERNAME = "uiaryanyadav1109-dev";
 const PROFILE_URL = `https://github.com/${USERNAME}`;
 
+const LANG_COLORS = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  Python: "#3572A5",
+  HTML: "#e34c26",
+};
+
 export default function GitHubActivity() {
   const [data, setData] = useState(null);
+  const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [reposLoading, setReposLoading] = useState(true);
   const [selectedYear, setSelectedYear] = useState("last");
   const [hoveredCell, setHoveredCell] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -19,11 +30,11 @@ export default function GitHubActivity() {
 
   useEffect(() => {
     let isMounted = true;
-    async function loadData() {
+    async function loadContributions() {
       setLoading(true);
       try {
         const result = await fetchGitHubContributions(selectedYear);
-        if (isMounted && result) {
+        if (isMounted) {
           setData(result);
         }
       } catch (err) {
@@ -32,11 +43,32 @@ export default function GitHubActivity() {
         if (isMounted) setLoading(false);
       }
     }
-    loadData();
+    loadContributions();
     return () => {
       isMounted = false;
     };
   }, [selectedYear]);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadRepos() {
+      setReposLoading(true);
+      try {
+        const result = await fetchFeaturedRepositories();
+        if (isMounted && Array.isArray(result)) {
+          setRepos(result);
+        }
+      } catch (err) {
+        console.warn("GitHub repos loading error:", err);
+      } finally {
+        if (isMounted) setReposLoading(false);
+      }
+    }
+    loadRepos();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Transform daily array into 52/53 columns of 7 days (Sunday - Saturday)
   const { weeks, monthLabels, totalCount, currentStreak, longestStreak } =
@@ -46,9 +78,9 @@ export default function GitHubActivity() {
         return {
           weeks: [],
           monthLabels: [],
-          totalCount: data?.total || 0,
-          currentStreak: data?.currentStreak || 0,
-          longestStreak: data?.longestStreak || 0,
+          totalCount: 0,
+          currentStreak: 0,
+          longestStreak: 0,
         };
       }
 
@@ -56,7 +88,7 @@ export default function GitHubActivity() {
       let currentWeek = [];
 
       const firstDate = new Date(contributions[0].date + "T00:00:00Z");
-      const startDay = firstDate.getUTCDay(); // 0 is Sunday
+      const startDay = firstDate.getUTCDay();
       for (let i = 0; i < startDay; i++) {
         currentWeek.push({ isEmpty: true });
       }
@@ -76,7 +108,6 @@ export default function GitHubActivity() {
         weekCols.push(currentWeek);
       }
 
-      // Determine month label positions
       const months = [];
       let lastMonth = -1;
 
@@ -138,11 +169,11 @@ export default function GitHubActivity() {
           <div className="github-heading-row">
             <div>
               <h2 className="editorial-title">
-                Continuous <span className="highlight-text">Commits</span> &amp; Code.
+                GitHub <span className="highlight-text">Activity</span>.
               </h2>
               <p className="editorial-lead">
-                Consistent progress, one commit at a time. Live verification of
-                public repositories and ongoing development sprints.
+                Public contribution history and selected repositories from{" "}
+                <code>@{USERNAME}</code>.
               </p>
             </div>
 
@@ -151,7 +182,7 @@ export default function GitHubActivity() {
                 href={PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-lime github-profile-btn"
+                className="btn btn-outline github-profile-btn"
                 aria-label="View Aryan Yadav's GitHub Profile"
               >
                 <FaGithub size={15} />
@@ -162,35 +193,41 @@ export default function GitHubActivity() {
           </div>
         </div>
 
-        {/* COMPACT ACTIVITY CARD */}
+        {/* COMPACT CONTRIBUTION CALENDAR */}
         <div className="github-activity-card">
-          {/* STATS STRIP */}
-          <div className="github-stats-strip">
-            <div className="stat-pill">
-              <Calendar size={13} className="stat-icon" />
-              <div className="stat-meta">
-                <span className="stat-value">{totalCount}</span>
-                <span className="stat-label">Contributions in Period</span>
-              </div>
+          {/* COMPACT INLINE SUMMARY & YEAR SELECTOR */}
+          <div className="github-summary-bar">
+            <div className="github-summary-text">
+              {loading ? (
+                <span>Loading contribution history...</span>
+              ) : data ? (
+                <>
+                  <span>
+                    <strong>{totalCount}</strong> contributions{" "}
+                    {selectedYear === "last" ? "in the past year" : `in ${selectedYear}`}
+                  </span>
+                  {longestStreak > 0 && (
+                    <>
+                      <span aria-hidden="true">•</span>
+                      <span>
+                        Longest streak: <strong>{longestStreak}d</strong>
+                      </span>
+                    </>
+                  )}
+                  {currentStreak > 0 && (
+                    <>
+                      <span aria-hidden="true">•</span>
+                      <span>
+                        Current: <strong>{currentStreak}d</strong>
+                      </span>
+                    </>
+                  )}
+                </>
+              ) : (
+                <span>Contribution graph temporarily unavailable</span>
+              )}
             </div>
 
-            <div className="stat-pill">
-              <Flame size={13} className="stat-icon flame" />
-              <div className="stat-meta">
-                <span className="stat-value">{currentStreak} Days</span>
-                <span className="stat-label">Current Streak</span>
-              </div>
-            </div>
-
-            <div className="stat-pill">
-              <Trophy size={13} className="stat-icon trophy" />
-              <div className="stat-meta">
-                <span className="stat-value">{longestStreak} Days</span>
-                <span className="stat-label">Longest Streak</span>
-              </div>
-            </div>
-
-            {/* YEAR SELECTOR */}
             <div className="github-year-selector">
               <button
                 type="button"
@@ -223,6 +260,21 @@ export default function GitHubActivity() {
                 <RefreshCw size={16} className="spin-icon" />
                 <span>Retrieving GitHub contributions...</span>
               </div>
+            ) : !data || weeks.length === 0 ? (
+              <div className="github-error-state">
+                <span>
+                  Unable to load live contribution calendar right now.
+                </span>
+                <a
+                  href={PROFILE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="error-fallback-link"
+                >
+                  <span>Inspect activity on GitHub</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
             ) : (
               <div className="github-heatmap-scroll">
                 <svg
@@ -232,7 +284,6 @@ export default function GitHubActivity() {
                   role="img"
                   aria-label={`GitHub contribution calendar showing ${totalCount} contributions`}
                 >
-                  {/* Month Headers */}
                   {monthLabels.map((m, idx) => (
                     <text
                       key={idx}
@@ -244,7 +295,6 @@ export default function GitHubActivity() {
                     </text>
                   ))}
 
-                  {/* Weekday Labels (Mon, Wed, Fri) */}
                   <text x={0} y={35} className="matrix-text weekday-label">
                     Mon
                   </text>
@@ -255,7 +305,6 @@ export default function GitHubActivity() {
                     Fri
                   </text>
 
-                  {/* All 53 Weeks x 7 Days Rects */}
                   {weeks.map((week, wIdx) =>
                     week.map((day, dIdx) => {
                       if (day.isEmpty) return null;
@@ -285,7 +334,6 @@ export default function GitHubActivity() {
                   )}
                 </svg>
 
-                {/* Floating Tooltip */}
                 {hoveredCell && (
                   <div
                     className="heatmap-hover-tooltip"
@@ -306,30 +354,110 @@ export default function GitHubActivity() {
             )}
           </div>
 
-          {/* CARD FOOTER: LEGEND & LIVE STATUS */}
-          <div className="github-card-footer">
-            <div className="footer-status-label">
-              {hoveredCell ? (
-                <span>
-                  <strong>{hoveredCell.count}</strong> contribution
-                  {hoveredCell.count === 1 ? "" : "s"} on{" "}
-                  <strong>{formatContributionDate(hoveredCell.date)}</strong>
-                </span>
-              ) : (
-                <span>Hover or focus on any date to inspect contribution count</span>
-              )}
-            </div>
+          {/* CARD FOOTER: LEGEND & HOVER READOUT */}
+          {data && weeks.length > 0 && (
+            <div className="github-card-footer">
+              <div className="footer-status-label">
+                {hoveredCell ? (
+                  <span>
+                    <strong>{hoveredCell.count}</strong> contribution
+                    {hoveredCell.count === 1 ? "" : "s"} on{" "}
+                    <strong>{formatContributionDate(hoveredCell.date)}</strong>
+                  </span>
+                ) : (
+                  <span>Hover or focus any square for daily count</span>
+                )}
+              </div>
 
-            <div className="github-legend">
-              <span className="legend-label">Less</span>
-              <span className="legend-dot level-0" title="0 contributions" />
-              <span className="legend-dot level-1" title="1-3 contributions" />
-              <span className="legend-dot level-2" title="4-6 contributions" />
-              <span className="legend-dot level-3" title="7-9 contributions" />
-              <span className="legend-dot level-4" title="10+ contributions" />
-              <span className="legend-label">More</span>
+              <div className="github-legend">
+                <span className="legend-label">Less</span>
+                <span className="legend-dot level-0" title="0 contributions" />
+                <span className="legend-dot level-1" title="1-3 contributions" />
+                <span className="legend-dot level-2" title="4-6 contributions" />
+                <span className="legend-dot level-3" title="7-9 contributions" />
+                <span className="legend-dot level-4" title="10+ contributions" />
+                <span className="legend-label">More</span>
+              </div>
             </div>
+          )}
+        </div>
+
+        {/* FEATURED REPOSITORIES */}
+        <div className="github-repos-block">
+          <div className="github-repos-header">
+            <span className="meta-label">FEATURED REPOSITORIES</span>
           </div>
+
+          {reposLoading ? (
+            <div className="github-loading-state">
+              <RefreshCw size={15} className="spin-icon" />
+              <span>Loading repositories...</span>
+            </div>
+          ) : (
+            <div className="github-repos-grid">
+              {repos.map((repo) => (
+                <article key={repo.name} className="github-repo-card">
+                  <div className="repo-card-top">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="repo-name-link"
+                    >
+                      <FaGithub size={14} />
+                      <span>{repo.name}</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+
+                    {repo.homepage && (
+                      <a
+                        href={repo.homepage}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="repo-demo-link"
+                        title={`Live demo for ${repo.name}`}
+                      >
+                        <ExternalLink size={12} />
+                        <span>Live</span>
+                      </a>
+                    )}
+                  </div>
+
+                  {repo.description && (
+                    <p className="repo-desc">{repo.description}</p>
+                  )}
+
+                  <div className="repo-meta-row">
+                    {repo.language && (
+                      <span className="repo-lang">
+                        <span
+                          className="repo-lang-dot"
+                          style={{
+                            backgroundColor:
+                              LANG_COLORS[repo.language] || "var(--accent-lime)",
+                          }}
+                        />
+                        <span>{repo.language}</span>
+                      </span>
+                    )}
+
+                    {repo.stars > 0 && (
+                      <span className="repo-stat" title={`${repo.stars} stars`}>
+                        <Star size={12} />
+                        <span>{repo.stars}</span>
+                      </span>
+                    )}
+
+                    {repo.updatedAt && (
+                      <span className="repo-updated">
+                        Updated {formatRepoUpdatedDate(repo.updatedAt)}
+                      </span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

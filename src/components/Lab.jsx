@@ -18,7 +18,7 @@ function Lab() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">02</span>
+            <span className="mono-num">04</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">EXPERIMENTAL PLAYGROUND</span>
           </div>
@@ -51,7 +51,7 @@ function Lab() {
         {/* LAB CARDS GRID */}
         <div className="lab-grid">
           {filteredExperiments.map((item) => (
-            <div key={item.id} className="lab-card" data-cursor="INSPECT">
+            <div key={item.id} className="lab-card">
               <div className="lab-card-top">
                 <span className="lab-category">{item.category}</span>
                 <span className="lab-status-tag">

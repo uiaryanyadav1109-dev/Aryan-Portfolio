@@ -1,12 +1,25 @@
 import { ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { BrandLockup } from "./BrandLogo";
 
-function Footer() {
+function Footer({ onNavigate, isSubPage = false }) {
   const currentYear = new Date().getFullYear();
+  const resumePath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
+      : "/resume/Aryan_Yadav_Resume.pdf";
 
   const handleScrollTop = (e) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSectionLink = (e, sectionId) => {
+    if (isSubPage && onNavigate) {
+      e.preventDefault();
+      onNavigate(`/#${sectionId}`);
+    }
   };
 
   return (
@@ -15,28 +28,28 @@ function Footer() {
         {/* BRAND COLUMN */}
         <div className="footer-col-brand">
           <div className="footer-brand-title">
-            ARYAN YADAV <span className="text-muted">//</span> ENGINEERING &amp; EXPERIMENTS
+            <BrandLockup size={22} />
           </div>
           <p className="footer-tagline">
-            Turn ideas into useful systems. Built with clean architecture, high-contrast
-            typography, and deliberate focus.
+            B.Tech Computer Science &amp; Technology undergraduate building practical software,
+            AI/ML workflows, and full-stack systems.
           </p>
         </div>
 
         {/* NAVIGATION / ACTIONS */}
         <div className="footer-col-links">
           <div className="footer-nav-row">
-            <a href="#projects">Work</a>
+            <a href="#projects" onClick={(e) => handleSectionLink(e, "projects")}>Work</a>
             <span className="dot">•</span>
-            <a href="#about">About</a>
+            <a href="#about" onClick={(e) => handleSectionLink(e, "about")}>About</a>
             <span className="dot">•</span>
-            <a href="#lab">Lab</a>
+            <a href="#lab" onClick={(e) => handleSectionLink(e, "lab")}>Lab</a>
             <span className="dot">•</span>
-            <a href="#journey">Journey</a>
+            <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>
             <span className="dot">•</span>
-            <a href="#contact">Contact</a>
+            <a href="#contact" onClick={(e) => handleSectionLink(e, "contact")}>Contact</a>
             <span className="dot">•</span>
-            <a href="/resume/Aryan_Yadav_Resume.pdf" target="_blank" rel="noreferrer">
+            <a href={resumePath} target="_blank" rel="noreferrer">
               Resume ↗
             </a>
           </div>

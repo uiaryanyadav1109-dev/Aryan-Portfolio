@@ -6,8 +6,7 @@ import {
   ArrowUpRight,
   Send,
   MapPin,
-  Clock,
-  Sparkles,
+  FileText,
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
@@ -27,6 +26,11 @@ function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const directEmail = "uiaryanyadav1109@gmail.com";
+  const resumePath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
+      : "/resume/Aryan_Yadav_Resume.pdf";
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
@@ -76,7 +80,7 @@ function Contact() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">07</span>
+            <span className="mono-num">09</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">GET IN TOUCH</span>
           </div>
@@ -139,7 +143,7 @@ function Contact() {
               <div className="spec-row">
                 <span className="spec-label">STATUS:</span>
                 <span className="spec-value accent-lime">
-                  Available for Summer 2026 Internships
+                  Open to Software Engineering &amp; AI Internships
                 </span>
               </div>
 
@@ -149,7 +153,7 @@ function Contact() {
               </div>
             </div>
 
-            {/* SOCIAL REACH */}
+            {/* SOCIAL & RESUME REACH */}
             <div className="contact-social-links-grid">
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
@@ -182,6 +186,23 @@ function Contact() {
                 </div>
                 <ArrowUpRight size={15} className="reach-arrow" />
               </a>
+
+              <a
+                href={resumePath}
+                target="_blank"
+                rel="noreferrer"
+                download="Aryan_Yadav_Resume.pdf"
+                className="social-reach-card"
+              >
+                <div className="reach-icon-wrap">
+                  <FileText size={18} />
+                </div>
+                <div>
+                  <div className="reach-title">Resume (PDF)</div>
+                  <div className="reach-handle">Aryan_Yadav_Resume.pdf</div>
+                </div>
+                <ArrowUpRight size={15} className="reach-arrow" />
+              </a>
             </div>
           </div>
 
@@ -190,7 +211,7 @@ function Contact() {
             <form onSubmit={handleSubmit} className="editorial-form" noValidate>
               <div className="form-header">
                 <h3>Send a Message</h3>
-                <p>Deliver directly to my inbox via Web3Forms.</p>
+                <p>Send a message directly or email {directEmail}.</p>
               </div>
 
               {/* FEEDBACK ALERT */}
@@ -206,7 +227,20 @@ function Contact() {
                   ) : (
                     <AlertCircle size={16} />
                   )}
-                  <span>{feedback.message}</span>
+                  <span>
+                    {feedback.message}
+                    {feedback.type === "error" && (
+                      <>
+                        {" "}
+                        <a
+                          href={`mailto:${directEmail}`}
+                          style={{ textDecoration: "underline", color: "inherit" }}
+                        >
+                          Open Mail App
+                        </a>
+                      </>
+                    )}
+                  </span>
                 </div>
               )}
 

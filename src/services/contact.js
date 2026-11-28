@@ -169,10 +169,8 @@ export async function submitContactForm(formData) {
     );
   }
 
-  // Read environment endpoints (with active Web3Forms access key fallback)
-  const web3FormsKey =
-    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
-    "a5e12755-5eae-454e-a2fe-129f76fb98f5";
+  // Read environment endpoints (no hardcoded keys in client bundle)
+  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
   const customApiUrl = import.meta.env.VITE_CONTACT_API_URL;
 
@@ -332,21 +330,8 @@ export async function submitContactForm(formData) {
     console.warn("FormSubmit delivery failed, falling back to local vault:", err);
   }
 
-  // 7. Strategy E: Local Storage Safe-Vault (Offline / Network Fallback)
-  // When network drops, save safely and confirm
-  await new Promise((resolve) => setTimeout(resolve, 600));
-
-  backupMessageLocally({
-    name,
-    email,
-    message,
-    delivered: false,
-    channel: "local_vault",
-  });
-
-  return {
-    success: true,
-    message: `Thank you, ${name}! Your message has been securely recorded. You can also reach me directly at ${recipientEmail}!`,
-    channel: "local_vault",
-  };
+  // No channel succeeded — throw an honest error instead of faking delivery
+  throw new Error(
+    `Unable to send message through the form right now. Please email ${recipientEmail} directly.`
+  );
 }

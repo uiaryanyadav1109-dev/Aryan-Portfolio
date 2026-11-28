@@ -1,59 +1,94 @@
 export const articles = [
   {
-    id: "voice-cloning-defense",
-    title: "Detecting Voice Clones in Real-Time Banking Audio Streams",
-    category: "AI Security",
+    id: "common-telemetry-schema-greenops",
+    title: "Designing a Common Telemetry Schema Across Host Environments",
+    summary:
+      "How I structured GreenOps host metrics so CPU, memory, and idle advisories stay consistent across bare-metal Linux, Windows dev machines, and containers.",
+    relatedProject: "GreenOps",
+    relatedProjectId: "greenops",
+    date: "Nov 2026",
     readTime: "4 min read",
-    date: "Aug 2024",
-    summary:
-      "How spectral frequency anomaly detection and low-latency audio pipelines identify synthetic speech artifacts before fraudulent transactions execute.",
-    tags: ["Voice AI", "Audio DSP", "Cybersecurity", "FastAPI"],
-    problem:
-      "Traditional banking phone verification relies on voice biometric match scores that are vulnerable to diffusion-based generative voice clones trained on under 10 seconds of sample audio.",
-    solution:
-      "Built a hybrid pipeline combining short-time Fourier transform (STFT) spectral analysis with an anomaly classifier that checks for unnatural phase consistency and vocoder artifact frequencies.",
-    metrics: [
-      "Streaming chunked audio processing (<200ms per window)",
-      "Evaluation against synthetic vocoder frequency test vectors",
-      "Zero plain-text audio storage with in-memory streaming"
-    ],
+    codeSnippet: {
+      label: "greenops/schema.py",
+      code: `def normalize_sample(cpu_cores, mem, power_watts=None):
+    is_idle = all(core < 8.0 for core in cpu_cores)
+    return {
+        "cpu_avg": round(sum(cpu_cores) / len(cpu_cores), 2),
+        "ram_used_mb": mem.used // (1024 * 1024),
+        "power_watts": power_watts,  # None when virtualized
+        "advisory": "DOWNSIZE_CANDIDATE" if is_idle else "ACTIVE",
+    }`,
+    },
+    sections: {
+      problem:
+        "While building GreenOps, the telemetry collector needed to report host utilization consistently whether it was running on a local Linux machine, a Windows laptop during development, or inside a Docker container.",
+      whyDifficult:
+        "Hardware power sensors and thermal interfaces vary across operating systems and are often completely absent inside virtualized containers. A rigid schema that expected hardware wattage caused collector crashes or misleading zeroes.",
+      whatITried:
+        "I initially attempted to read OS-specific sysfs power files directly and fall back to zero when missing. That made downstream idle detection treat unmeasured nodes as zero-power.",
+      whatWorked:
+        "Separating core utilization metrics (CPU per-core percent and RAM footprint via psutil) from optional hardware sensors worked reliably. Treating missing power telemetry as explicit null values prevented false efficiency readings.",
+      finalSolution:
+        "I standardized on a normalized JSON and Prometheus-compatible payload with required CPU/memory fields, an explicit nullable power field, and a deterministic idle advisory computed from per-core utilization.",
+      whatILearned:
+        "Monitoring tools should never guess or zero-fill missing hardware signals. Explicit nullability and consistent base counters keep downstream dashboards honest.",
+    },
   },
   {
-    id: "cadastral-gis-nlams",
-    title: "Cadastral Geometry & Spatial Polygon Verification with Gemini & GIS",
-    category: "Full-Stack & GIS",
-    readTime: "5 min read",
-    date: "Oct 2024",
+    id: "api-security-guardrails-medicalai",
+    title: "Securing LLM API Keys and Non-Diagnostic Boundaries in MedicalAI",
     summary:
-      "Lessons learned building NLAMS: automating land acquisition dispute resolution, title verification, and cadastral overlap detection under hackathon pressure.",
-    tags: ["GIS", "Spatial Analysis", "FastAPI", "Gemini API"],
-    problem:
-      "Manual land acquisition reviews take months due to conflicting deed descriptions, irregular polygon borders, and multilingual legal deed terminology.",
-    solution:
-      "Engineered an automated parsing engine using Gemini for multilingual deed extraction paired with GIS spatial polygon overlap detection to verify plot boundaries automatically.",
-    metrics: [
-      "Automated preliminary boundary overlap classification",
-      "Instant polygon intersection flagging for dispute prevention",
-      "Automated valuation and survey report generation"
-    ],
+      "Moving Gemini API calls behind an Express proxy and structuring system prompts so preliminary symptom intake stays safe and never exposes credentials.",
+    relatedProject: "MedicalAI",
+    relatedProjectId: "medicalai",
+    date: "Oct 2026",
+    readTime: "4 min read",
+    codeSnippet: {
+      label: "server/routes/triage.js",
+      code: `const SYSTEM_BOUNDARY = [
+  "You are a preliminary health inquiry assistant.",
+  "Do not issue definitive medical diagnoses or prescriptions.",
+  "Ask clarifying questions and advise professional clinical care.",
+].join(" ");`,
+    },
+    sections: {
+      problem:
+        "Early prototypes of MedicalAI called the Gemini API directly from the React frontend, which risked exposing API credentials in client bundles and left prompt guardrails easy to bypass.",
+      whyDifficult:
+        "In a hackathon timeframe, client-side SDK calls are fast to wire up, but shipping a live public deployment on Render meant any visitor could inspect network traffic or prompt-inject the assistant into giving medical prescriptions.",
+      whatITried:
+        "At first I relied on client-side disclaimer banners and environment variables in Vite. However, Vite bundles `VITE_` variables directly into public JavaScript assets.",
+      whatWorked:
+        "Routing all symptom inquiry requests through a Node.js and Express backend proxy kept the Gemini API key strictly server-side and let the server prepend non-diagnostic system instructions on every turn.",
+      finalSolution:
+        "The React client authenticates users with Firebase and sends symptom messages to the Express proxy, which attaches the system safety boundary, forwards the request to Gemini 1.5 Flash, and returns structured guidance.",
+      whatILearned:
+        "Frontend disclaimers are UI, not security. Any API key or model safety instruction that matters must live on a server boundary you control.",
+    },
   },
   {
-    id: "latency-sensitive-ai-architecture",
-    title: "Designing Latency-Sensitive Full-Stack AI Ecosystems",
-    category: "System Architecture",
+    id: "deduplicating-campus-tickets-campusfixit",
+    title: "Preventing Duplicate Facility Reports with 15m Proximity Checks",
+    summary:
+      "Handling multiple students reporting the same broken classroom equipment in CampusFixIt using simple geospatial distance filtering and PostgreSQL.",
+    relatedProject: "CampusFixIt",
+    relatedProjectId: "campusfixit",
+    date: "Sep 2026",
     readTime: "3 min read",
-    date: "Dec 2024",
-    summary:
-      "Balancing client-side responsiveness and server-side LLM orchestration in modern AI platforms: caching strategies, streaming tokens, and relational modeling.",
-    tags: ["Next.js", "Node.js", "PostgreSQL", "System Design"],
-    problem:
-      "LLM inference latency can degrade interactive user workflows if prompts, roadmaps, and career matching queries are treated as blocking synchronous requests.",
-    solution:
-      "Implemented optimistic UI updates, streaming response tokens via Server-Sent Events, and multi-tier edge caching for common academic curricula and roadmap trees.",
-    metrics: [
-      "Instant visual response (<50ms) using optimistic state",
-      "Streaming token delivery via Server-Sent Events",
-      "Structured JSON schema enforcement via Zod"
-    ],
+    codeSnippet: null,
+    sections: {
+      problem:
+        "When a projector or water cooler breaks in a busy college building, several students may submit separate maintenance tickets for the exact same issue within minutes.",
+      whyDifficult:
+        "Asking students to search a long list of existing tickets before submitting adds friction and discourages reporting, while running a dedicated GIS spatial database extension was overkill for a campus prototype.",
+      whatITried:
+        "I first considered strict category-plus-room-number matching, but students often entered room names inconsistently (e.g., 'Lab 3' vs 'Room 304').",
+      whatWorked:
+        "Using the Leaflet GIS pin coordinates already captured on the form to check open tickets within a 15-meter radius in the same category caught near-identical reports without relying on exact text matches.",
+      finalSolution:
+        "Before creating a new PostgreSQL record via Prisma, the Express endpoint queries open tickets in the same category within 15 meters and lets the student upvote or attach context to the existing ticket instead.",
+      whatILearned:
+        "Simple coordinate math paired with relational status filters solves real UX duplication problems without adding heavy infrastructure.",
+    },
   },
 ];

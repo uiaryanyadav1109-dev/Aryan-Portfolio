@@ -12,7 +12,7 @@ export default function CurrentlyExploring() {
         <div className="exploring-shell">
           <div className="exploring-intro-col">
             <div className="header-meta-tag">
-              <span className="mono-num">07</span>
+              <span className="mono-num">08</span>
               <span className="meta-divider">—</span>
               <span className="meta-label">ONGOING CURIOSITY</span>
             </div>

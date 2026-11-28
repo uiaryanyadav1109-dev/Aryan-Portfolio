@@ -258,16 +258,18 @@ export default function ProjectDetail({ projectId, onNavigate }) {
             <span>10</span> Project Links
           </div>
           <div className="case-links-row">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="project-action-link"
-            >
-              <FaGithub size={15} />
-              <span>GitHub Repository</span>
-              <ArrowUpRight size={13} />
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="project-action-link"
+              >
+                <FaGithub size={15} />
+                <span>GitHub Repository</span>
+                <ArrowUpRight size={13} />
+              </a>
+            )}
             {project.demo && (
               <a
                 href={project.demo}
@@ -312,11 +314,11 @@ export function ProjectVisualPreview({ project }) {
         <div className="preview-editorial-bar">
           <Code2 size={13} className="preview-bar-icon" />
           <span className="window-file-name">
-            greenops/daemon.py — Host Telemetry Sampler
+            Illustration — Host Telemetry Schema (greenops/daemon.py)
           </span>
         </div>
         <pre className="code-snippet-body">
-          <code>{`# Host resource sampler & Prometheus exporter
+          <code>{`# Illustrative host sampler & Prometheus payload shape
 import psutil
 
 def sample_node_telemetry():
@@ -340,17 +342,17 @@ def sample_node_telemetry():
         <div className="preview-editorial-bar">
           <Shield size={13} className="preview-bar-icon" />
           <span className="window-file-name">
-            medicalai-1.onrender.com — Preliminary Triage Flow
+            Illustration — Non-Diagnostic Server Boundary
           </span>
         </div>
         <div className="clinical-dialogue-body">
           <div className="dialogue-bubble user">
-            <span className="bubble-sender">PATIENT INTAKE</span>
-            &ldquo;Persistent dull headache and eye fatigue after 6 hours of screen work.&rdquo;
+            <span className="bubble-sender">CLIENT → EXPRESS PROXY</span>
+            Firebase-authenticated patient inquiry routed to server boundary (API key kept server-side).
           </div>
           <div className="dialogue-bubble ai">
-            <span className="bubble-sender">GEMINI PRELIMINARY GUIDE</span>
-            Clarifying questions: Are you experiencing blurred vision, neck stiffness, or light sensitivity? Note: This is preliminary guidance, not a medical diagnosis.
+            <span className="bubble-sender">SYSTEM GUARDRAIL → GEMINI 1.5 FLASH</span>
+            Prepends non-diagnostic instructions: ask clarifying questions, avoid prescriptions, and advise clinical care.
           </div>
         </div>
       </div>
@@ -362,22 +364,22 @@ def sample_node_telemetry():
       <div className="ticket-preview-window">
         <div className="ticket-card-mockup">
           <div className="ticket-header">
-            <span className="ticket-id">TICKET #1042</span>
+            <span className="ticket-id">ILLUSTRATION — WORKFLOW</span>
             <span className="ticket-status-pill investigating">
-              ASSIGNED • IN PROGRESS
+              PRISMA + LEAFLET GIS
             </span>
           </div>
           <div className="ticket-title">
-            Lab 3 — Projector HDMI Signal Loss
+            Geo-Tagged Facility Intake &amp; Deduplication
           </div>
           <div className="ticket-meta-grid">
             <div>
-              <span>LOCATION</span>
-              <strong>CS Dept, Block B, Room 304</strong>
+              <span>LOCATION INPUT</span>
+              <strong>Leaflet GIS Coordinate Pin</strong>
             </div>
             <div>
-              <span>CLUSTER CHECK</span>
-              <strong>0 duplicates within 15m</strong>
+              <span>PROXIMITY CHECK</span>
+              <strong>15m Radius Open-Ticket Filter</strong>
             </div>
           </div>
         </div>
@@ -394,7 +396,7 @@ def sample_node_telemetry():
       <div className="preview-editorial-bar">
         <Code2 size={13} className="preview-bar-icon" />
         <span className="window-file-name">
-          Shapely GIS — Cadastral Polygon Audit
+          Illustration — Shapely Cadastral Polygon Check
         </span>
       </div>
       <pre className="code-snippet-body">

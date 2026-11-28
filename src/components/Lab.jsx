@@ -1,15 +1,24 @@
 import { useState } from "react";
-import { ArrowUpRight, Activity, Gauge } from "lucide-react";
+import { ArrowUpRight, Activity } from "lucide-react";
 import { labExperiments } from "../data/lab.js";
 
-const LAB_FILTERS = ["ALL", "AI & SYSTEMS", "HARDWARE & IOT", "GENERATIVE AI", "BACKEND ARCHITECTURE"];
+const LAB_FILTERS = [
+  "ALL",
+  "AI & SYSTEMS",
+  "HARDWARE & IOT",
+  "GENERATIVE AI",
+  "BACKEND ARCHITECTURE",
+];
 
 function Lab() {
   const [activeFilter, setActiveFilter] = useState("ALL");
 
   const filteredExperiments = labExperiments.filter((item) => {
     if (activeFilter === "ALL") return true;
-    return item.category.toUpperCase().includes(activeFilter) || activeFilter.includes(item.category.toUpperCase());
+    return (
+      item.category.toUpperCase().includes(activeFilter) ||
+      activeFilter.includes(item.category.toUpperCase())
+    );
   });
 
   return (
@@ -28,9 +37,8 @@ function Lab() {
           </h2>
 
           <p className="editorial-lead">
-            A home for exploratory scripts, edge hardware benchmarks, local LLM tests,
-            and small developer prototypes. Not every experiment is a full product; some
-            exist purely to push understanding.
+            Exploratory scripts, hardware prototypes, and retrieval experiments
+            investigating specific systems questions.
           </p>
 
           {/* LAB FILTER TABS */}
@@ -60,14 +68,12 @@ function Lab() {
               </div>
 
               <h3 className="lab-title">{item.title}</h3>
-              <p className="lab-summary">{item.summary}</p>
-
-              {item.metric && (
-                <div className="lab-metric-chip">
-                  <Gauge size={12} />
-                  <span>{item.metric}</span>
-                </div>
-              )}
+              <p className="lab-summary">
+                <strong>Question:</strong> {item.question}
+              </p>
+              <p className="lab-summary">
+                <strong>Implemented:</strong> {item.implemented}
+              </p>
 
               <div className="lab-tags-row">
                 {item.tags.map((tag) => (
@@ -85,9 +91,9 @@ function Lab() {
                     target="_blank"
                     rel="noreferrer"
                     className="lab-code-link"
-                    aria-label={`View code for ${item.title}`}
+                    aria-label={`${item.linkLabel || "View code"} for ${item.title}`}
                   >
-                    <span>Inspect Code</span>
+                    <span>{item.linkLabel || "View Repository"}</span>
                     <ArrowUpRight size={13} />
                   </a>
                 )}

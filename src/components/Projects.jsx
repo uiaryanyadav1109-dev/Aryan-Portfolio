@@ -97,16 +97,18 @@ function Projects({ onOpenProject }) {
                       <span>Read Case Study</span>
                       <ArrowRight size={14} />
                     </a>
-                    <a
-                      href={greenops.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-action-link secondary"
-                    >
-                      <FaGithub size={14} />
-                      <span>GitHub</span>
-                      <ArrowUpRight size={13} />
-                    </a>
+                    {greenops.github && (
+                      <a
+                        href={greenops.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <FaGithub size={14} />
+                        <span>GitHub</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -257,16 +259,18 @@ function Projects({ onOpenProject }) {
                       <span>Read Case Study</span>
                       <ArrowRight size={14} />
                     </a>
-                    <a
-                      href={campusfixit.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-action-link secondary"
-                    >
-                      <FaGithub size={14} />
-                      <span>GitHub</span>
-                      <ArrowUpRight size={13} />
-                    </a>
+                    {campusfixit.github && (
+                      <a
+                        href={campusfixit.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <FaGithub size={14} />
+                        <span>GitHub</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -331,15 +335,17 @@ function Projects({ onOpenProject }) {
                       <span>Demo</span>
                     </a>
                   )}
-                  <a
-                    href={proj.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-action-link secondary"
-                  >
-                    <FaGithub size={13} />
-                    <span>GitHub</span>
-                  </a>
+                  {proj.github && (
+                    <a
+                      href={proj.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action-link secondary"
+                    >
+                      <FaGithub size={13} />
+                      <span>GitHub</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

@@ -9189,6 +9189,25 @@ body,
   }
 }
 
+.toolkit-applied-line {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.toolkit-applied-line strong {
+  color: var(--accent-lime);
+  font-weight: 600;
+}
+
+[data-theme="light"] .toolkit-applied-line strong {
+  color: #386B0B;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

@@ -69,7 +69,7 @@ export const projects = [
       "Tested container packaging with Docker to confirm clean startup and endpoint reachability.",
       "Currently benchmarking multi-container resource sampling under simulated load.",
     ],
-    github: "https://github.com/uiaryanyadav1109-dev",
+    github: null,
     demo: null,
   },
 
@@ -218,7 +218,7 @@ export const projects = [
       "Validated end-to-end ticket creation, proximity clustering, and status transition workflows locally against PostgreSQL.",
       "Verified responsive intake forms across mobile and desktop viewports.",
     ],
-    github: "https://github.com/uiaryanyadav1109-dev",
+    github: null,
     demo: null,
   },
 
@@ -279,7 +279,7 @@ export const projects = [
       "Scanned generated PNG and SVG outputs across iOS and Android camera readers at multiple print sizes.",
       "Verified zero outbound network requests during generation via browser DevTools.",
     ],
-    github: "https://github.com/uiaryanyadav1109-dev",
+    github: null,
     demo: null,
   },
 

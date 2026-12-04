@@ -344,5 +344,176 @@ export const projects = [
     github: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
     demo: "https://niladri21.github.io/NLAMS-1/",
   },
+
+  {
+    id: "studentos",
+    order: "06",
+    title: "StudentOS",
+    subtitle: "AI Academic & Career Copilot",
+    category: "Full-Stack Web",
+    status: "In Development",
+    featured: false,
+    featuredRank: 6,
+    visualType: "none",
+    tagline:
+      "AI-powered student success and career platform connecting academic productivity, skill development, and employment workflows.",
+    problem:
+      "Students juggle fragmented tools for coursework planning, skill tracking, resume preparation, and job discovery without a unified academic-to-career workflow.",
+    whoExperiencesIt:
+      "College students organizing their academic milestones and career readiness, alongside recruiters evaluating student portfolios.",
+    solution:
+      "A unified Next.js and PostgreSQL/Prisma platform combining structured academic productivity modules, AI-assisted career tools, and recruiter-facing candidate profiles.",
+    description:
+      "StudentOS is an in-development student success and career copilot designed to connect academic productivity, skill development, career preparation, and employment opportunities in one workspace.",
+    contribution:
+      "Designing the full-stack Next.js and TypeScript architecture, PostgreSQL/Prisma data models, Firebase auth integration, and AI-assisted student and career workflows.",
+    architectureFlow: [
+      { layer: "Frontend", detail: "React + Next.js (TypeScript, Tailwind CSS)" },
+      { layer: "Auth", detail: "Firebase Authentication" },
+      { layer: "Backend", detail: "Node.js API Routes" },
+      { layer: "ORM & DB", detail: "Prisma ORM + PostgreSQL" },
+      { layer: "AI Layer", detail: "Applied LLM Career & Study Workflows" },
+    ],
+    tech: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Prisma", "Firebase"],
+    techDecisions: [
+      {
+        tech: "Next.js + TypeScript",
+        reason:
+          "Provides type-safe full-stack routing, server-side rendering, and structured component architecture for multi-role student and recruiter views.",
+      },
+      {
+        tech: "PostgreSQL + Prisma",
+        reason:
+          "Models relational links between academic tasks, skill milestones, and career profiles with clean schema migrations.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Balancing student productivity with recruiter visibility",
+        resolution:
+          "Separating private academic planning state from curated, opt-in public candidate profile views.",
+      },
+    ],
+    features: [
+      { label: "Student academic productivity & workflow structure", state: "In Progress" },
+      { label: "AI-assisted career & skill preparation tools", state: "In Progress" },
+      { label: "Recruiter-facing candidate profile architecture", state: "Planned" },
+    ],
+    testingValidation: [
+      "Currently under active development; schema and core workflow prototypes are being iterated locally.",
+    ],
+    github: "https://github.com/uiaryanyadav1109-dev",
+    demo: null,
+  },
+
+  {
+    id: "voiceshield",
+    order: "07",
+    title: "VoiceShield",
+    subtitle: "AI-Powered Voice Fraud Protection",
+    category: "AI Security",
+    status: "Experimental Concept",
+    featured: false,
+    featuredRank: 7,
+    visualType: "none",
+    tagline:
+      "Security-focused concept addressing AI-generated voice cloning, synthetic impersonation, and banking fraud.",
+    problem:
+      "Modern generative voice models can clone a speaker's voice from short audio samples, creating impersonation risks during phone-based banking and identity verification.",
+    whoExperiencesIt:
+      "Banking fraud-prevention teams and users exposed to synthetic voice social-engineering attacks.",
+    solution:
+      "An experimental audio-analysis pipeline concept exploring spectral anomaly detection to flag synthetic voice artifacts before fraudulent actions complete.",
+    description:
+      "VoiceShield is a security-focused project concept exploring how spectral analysis and AI detection pipelines can help identify AI-generated voice cloning and impersonation in banking call workflows.",
+    contribution:
+      "Designed the conceptual detection pipeline, researched vocoder artifact signatures, and prototyped Python audio-inspection logic.",
+    disclaimer:
+      "Experimental concept and research prototype—focused on exploring synthetic audio fraud detection patterns rather than production banking deployment.",
+    architectureFlow: [
+      { layer: "Audio Input", detail: "Streaming Voice Frame Buffer" },
+      { layer: "DSP", detail: "Spectral & Frequency Feature Extraction" },
+      { layer: "Detection", detail: "Synthetic Artifact Classifier (Concept)" },
+      { layer: "Alerting", detail: "Risk Flagging API" },
+    ],
+    tech: ["Python", "AI Security", "Voice AI", "Fraud Detection"],
+    techDecisions: [
+      {
+        tech: "In-Memory Stream Inspection",
+        reason:
+          "Designed conceptually to avoid persisting raw sensitive banking call audio to disk.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Distinguishing compressed phone audio from vocoder artifacts",
+        resolution:
+          "Investigating narrow-band telephony codec distortion versus neural vocoder phase inconsistencies.",
+      },
+    ],
+    features: [
+      { label: "Voice-cloning threat model & pipeline architecture", state: "Concept" },
+      { label: "Spectral frequency inspection prototype", state: "Experimental" },
+    ],
+    testingValidation: [
+      "Conceptual architecture and experimental audio feature tests conducted in local Python environment.",
+    ],
+    github: "https://github.com/uiaryanyadav1109-dev",
+    demo: null,
+  },
+
+  {
+    id: "saral",
+    order: "08",
+    title: "Saral",
+    subtitle: "AI Document Simplification",
+    category: "Generative AI",
+    status: "In Development",
+    featured: false,
+    featuredRank: 8,
+    visualType: "none",
+    tagline:
+      "Making complex documents easier to understand through simplified explanations, summaries, key info, and action items.",
+    problem:
+      "Legal notices, institutional policies, and official forms are often written in dense jargon that makes critical deadlines and obligations hard to understand.",
+    whoExperiencesIt:
+      "Students, citizens, and everyday readers navigating complex documents without legal or domain expertise.",
+    solution:
+      "An AI-assisted document simplification interface that breaks dense text into plain-language explanations, key highlights, important dates, and clear action items.",
+    description:
+      "Saral focuses on document accessibility—transforming complex documents into simplified explanations, structured summaries, key information, and actionable next steps.",
+    contribution:
+      "Building the React interface and structured Generative AI extraction prompts for plain-language summaries and action-item breakdown.",
+    architectureFlow: [
+      { layer: "Input", detail: "Document Text / Upload" },
+      { layer: "Extraction", detail: "Structured Prompt Pipeline" },
+      { layer: "Output", detail: "Summary, Key Info & Action Items" },
+      { layer: "UI", detail: "Accessible React Reader" },
+    ],
+    tech: ["React", "Generative AI", "Document AI", "Accessibility"],
+    techDecisions: [
+      {
+        tech: "Structured Output Sections",
+        reason:
+          "Separates plain-language summary, important dates, and action items so readers can scan obligations immediately.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Preserving accuracy while simplifying technical phrasing",
+        resolution:
+          "Structuring prompts to retain exact dates, numbers, and conditions while rewriting surrounding prose.",
+      },
+    ],
+    features: [
+      { label: "Plain-language document summarization", state: "In Progress" },
+      { label: "Key information & action-item extraction", state: "In Progress" },
+    ],
+    testingValidation: [
+      "Iterating on prompt structure and accessible UI layout with sample policy and notice texts.",
+    ],
+    github: "https://github.com/uiaryanyadav1109-dev",
+    demo: null,
+  },
 ];
 

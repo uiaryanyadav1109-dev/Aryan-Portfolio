@@ -98,16 +98,18 @@ export default function ProjectDetail({ projectId, onNavigate }) {
                 <ArrowUpRight size={14} />
               </a>
             )}
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-outline"
-            >
-              <FaGithub size={15} />
-              <span>GitHub Repository</span>
-              <ArrowUpRight size={14} />
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline"
+              >
+                <FaGithub size={15} />
+                <span>GitHub Repository</span>
+                <ArrowUpRight size={14} />
+              </a>
+            )}
           </div>
         </header>
 
@@ -387,7 +389,11 @@ def sample_node_telemetry():
     );
   }
 
-  if (project.visualType === "canvas") {
+  if (project.visualType === "canvas" || project.visualType === "none") {
+    return null;
+  }
+
+  if (project.visualType !== "gis") {
     return null;
   }
 

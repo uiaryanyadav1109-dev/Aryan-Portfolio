@@ -10,10 +10,8 @@ import EngineeringNotes from "./components/EngineeringNotes";
 import NoteDetail from "./components/NoteDetail";
 import Lab from "./components/Lab";
 import About from "./components/About";
-import MyJourney from "./components/MyJourney";
 import Achievements from "./components/Achievements";
 import AchievementsPage from "./components/AchievementsPage";
-import CurrentlyExploring from "./components/CurrentlyExploring";
 import Toolkit from "./components/Toolkit";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -242,9 +240,7 @@ function AppContent() {
               <EngineeringNotes onOpenNote={(id) => navigateTo(`/notes/${id}`)} />
               <Lab />
               <About />
-              <MyJourney onNavigate={navigateTo} />
               <Achievements onOpenAll={() => navigateTo("/achievements")} />
-              <CurrentlyExploring />
               <Toolkit />
               <Contact />
             </>

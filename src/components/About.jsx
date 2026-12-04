@@ -1,30 +1,12 @@
 import { GraduationCap, MapPin } from "lucide-react";
 
 const technicalInterests = [
-  "Software engineering & full-stack development",
-  "AI/ML & applied LLM workflows",
-  "Infrastructure monitoring & systems",
-  "Hardware & ESP32 / IoT experiments",
-  "Hackathons & practical problem-solving",
-];
-
-const personalInterests = [
-  {
-    title: "Music & Instruments",
-    note: "Listening to music and playing instruments to unwind.",
-  },
-  {
-    title: "Sketching",
-    note: "Freehand drawing and visual sketches on paper.",
-  },
-  {
-    title: "Reading & Writing",
-    note: "Books, essays, and writing down ideas away from a screen.",
-  },
-  {
-    title: "Travelling",
-    note: "Getting outdoors, exploring new places, and stepping away from the desk.",
-  },
+  "Artificial Intelligence & Machine Learning",
+  "Generative AI & Large Language Models",
+  "Full-Stack Web Development",
+  "Cybersecurity & AI Security",
+  "Hackathons, rapid prototyping & real-world problem-solving",
+  "Hardware & IoT exploration",
 ];
 
 function About() {
@@ -85,24 +67,16 @@ function About() {
             </div>
           </div>
 
-          {/* RIGHT: OUTSIDE TECHNOLOGY */}
+          {/* RIGHT: EDUCATION & FOCUS */}
           <div className="about-passions-col">
             <div className="passions-card">
               <div className="passions-header">
-                <span className="passions-tag">OUTSIDE TECHNOLOGY</span>
+                <span className="passions-tag">EDUCATION &amp; APPROACH</span>
                 <p className="passions-intro">
-                  Outside tech, I enjoy music, playing musical instruments,
-                  sketching, reading, writing, and travelling.
+                  B.Tech in Computer Science &amp; Technology at JIS College of Engineering.
+                  I learn actively by building practical software, shipping full-stack tools,
+                  and collaborating in hackathons.
                 </p>
-              </div>
-
-              <div className="passions-list">
-                {personalInterests.map((item) => (
-                  <div key={item.title} className="passion-entry">
-                    <h3 className="passion-heading">{item.title}</h3>
-                    <p className="passion-desc">{item.note}</p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>

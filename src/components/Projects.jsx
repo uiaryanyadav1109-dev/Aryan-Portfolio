@@ -291,7 +291,7 @@ function Projects({ onOpenProject }) {
           )}
         </div>
 
-        {/* MORE ENGINEERING WORK (QR NOVA, NLAMS, STUDENTOS, VOICESHIELD, SARAL) */}
+        {/* MORE ENGINEERING WORK (QR NOVA, NLAMS, STUDENTOS, VOICESHIELD, SARAL, FOCUSFLOW) */}
         <div className="secondary-projects-block">
           <div className="secondary-block-header">
             <span className="meta-label">ADDITIONAL PROJECTS &amp; UTILITIES</span>

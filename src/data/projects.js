@@ -515,5 +515,58 @@ export const projects = [
     github: "https://github.com/uiaryanyadav1109-dev",
     demo: null,
   },
+
+  {
+    id: "focusflow",
+    order: "09",
+    title: "FocusFlow",
+    subtitle: "Focus Timer & Distraction-Free Productivity Workspace",
+    category: "Full-Stack Web",
+    status: "Live Deployment",
+    featured: false,
+    featuredRank: 9,
+    visualType: "none",
+    tagline:
+      "Structured focus sessions, task prioritization, and distraction-free deep work tracking.",
+    problem:
+      "Context switching and cluttered productivity tools make it difficult to maintain sustained deep-work sessions and track daily task completion.",
+    whoExperiencesIt:
+      "Students and developers looking for a lightweight, focused workspace to manage study blocks and coding sprints.",
+    solution:
+      "A clean productivity web application combining structured focus timers, task queues, and session tracking in a minimal interface.",
+    description:
+      "FocusFlow is a productivity application designed to support deep-work sessions, structured time-blocking, and simple task organization without unnecessary clutter.",
+    contribution:
+      "Designed and built the responsive frontend interface, focus session timer state management, and task workflow components.",
+    architectureFlow: [
+      { layer: "UI", detail: "React Productivity Workspace" },
+      { layer: "State", detail: "Session Timer & Task Queue Management" },
+      { layer: "Storage", detail: "Client-Side Persistence" },
+    ],
+    tech: ["React", "JavaScript", "CSS3", "Web APIs"],
+    techDecisions: [
+      {
+        tech: "Minimal Distraction-Free UI",
+        reason:
+          "Keeps active timer and current task front-and-center while hiding secondary controls during focus intervals.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Accurate timer state across tab switches",
+        resolution:
+          "Calculated elapsed time against timestamps rather than relying solely on interval tick counts.",
+      },
+    ],
+    features: [
+      { label: "Configurable focus & break session timer", state: "Implemented" },
+      { label: "Task queue & session tracking", state: "Implemented" },
+    ],
+    testingValidation: [
+      "Verified timer state transitions and responsive layout across desktop and mobile viewports.",
+    ],
+    github: "https://github.com/uiaryanyadav1109-dev/FocusFlow",
+    demo: "https://focusflow-focusly.vercel.app/",
+  },
 ];
 

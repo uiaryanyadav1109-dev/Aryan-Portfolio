@@ -11,6 +11,7 @@ const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour
 
 const FEATURED_REPO_NAMES = [
   "MedicalAI",
+  "FocusFlow",
   "NLAMS-1",
   "Aryan-Portfolio",
   "DSA",
@@ -27,6 +28,16 @@ const VERIFIED_REPO_FALLBACK = [
     updatedAt: "2026-10-14T15:47:18Z",
     homepage: "https://medicalai-1.onrender.com/",
     url: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
+  },
+  {
+    name: "FocusFlow",
+    description:
+      "Focus timer and distraction-free productivity workspace for structured deep-work sessions and task tracking.",
+    language: "JavaScript",
+    stars: 0,
+    updatedAt: "2026-12-04T00:00:00Z",
+    homepage: "https://focusflow-focusly.vercel.app/",
+    url: "https://github.com/uiaryanyadav1109-dev/FocusFlow",
   },
   {
     name: "NLAMS-1",

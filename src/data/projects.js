@@ -28,7 +28,7 @@ export const projects = [
       { layer: "API", detail: "FastAPI REST Service" },
       { layer: "UI", detail: "React Telemetry Dashboard" },
     ],
-    tech: ["Python", "FastAPI", "Docker", "Prometheus", "React"],
+    tech: ["Python", "psutil", "Pydantic", "Pandas", "NumPy", "FastAPI", "PostgreSQL"],
     techDecisions: [
       {
         tech: "Python + psutil",
@@ -69,7 +69,7 @@ export const projects = [
       "Tested container packaging with Docker to confirm clean startup and endpoint reachability.",
       "Currently benchmarking multi-container resource sampling under simulated load.",
     ],
-    github: null,
+    github: "https://github.com/uiaryanyadav1109-dev/GreenOps",
     demo: null,
   },
 
@@ -520,47 +520,48 @@ export const projects = [
     id: "focusflow",
     order: "09",
     title: "FocusFlow",
-    subtitle: "Focus Timer & Distraction-Free Productivity Workspace",
+    subtitle: "Productivity Web App & Chrome Extension",
     category: "Full-Stack Web",
     status: "Live Deployment",
     featured: false,
     featuredRank: 9,
     visualType: "none",
     tagline:
-      "Structured focus sessions, task prioritization, and distraction-free deep work tracking.",
+      "Task management, focus sessions, progress analytics, and achievement tracking in an installable app with a companion Chrome extension.",
     problem:
-      "Context switching and cluttered productivity tools make it difficult to maintain sustained deep-work sessions and track daily task completion.",
+      "Context switching and cluttered productivity tools make it difficult to maintain sustained deep-work sessions and track daily task completion across browser and web.",
     whoExperiencesIt:
-      "Students and developers looking for a lightweight, focused workspace to manage study blocks and coding sprints.",
+      "Students and developers looking for a lightweight, offline-oriented workspace to manage study blocks and coding sprints.",
     solution:
-      "A clean productivity web application combining structured focus timers, task queues, and session tracking in a minimal interface.",
+      "An installable, offline-oriented React productivity web app paired with a companion Chrome extension for seamless web-to-browser continuity.",
     description:
-      "FocusFlow is a productivity application designed to support deep-work sessions, structured time-blocking, and simple task organization without unnecessary clutter.",
+      "FocusFlow is a productivity web app and companion Chrome extension built for task management, focus sessions, progress analytics, and achievement tracking.",
     contribution:
-      "Designed and built the responsive frontend interface, focus session timer state management, and task workflow components.",
+      "Built the React productivity web app, companion Chrome extension using Browser Extension APIs, and continuity workflows between web and extension experiences.",
     architectureFlow: [
-      { layer: "UI", detail: "React Productivity Workspace" },
-      { layer: "State", detail: "Session Timer & Task Queue Management" },
-      { layer: "Storage", detail: "Client-Side Persistence" },
+      { layer: "Web App", detail: "Installable React Workspace (Offline-Oriented)" },
+      { layer: "Extension", detail: "Companion Chrome Extension (Browser Extension APIs)" },
+      { layer: "Features", detail: "Task Queue, Focus Timer & Progress Analytics" },
     ],
-    tech: ["React", "JavaScript", "CSS3", "Web APIs"],
+    tech: ["React", "JavaScript", "Browser Extension APIs"],
     techDecisions: [
       {
-        tech: "Minimal Distraction-Free UI",
+        tech: "Offline-Oriented Web App + Chrome Extension",
         reason:
-          "Keeps active timer and current task front-and-center while hiding secondary controls during focus intervals.",
+          "Keeps focus timers and task queues accessible without constant network dependency while syncing continuity with the browser extension.",
       },
     ],
     challenges: [
       {
-        challenge: "Accurate timer state across tab switches",
+        challenge: "Continuity between web app and Chrome extension",
         resolution:
-          "Calculated elapsed time against timestamps rather than relying solely on interval tick counts.",
+          "Aligned task and session state handling across the React web interface and Browser Extension APIs.",
       },
     ],
     features: [
-      { label: "Configurable focus & break session timer", state: "Implemented" },
-      { label: "Task queue & session tracking", state: "Implemented" },
+      { label: "Task management, focus sessions & progress analytics", state: "Implemented" },
+      { label: "Installable, offline-oriented web experience", state: "Implemented" },
+      { label: "Companion Chrome extension", state: "Implemented" },
     ],
     testingValidation: [
       "Verified timer state transitions and responsive layout across desktop and mobile viewports.",

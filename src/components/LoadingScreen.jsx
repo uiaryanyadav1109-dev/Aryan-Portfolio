@@ -1,121 +1,227 @@
 import { useEffect, useRef, useState } from "react";
 import { AYMonogram } from "./BrandLogo";
 
-const SENTENCE_GROUPS = [
-  "I build software,",
-  "explore AI,",
-  "and turn ideas",
-  "into working products.",
-];
+const IDENTITY_LINE = "AI/ML Enthusiast · Full-Stack Developer";
 
 /**
- * ARYAN — CINEMATIC INTRO LOADING SCREEN & FLIP HANDOFF
+ * ARYAN YADAV — SYNCHRONIZED LOADING SCREEN
  *
- * Stays awake until both the intro identity reveal AND the main page are ready,
- * then travels the AY logo into #navbar-brand-monogram and unmounts cleanly.
+ * Tracks real readiness milestones monotonically:
+ * 1. DOM & Theme initialized (25%)
+ * 2. Critical fonts ready via document.fonts.ready (55%)
+ * 3. Above-the-fold portrait (/images/developer.png) ready or cached (80%)
+ * 4. Window document complete (100%, capped at 2600ms max wait)
+ *
+ * Then executes the synchronized FLIP monogram handoff into the navbar.
  */
 function LoadingScreen({ onStartTravel, onComplete }) {
+  const [progress, setProgress] = useState(25);
   const [isTraveling, setIsTraveling] = useState(false);
+
   const logoStageRef = useRef(null);
-  const timersRef = useRef([]);
-  const hasStartedTravelRef = useRef(false);
+  const onStartTravelRef = useRef(onStartTravel);
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
+    onStartTravelRef.current = onStartTravel;
+    onCompleteRef.current = onComplete;
+  }, [onStartTravel, onComplete]);
+
+  useEffect(() => {
+    let isCancelled = false;
+    const timers = [];
+
     const reducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let minTimeDone = false;
-    let pageReady = typeof document !== "undefined" && document.readyState === "complete";
+    const alreadyVisited = (() => {
+      try {
+        return sessionStorage.getItem("aryan_intro_seen") === "1";
+      } catch {
+        return false;
+      }
+    })();
 
-    const beginTravel = () => {
-      if (hasStartedTravelRef.current) return;
-      hasStartedTravelRef.current = true;
+    const basePrefix =
+      typeof window !== "undefined" &&
+      window.location.pathname.startsWith("/aryan-portfolio")
+        ? "/aryan-portfolio"
+        : "";
+    const portraitSrc = `${basePrefix}/images/developer.png`;
+
+    const state = {
+      fontsDone: false,
+      portraitDone: false,
+      windowDone: typeof document !== "undefined" && document.readyState === "complete",
+      minFloorDone: false,
+      handoffStarted: false,
+    };
+
+    const advanceProgress = (nextVal) => {
+      if (isCancelled) return;
+      setProgress((prev) => (nextVal > prev ? nextVal : prev));
+    };
+
+    const beginExitHandoff = () => {
+      if (isCancelled || state.handoffStarted) return;
+      state.handoffStarted = true;
+      advanceProgress(100);
+
+      try {
+        sessionStorage.setItem("aryan_intro_seen", "1");
+      } catch {
+        // Ignore storage errors
+      }
 
       if (reducedMotion) {
-        if (onStartTravel) onStartTravel();
-        if (onComplete) onComplete();
+        if (onStartTravelRef.current) onStartTravelRef.current();
+        if (onCompleteRef.current) onCompleteRef.current();
         return;
       }
 
-      const logoEl = logoStageRef.current;
-      const destEl = document.getElementById("navbar-brand-monogram");
+      // Brief settle so progress bar visually reaches 100% before FLIP travel
+      const settleTimer = setTimeout(() => {
+        if (isCancelled) return;
 
-      if (logoEl && destEl) {
-        const srcRect = logoEl.getBoundingClientRect();
-        const destRect = destEl.getBoundingClientRect();
+        const logoEl = logoStageRef.current;
+        const destEl = document.getElementById("navbar-brand-monogram");
 
-        if (srcRect.width > 0 && destRect.width > 0) {
-          const dx =
-            destRect.left + destRect.width / 2 - (srcRect.left + srcRect.width / 2);
-          const dy =
-            destRect.top + destRect.height / 2 - (srcRect.top + srcRect.height / 2);
-          const scale = destRect.width / srcRect.width;
+        if (logoEl && destEl) {
+          const srcRect = logoEl.getBoundingClientRect();
+          const destRect = destEl.getBoundingClientRect();
 
-          logoEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(
-            2
-          )}px, 0) scale(${scale.toFixed(4)})`;
+          if (srcRect.width > 0 && destRect.width > 0) {
+            const dx =
+              destRect.left + destRect.width / 2 - (srcRect.left + srcRect.width / 2);
+            const dy =
+              destRect.top + destRect.height / 2 - (srcRect.top + srcRect.height / 2);
+            const scale = destRect.width / srcRect.width;
+
+            logoEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(
+              2
+            )}px, 0) scale(${scale.toFixed(4)})`;
+          }
         }
-      }
 
-      setIsTraveling(true);
-      if (onStartTravel) onStartTravel();
+        setIsTraveling(true);
+        if (onStartTravelRef.current) onStartTravelRef.current();
 
-      const completeTimer = setTimeout(() => {
-        if (onComplete) onComplete();
-      }, 560);
-      timersRef.current.push(completeTimer);
+        const completeTimer = setTimeout(() => {
+          if (!isCancelled && onCompleteRef.current) {
+            onCompleteRef.current();
+          }
+        }, 480);
+        timers.push(completeTimer);
+      }, 140);
+
+      timers.push(settleTimer);
     };
 
-    const tryStartTravel = () => {
-      if (minTimeDone && pageReady) {
-        beginTravel();
+    const evaluateReadiness = () => {
+      if (isCancelled || state.handoffStarted) return;
+
+      let target = 25;
+      if (state.fontsDone) target = Math.max(target, 55);
+      if (state.portraitDone) target = Math.max(target, 80);
+      if (state.fontsDone && state.portraitDone && state.windowDone) {
+        target = 100;
+      }
+      advanceProgress(target);
+
+      if (
+        state.minFloorDone &&
+        state.fontsDone &&
+        state.portraitDone &&
+        state.windowDone
+      ) {
+        beginExitHandoff();
       }
     };
 
-    const minDelay = reducedMotion ? 180 : 1550;
+    // 1. Minimum anti-flicker floor (fast on cached/repeat visits, brief on first load)
+    const minFloorMs = reducedMotion ? 80 : alreadyVisited ? 220 : 480;
     const minTimer = setTimeout(() => {
-      minTimeDone = true;
-      tryStartTravel();
-    }, minDelay);
-    timersRef.current.push(minTimer);
+      state.minFloorDone = true;
+      evaluateReadiness();
+    }, minFloorMs);
+    timers.push(minTimer);
 
-    // Wait for window load + fonts if page is still loading, capped at 3500ms
-    const handleWindowLoad = () => {
-      pageReady = true;
-      tryStartTravel();
+    // 2. Critical fonts readiness
+    if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+      document.fonts.ready
+        .then(() => {
+          state.fontsDone = true;
+          evaluateReadiness();
+        })
+        .catch(() => {
+          state.fontsDone = true;
+          evaluateReadiness();
+        });
+    } else {
+      state.fontsDone = true;
+    }
+
+    // 3. Above-the-fold portrait readiness
+    const preloadImg = new Image();
+    preloadImg.onload = () => {
+      state.portraitDone = true;
+      evaluateReadiness();
     };
+    preloadImg.onerror = () => {
+      state.portraitDone = true;
+      evaluateReadiness();
+    };
+    preloadImg.src = portraitSrc;
+    if (preloadImg.complete) {
+      state.portraitDone = true;
+    }
 
-    if (!pageReady) {
+    // 4. Document load readiness
+    const handleWindowLoad = () => {
+      state.windowDone = true;
+      evaluateReadiness();
+    };
+    if (!state.windowDone && typeof window !== "undefined") {
       window.addEventListener("load", handleWindowLoad, { once: true });
     }
 
-    const readinessCapTimer = setTimeout(() => {
-      pageReady = true;
-      tryStartTravel();
-    }, 3500);
-    timersRef.current.push(readinessCapTimer);
+    // 5. Hard max wait cap (2600ms) so slow external resources never freeze the UI
+    const maxCapTimer = setTimeout(() => {
+      state.fontsDone = true;
+      state.portraitDone = true;
+      state.windowDone = true;
+      state.minFloorDone = true;
+      evaluateReadiness();
+    }, 2600);
+    timers.push(maxCapTimer);
+
+    evaluateReadiness();
 
     return () => {
-      window.removeEventListener("load", handleWindowLoad);
-      timersRef.current.forEach(clearTimeout);
-      timersRef.current = [];
+      isCancelled = true;
+      if (typeof window !== "undefined") {
+        window.removeEventListener("load", handleWindowLoad);
+      }
+      preloadImg.onload = null;
+      preloadImg.onerror = null;
+      timers.forEach(clearTimeout);
     };
-  }, [onComplete, onStartTravel]);
+  }, []);
 
   return (
     <div
       className={`loading-screen-viewport ${isTraveling ? "is-traveling" : ""}`}
       role="status"
-      aria-label="Loading Aryan Yadav portfolio"
+      aria-live="polite"
+      aria-label={`Loading Aryan Yadav portfolio: ${progress}%`}
     >
-      {/* Separate backdrop so the traveling logo remains crisp at opacity 1 */}
       <div className="loading-backdrop-layer" aria-hidden="true" />
 
       <div className="loading-center-stage">
         <div ref={logoStageRef} className="loading-logo-stage" aria-hidden="true">
-          <AYMonogram size={88} animated className="loading-ay-svg" />
+          <AYMonogram size={84} animated className="loading-ay-svg" />
         </div>
 
         <div className="loading-identity-copy">
@@ -123,20 +229,13 @@ function LoadingScreen({ onStartTravel, onComplete }) {
             <div className="loading-name-text">ARYAN YADAV</div>
           </div>
 
-          <p className="loading-tagline">
-            {SENTENCE_GROUPS.map((group, idx) => (
-              <span
-                key={group}
-                className="tagline-word-group"
-                style={{ "--word-idx": idx }}
-              >
-                {group}{" "}
-              </span>
-            ))}
-          </p>
+          <p className="loading-tagline">{IDENTITY_LINE}</p>
 
           <div className="loading-progress-track" aria-hidden="true">
-            <div className="loading-progress-bar" />
+            <div
+              className="loading-progress-bar"
+              style={{ transform: `scaleX(${progress / 100})` }}
+            />
           </div>
         </div>
       </div>

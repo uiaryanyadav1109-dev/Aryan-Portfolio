@@ -9239,7 +9239,7 @@ body,
 }
 
 .loading-progress-track {
-  width: 160px;
+  width: 168px;
   height: 2px;
   margin: 18px auto 0;
   background: var(--border-subtle);
@@ -9252,12 +9252,12 @@ body,
   height: 100%;
   background: var(--accent-lime);
   transform-origin: left center;
-  animation: loadingSweep 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
-@keyframes loadingSweep {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+[data-theme="light"] .loading-progress-bar {
+  background: #4B7C10;
 }
 
 .archive-filter-bar {

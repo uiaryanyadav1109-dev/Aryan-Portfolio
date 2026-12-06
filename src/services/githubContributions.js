@@ -9,6 +9,21 @@ const CACHE_KEY_PREFIX = "gh_contrib_v1_";
 const REPOS_CACHE_KEY = "gh_featured_repos_v1_" + USERNAME;
 const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour
 
+function sanitizeHttpUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 const FEATURED_REPO_NAMES = [
   "MedicalAI",
   "FocusFlow",
@@ -255,8 +270,8 @@ export async function fetchFeaturedRepositories() {
             language: live.language || fallback?.language || null,
             stars: typeof live.stargazers_count === "number" ? live.stargazers_count : 0,
             updatedAt: live.updated_at,
-            homepage: live.homepage && live.homepage.trim() ? live.homepage.trim() : null,
-            url: live.html_url,
+            homepage: sanitizeHttpUrl(live.homepage),
+            url: sanitizeHttpUrl(live.html_url) || fallback?.url || `https://github.com/${USERNAME}`,
           };
         }).filter(Boolean);
 

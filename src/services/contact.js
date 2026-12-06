@@ -15,7 +15,6 @@ const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const RATE_LIMIT_COOLDOWN_MS = 30000; // 30 seconds
-const STORAGE_KEY_MESSAGES = "aryan_portfolio_contact_messages";
 const STORAGE_KEY_LAST_SUBMIT = "aryan_portfolio_last_contact_submit";
 
 /**
@@ -95,47 +94,14 @@ function checkRateLimit() {
 }
 
 /**
- * Records submission in localStorage so no messages are ever lost
- * @param {Object} messageRecord 
+ * Records submission timestamp in localStorage for client-side rate limiting
+ * without storing visitor PII (name, email, or message) in browser storage.
  */
-function backupMessageLocally(messageRecord) {
+function recordSubmissionTimestamp() {
   try {
-    const existingRaw = localStorage.getItem(STORAGE_KEY_MESSAGES);
-    const existing = existingRaw ? JSON.parse(existingRaw) : [];
-    existing.unshift({
-      id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      createdAt: new Date().toISOString(),
-      ...messageRecord,
-    });
-    // Keep up to 50 most recent submissions locally
-    localStorage.setItem(STORAGE_KEY_MESSAGES, JSON.stringify(existing.slice(0, 50)));
     localStorage.setItem(STORAGE_KEY_LAST_SUBMIT, Date.now().toString());
-  } catch (err) {
-    console.warn("Unable to backup message to localStorage:", err);
-  }
-}
-
-/**
- * Retrieves all locally backed-up messages
- * @returns {Array} List of stored messages
- */
-export function getStoredMessages() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_MESSAGES);
-    return raw ? JSON.parse(raw) : [];
   } catch {
-    return [];
-  }
-}
-
-/**
- * Clears locally backed-up messages
- */
-export function clearStoredMessages() {
-  try {
-    localStorage.removeItem(STORAGE_KEY_MESSAGES);
-  } catch {
-    // Ignore error
+    // Ignore storage errors
   }
 }
 
@@ -190,7 +156,7 @@ export async function submitContactForm(formData) {
         throw new Error(`Server returned HTTP ${response.status}`);
       }
 
-      backupMessageLocally({ name, email, message, delivered: true, channel: "custom_api" });
+      recordSubmissionTimestamp();
       return {
         success: true,
         message: `Thank you, ${name}! Your message has been sent successfully. I will get back to you soon!`,
@@ -229,7 +195,7 @@ export async function submitContactForm(formData) {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        backupMessageLocally({ name, email, message, delivered: true, channel: "web3forms" });
+        recordSubmissionTimestamp();
         return {
           success: true,
           message: `Thank you, ${name}! Your message has been delivered to my inbox. I'll reply soon!`,
@@ -262,7 +228,7 @@ export async function submitContactForm(formData) {
 
       clearTimeout(timeoutId);
       if (response.ok) {
-        backupMessageLocally({ name, email, message, delivered: true, channel: "formspree" });
+        recordSubmissionTimestamp();
         return {
           success: true,
           message: `Thank you, ${name}! Your message has been sent successfully.`,
@@ -312,13 +278,7 @@ export async function submitContactForm(formData) {
         data.success === true ||
         data.message)
     ) {
-      backupMessageLocally({
-        name,
-        email,
-        message,
-        delivered: true,
-        channel: "formsubmit",
-      });
+      recordSubmissionTimestamp();
 
       return {
         success: true,

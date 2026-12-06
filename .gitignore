@@ -6,8 +6,12 @@ dist/
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Keys & Certificates
+*.pem
+*.key
 
 # Editor
 .vscode/
@@ -18,6 +22,7 @@ dist/
 Thumbs.db
 
 # Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*

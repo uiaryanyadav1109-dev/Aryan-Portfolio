@@ -154,10 +154,15 @@ function AppContent() {
   }, [isHomePage]);
 
   const navigateTo = (target) => {
-    const [rawPath, hash] = target.split("#");
-    const cleanTarget = `${basePath}${rawPath === "/" ? "/" : rawPath}${hash ? `#${hash}` : ""}`;
+    const stripped =
+      basePath && target.startsWith(basePath)
+        ? target.slice(basePath.length) || "/"
+        : target;
+    const [rawPath, hash] = stripped.split("#");
+    const cleanPath = rawPath || "/";
+    const cleanTarget = `${basePath}${cleanPath === "/" ? "/" : cleanPath}${hash ? `#${hash}` : ""}`;
     window.history.pushState({}, "", cleanTarget);
-    setCurrentPath(`${basePath}${rawPath || "/"}`);
+    setCurrentPath(`${basePath}${cleanPath}`);
     if (hash) {
       setTimeout(() => {
         const el = document.getElementById(hash);
@@ -174,11 +179,7 @@ function AppContent() {
         <CustomCursor />
         {/* UNIVERSAL HANGING LAMP CONTROLLER */}
         <GlobalLamp />
-        <NotFound
-          onNavigate={(target) => {
-            window.location.href = target;
-          }}
-        />
+        <NotFound onNavigate={navigateTo} />
       </div>
     );
   }

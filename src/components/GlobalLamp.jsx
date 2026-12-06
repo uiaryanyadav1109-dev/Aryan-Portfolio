@@ -28,6 +28,7 @@ export default function GlobalLamp() {
   const rafRef = useRef(null);
   const lastTimeRef = useRef(0);
   const idleTimerRef = useRef(null);
+  const actuationTimersRef = useRef([]);
 
   const physRef = useRef({
     x: 0,
@@ -43,6 +44,7 @@ export default function GlobalLamp() {
     startPtrY: 0,
     startX: 0,
     startY: 0,
+    movedDist: 0,
   });
 
   const cordDragRef = useRef({
@@ -205,6 +207,8 @@ export default function GlobalLamp() {
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
+      actuationTimersRef.current.forEach(clearTimeout);
+      actuationTimersRef.current = [];
     };
   }, [applyDOM]);
 
@@ -218,17 +222,19 @@ export default function GlobalLamp() {
     physRef.current.omega += 28;
     startPhysicsLoop();
 
-    setTimeout(() => {
+    const t1 = setTimeout(() => {
       toggleTheme();
     }, 120);
 
-    setTimeout(() => {
+    const t2 = setTimeout(() => {
       setIsPulling(false);
       setCordOffset(0);
     }, 360);
+
+    actuationTimersRef.current.push(t1, t2);
   }, [isPulling, startPhysicsLoop, toggleTheme]);
 
-  // Lamp body pointer drag (4-directional)
+  // Lamp body pointer drag (4-directional) + click-to-toggle when not dragged
   const handleLampPointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
     e.preventDefault();
@@ -238,6 +244,7 @@ export default function GlobalLamp() {
     p.startPtrY = e.clientY;
     p.startX = p.x;
     p.startY = p.y;
+    p.movedDist = 0;
     setIsDraggingLamp(true);
     startPhysicsLoop();
   };
@@ -259,6 +266,7 @@ export default function GlobalLamp() {
         const p = physRef.current;
         const dx = e.clientX - p.startPtrX;
         const dy = e.clientY - p.startPtrY;
+        p.movedDist = Math.max(p.movedDist, Math.hypot(dx, dy));
         const clamped = clampPosition(p.startX + dx, p.startY + dy);
         // Track velocity in px/sec for realistic release momentum
         p.vx = (clamped.x - p.x) * 28;
@@ -279,11 +287,15 @@ export default function GlobalLamp() {
     const handlePointerUp = () => {
       if (physRef.current.dragging) {
         const p = physRef.current;
+        const wasQuickClick = p.movedDist < 6;
         p.dragging = false;
         setIsDraggingLamp(false);
         p.restX = 0;
         p.restY = 0;
         startPhysicsLoop();
+        if (wasQuickClick) {
+          triggerActuation();
+        }
       }
 
       if (cordDragRef.current.active) {

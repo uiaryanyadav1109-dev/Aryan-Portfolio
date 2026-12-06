@@ -90,7 +90,7 @@ export default function ProjectDetail({ projectId, onNavigate }) {
               <a
                 href={project.demo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-lime"
               >
                 <ExternalLink size={15} />
@@ -102,7 +102,7 @@ export default function ProjectDetail({ projectId, onNavigate }) {
               <a
                 href={project.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-outline"
               >
                 <FaGithub size={15} />
@@ -264,7 +264,7 @@ export default function ProjectDetail({ projectId, onNavigate }) {
               <a
                 href={project.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="project-action-link"
               >
                 <FaGithub size={15} />
@@ -276,7 +276,7 @@ export default function ProjectDetail({ projectId, onNavigate }) {
               <a
                 href={project.demo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="project-action-link primary"
               >
                 <ExternalLink size={15} />

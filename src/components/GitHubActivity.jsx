@@ -181,7 +181,7 @@ export default function GitHubActivity() {
               <a
                 href={PROFILE_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-outline github-profile-btn"
                 aria-label="View Aryan Yadav's GitHub Profile"
               >
@@ -268,7 +268,7 @@ export default function GitHubActivity() {
                 <a
                   href={PROFILE_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="error-fallback-link"
                 >
                   <span>Inspect activity on GitHub</span>
@@ -401,7 +401,7 @@ export default function GitHubActivity() {
                     <a
                       href={repo.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="repo-name-link"
                     >
                       <FaGithub size={14} />
@@ -413,7 +413,7 @@ export default function GitHubActivity() {
                       <a
                         href={repo.homepage}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="repo-demo-link"
                         title={`Live demo for ${repo.name}`}
                       >

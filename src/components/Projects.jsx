@@ -104,7 +104,7 @@ function Projects({ onOpenProject }) {
                       <a
                         href={medicalai.demo}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-action-link secondary"
                       >
                         <ExternalLink size={14} />
@@ -116,7 +116,7 @@ function Projects({ onOpenProject }) {
                       <a
                         href={medicalai.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-action-link secondary"
                       >
                         <FaGithub size={14} />
@@ -204,7 +204,7 @@ function Projects({ onOpenProject }) {
                       <a
                         href={focusflow.demo}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-action-link secondary"
                       >
                         <ExternalLink size={14} />
@@ -216,7 +216,7 @@ function Projects({ onOpenProject }) {
                       <a
                         href={focusflow.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-action-link secondary"
                       >
                         <FaGithub size={14} />
@@ -280,7 +280,7 @@ function Projects({ onOpenProject }) {
                       <a
                         href={greenops.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-action-link secondary"
                       >
                         <FaGithub size={14} />
@@ -345,7 +345,7 @@ function Projects({ onOpenProject }) {
                     <a
                       href={proj.demo}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="project-action-link secondary"
                     >
                       <ExternalLink size={13} />
@@ -356,7 +356,7 @@ function Projects({ onOpenProject }) {
                     <a
                       href={proj.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="project-action-link secondary"
                     >
                       <FaGithub size={13} />

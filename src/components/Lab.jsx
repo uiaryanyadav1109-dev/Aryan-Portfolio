@@ -89,7 +89,7 @@ function Lab() {
                   <a
                     href={item.link}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="lab-code-link"
                     aria-label={`${item.linkLabel || "View code"} for ${item.title}`}
                   >

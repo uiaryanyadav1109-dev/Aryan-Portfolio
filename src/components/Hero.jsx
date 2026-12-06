@@ -101,7 +101,7 @@ function Hero({ introPhase = "done" }) {
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-icon-btn"
                 aria-label="GitHub Profile (@uiaryanyadav1109-dev)"
                 title="GitHub (@uiaryanyadav1109-dev)"
@@ -112,7 +112,7 @@ function Hero({ introPhase = "done" }) {
               <a
                 href="https://www.linkedin.com/in/aryan-yadav-dev01/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-icon-btn"
                 aria-label="LinkedIn Profile"
                 title="LinkedIn Profile"

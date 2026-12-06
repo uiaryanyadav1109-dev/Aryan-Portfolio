@@ -88,7 +88,7 @@ export default function Achievements({ onOpenAll }) {
                     <a
                       href={item.link}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="curated-verify-link"
                     >
                       <span>{item.linkLabel || "View Project"}</span>
@@ -124,7 +124,7 @@ export default function Achievements({ onOpenAll }) {
                     <a
                       href={resolveLink(cert.link)}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="curated-verify-link"
                     >
                       <span>Verify Credential</span>

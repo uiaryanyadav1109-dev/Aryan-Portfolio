@@ -46,7 +46,7 @@ function Footer({ onNavigate, isSubPage = false }) {
             <a
               href="https://github.com/uiaryanyadav1109-dev"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="GitHub Profile"
               className="footer-social-pill"
             >
@@ -57,7 +57,7 @@ function Footer({ onNavigate, isSubPage = false }) {
             <a
               href="https://www.linkedin.com/in/aryan-yadav-dev01/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
               className="footer-social-pill"
             >

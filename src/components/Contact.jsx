@@ -153,7 +153,7 @@ function Contact() {
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-reach-card"
               >
                 <div className="reach-icon-wrap">
@@ -169,7 +169,7 @@ function Contact() {
               <a
                 href="https://www.linkedin.com/in/aryan-yadav-dev01/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="social-reach-card"
               >
                 <div className="reach-icon-wrap">

@@ -22,10 +22,31 @@ const STORAGE_KEY_LAST_SUBMIT = "aryan_portfolio_last_contact_submit";
  * @param {Object} data - Raw form inputs
  * @returns {{ isValid: boolean, error?: string, sanitized?: Object }}
  */
+function stripControlChars(str) {
+  return str.replace(/[\u0000-\u001F\u007F]/g, " ").trim();
+}
+
+function isSafeEndpointUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === "https:") return true;
+    if (
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 export function validateContactForm(data) {
-  const name = (data.name || "").trim();
-  const email = (data.email || "").trim();
-  const message = (data.message || "").trim();
+  const name = stripControlChars(data.name || "");
+  const email = stripControlChars(data.email || "");
+  const message = (data.message || "").replace(/\u0000/g, "").trim();
   const botcheck = (data.botcheck || "").trim();
 
   // Honeypot bot detection
@@ -140,8 +161,8 @@ export async function submitContactForm(formData) {
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
   const customApiUrl = import.meta.env.VITE_CONTACT_API_URL;
 
-  // 3. Strategy A: Custom Backend API
-  if (customApiUrl) {
+  // 3. Strategy A: Custom Backend API (HTTPS or localhost only)
+  if (isSafeEndpointUrl(customApiUrl)) {
     try {
       const response = await fetch(customApiUrl, {
         method: "POST",
@@ -210,8 +231,8 @@ export async function submitContactForm(formData) {
     }
   }
 
-  // 5. Strategy C: Formspree
-  if (formspreeEndpoint) {
+  // 5. Strategy C: Formspree (HTTPS only)
+  if (isSafeEndpointUrl(formspreeEndpoint)) {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
@@ -286,8 +307,8 @@ export async function submitContactForm(formData) {
         channel: "formsubmit",
       };
     }
-  } catch (err) {
-    console.warn("FormSubmit delivery failed, falling back to local vault:", err);
+  } catch {
+    console.warn("FormSubmit delivery failed.");
   }
 
   // No channel succeeded — throw an honest error instead of faking delivery

@@ -389,6 +389,34 @@ def sample_node_telemetry():
     );
   }
 
+  if (project.visualType === "focusflow") {
+    return (
+      <div className="ticket-preview-window">
+        <div className="ticket-card-mockup">
+          <div className="ticket-header">
+            <span className="ticket-id">ILLUSTRATION — WORKSPACE</span>
+            <span className="ticket-status-pill investigating">
+              WEB APP + CHROME EXT
+            </span>
+          </div>
+          <div className="ticket-title">
+            Deep-Work Session Timer &amp; Task Continuity
+          </div>
+          <div className="ticket-meta-grid">
+            <div>
+              <span>WEB WORKSPACE</span>
+              <strong>Offline-Oriented React App</strong>
+            </div>
+            <div>
+              <span>BROWSER SYNC</span>
+              <strong>Companion Chrome Extension</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (project.visualType === "canvas" || project.visualType === "none") {
     return null;
   }

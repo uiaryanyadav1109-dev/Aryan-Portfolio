@@ -1,13 +1,13 @@
 export const projects = [
   {
     id: "greenops",
-    order: "01",
+    order: "03",
     title: "GreenOps",
     subtitle: "Infrastructure & Resource Monitoring Agent",
     category: "Systems & Cloud",
     status: "Active Prototype",
     featured: true,
-    featuredRank: 1,
+    featuredRank: 3,
     visualType: "telemetry",
     tagline:
       "Lightweight host telemetry daemon profiling idle server overhead and compute utilization.",
@@ -75,13 +75,13 @@ export const projects = [
 
   {
     id: "medicalai",
-    order: "02",
+    order: "01",
     title: "MedicalAI",
     subtitle: "AI-Assisted Clinical Inquiry & Preliminary Triage",
     category: "Applied AI / Healthcare",
     status: "Live Deployment",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 1,
     visualType: "clinical",
     tagline:
       "Structured preliminary symptom inquiry, multilingual reasoning, and patient-doctor portals.",
@@ -151,13 +151,13 @@ export const projects = [
 
   {
     id: "campusfixit",
-    order: "03",
+    order: "04",
     title: "CampusFixIt",
     subtitle: "Campus Issue Reporting & Management System",
     category: "Full-Stack Web",
     status: "Hackathon Build",
-    featured: true,
-    featuredRank: 3,
+    featured: false,
+    featuredRank: 4,
     visualType: "civic",
     tagline:
       "Geo-tagged campus facility reporting, duplicate clustering, and transparent ticket tracking.",
@@ -224,7 +224,7 @@ export const projects = [
 
   {
     id: "qr-nova",
-    order: "04",
+    order: "05",
     title: "QR Nova",
     subtitle: "Privacy-First Client-Side QR Code Studio",
     category: "Developer Tools",
@@ -285,7 +285,7 @@ export const projects = [
 
   {
     id: "nlams",
-    order: "05",
+    order: "06",
     title: "NLAMS AI Engine",
     subtitle: "Cadastral GIS & Land Deed Verification Engine",
     category: "AI & GIS",
@@ -347,7 +347,7 @@ export const projects = [
 
   {
     id: "studentos",
-    order: "06",
+    order: "07",
     title: "StudentOS",
     subtitle: "AI Academic & Career Copilot",
     category: "Full-Stack Web",
@@ -408,7 +408,7 @@ export const projects = [
 
   {
     id: "voiceshield",
-    order: "07",
+    order: "08",
     title: "VoiceShield",
     subtitle: "AI-Powered Voice Fraud Protection",
     category: "AI Security",
@@ -464,7 +464,7 @@ export const projects = [
 
   {
     id: "saral",
-    order: "08",
+    order: "09",
     title: "Saral",
     subtitle: "AI Document Simplification",
     category: "Generative AI",
@@ -518,14 +518,14 @@ export const projects = [
 
   {
     id: "focusflow",
-    order: "09",
+    order: "02",
     title: "FocusFlow",
     subtitle: "Productivity Web App & Chrome Extension",
     category: "Full-Stack Web",
     status: "Live Deployment",
-    featured: false,
-    featuredRank: 9,
-    visualType: "none",
+    featured: true,
+    featuredRank: 2,
+    visualType: "focusflow",
     tagline:
       "Task management, focus sessions, progress analytics, and achievement tracking in an installable app with a companion Chrome extension.",
     problem:

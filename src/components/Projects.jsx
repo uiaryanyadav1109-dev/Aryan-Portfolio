@@ -7,8 +7,8 @@ import { useSelectiveTilt } from "../utils/useSelectiveTilt";
 /**
  * ARYAN YADAV — FEATURED ENGINEERING SHOWCASE
  * Highlights 3 featured projects with distinct, non-repetitive layouts
- * (GreenOps, MedicalAI, CampusFixIt) plus a compact grid for QR Nova,
- * NLAMS AI Engine, StudentOS, VoiceShield, and Saral.
+ * (MedicalAI, FocusFlow, GreenOps) plus a compact grid for CampusFixIt,
+ * QR Nova, NLAMS AI Engine, StudentOS, VoiceShield, and Saral.
  * Each project links to its dedicated 10-section engineering case study page.
  */
 function Projects({ onOpenProject }) {
@@ -16,10 +16,12 @@ function Projects({ onOpenProject }) {
   const tilt2 = useSelectiveTilt(2.5);
   const tilt3 = useSelectiveTilt(2.5);
 
-  const greenops = projects.find((p) => p.id === "greenops");
   const medicalai = projects.find((p) => p.id === "medicalai");
-  const campusfixit = projects.find((p) => p.id === "campusfixit");
-  const secondaryProjects = projects.filter((p) => !p.featured);
+  const focusflow = projects.find((p) => p.id === "focusflow");
+  const greenops = projects.find((p) => p.id === "greenops");
+  const secondaryProjects = projects
+    .filter((p) => !p.featured)
+    .sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99));
 
   const handleOpenCaseStudy = (e, id) => {
     e.preventDefault();
@@ -52,11 +54,187 @@ function Projects({ onOpenProject }) {
 
         {/* 3 FEATURED PROJECTS — DISTINCT LAYOUTS */}
         <div className="featured-projects-stack">
-          {/* 01. GREENOPS — TELEMETRY ARCHITECTURE SPLIT */}
-          {greenops && (
+          {/* 01. MEDICALAI — LIVE APPLIED HEALTHCARE AI */}
+          {medicalai && (
             <article
               ref={tilt1.cardRef}
               {...tilt1.tiltHandlers}
+              className="featured-project-block layout-clinical is-tilt-enabled"
+              id="project-medicalai"
+            >
+              <div className="project-detail-header">
+                <div className="project-title-cluster">
+                  <span className="project-order">{medicalai.order}</span>
+                  <div>
+                    <h3 className="project-main-title">{medicalai.title}</h3>
+                    <div className="project-sub-title">{medicalai.subtitle}</div>
+                  </div>
+                </div>
+                <span className="project-status-pill is-live">{medicalai.status}</span>
+              </div>
+
+              <div className="project-grid-columns">
+                <div className="project-narrative-col">
+                  <p className="project-problem-line">
+                    <strong>Problem:</strong> {medicalai.problem}
+                  </p>
+                  <p className="project-story">{medicalai.solution}</p>
+                  <p className="project-contribution-line">
+                    <strong>My contribution:</strong> {medicalai.contribution}
+                  </p>
+
+                  <div className="project-tech-stack-row">
+                    {medicalai.tech.map((tech) => (
+                      <span key={tech} className="tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-links-row">
+                    <a
+                      href={`/projects/${medicalai.id}`}
+                      onClick={(e) => handleOpenCaseStudy(e, medicalai.id)}
+                      className="project-action-link primary"
+                    >
+                      <span>Read Case Study</span>
+                      <ArrowRight size={14} />
+                    </a>
+                    {medicalai.demo && (
+                      <a
+                        href={medicalai.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                    {medicalai.github && (
+                      <a
+                        href={medicalai.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <FaGithub size={14} />
+                        <span>GitHub</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div className="project-preview-col">
+                  <a
+                    href={`/projects/${medicalai.id}`}
+                    onClick={(e) => handleOpenCaseStudy(e, medicalai.id)}
+                    className="project-preview-link"
+                    data-cursor="project"
+                    aria-label={`View ${medicalai.title} case study`}
+                  >
+                    <ProjectVisualPreview project={medicalai} />
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* 02. FOCUSFLOW — PRODUCTIVITY WEB APP & CHROME EXTENSION */}
+          {focusflow && (
+            <article
+              ref={tilt2.cardRef}
+              {...tilt2.tiltHandlers}
+              className="featured-project-block layout-civic is-tilt-enabled"
+              id="project-focusflow"
+            >
+              <div className="project-detail-header">
+                <div className="project-title-cluster">
+                  <span className="project-order">{focusflow.order}</span>
+                  <div>
+                    <h3 className="project-main-title">{focusflow.title}</h3>
+                    <div className="project-sub-title">{focusflow.subtitle}</div>
+                  </div>
+                </div>
+                <span className="project-status-pill is-live">{focusflow.status}</span>
+              </div>
+
+              <div className="project-grid-columns is-reversed">
+                <div className="project-preview-col">
+                  <a
+                    href={`/projects/${focusflow.id}`}
+                    onClick={(e) => handleOpenCaseStudy(e, focusflow.id)}
+                    className="project-preview-link"
+                    data-cursor="project"
+                    aria-label={`View ${focusflow.title} case study`}
+                  >
+                    <ProjectVisualPreview project={focusflow} />
+                  </a>
+                </div>
+
+                <div className="project-narrative-col">
+                  <p className="project-problem-line">
+                    <strong>Problem:</strong> {focusflow.problem}
+                  </p>
+                  <p className="project-story">{focusflow.solution}</p>
+                  <p className="project-contribution-line">
+                    <strong>My contribution:</strong> {focusflow.contribution}
+                  </p>
+
+                  <div className="project-tech-stack-row">
+                    {focusflow.tech.map((tech) => (
+                      <span key={tech} className="tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-links-row">
+                    <a
+                      href={`/projects/${focusflow.id}`}
+                      onClick={(e) => handleOpenCaseStudy(e, focusflow.id)}
+                      className="project-action-link primary"
+                    >
+                      <span>Read Case Study</span>
+                      <ArrowRight size={14} />
+                    </a>
+                    {focusflow.demo && (
+                      <a
+                        href={focusflow.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Live Demo</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                    {focusflow.github && (
+                      <a
+                        href={focusflow.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-link secondary"
+                      >
+                        <FaGithub size={14} />
+                        <span>GitHub</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* 03. GREENOPS — TELEMETRY ARCHITECTURE SPLIT */}
+          {greenops && (
+            <article
+              ref={tilt3.cardRef}
+              {...tilt3.tiltHandlers}
               className="featured-project-block layout-telemetry is-tilt-enabled"
               id="project-greenops"
             >
@@ -127,171 +305,9 @@ function Projects({ onOpenProject }) {
               </div>
             </article>
           )}
-
-          {/* 02. MEDICALAI — PRODUCT-FIRST REVERSED SPLIT */}
-          {medicalai && (
-            <article
-              ref={tilt2.cardRef}
-              {...tilt2.tiltHandlers}
-              className="featured-project-block layout-clinical is-tilt-enabled"
-              id="project-medicalai"
-            >
-              <div className="project-detail-header">
-                <div className="project-title-cluster">
-                  <span className="project-order">{medicalai.order}</span>
-                  <div>
-                    <h3 className="project-main-title">{medicalai.title}</h3>
-                    <div className="project-sub-title">{medicalai.subtitle}</div>
-                  </div>
-                </div>
-                <span className="project-status-pill is-live">{medicalai.status}</span>
-              </div>
-
-              <div className="project-grid-columns is-reversed">
-                <div className="project-preview-col">
-                  <a
-                    href={`/projects/${medicalai.id}`}
-                    onClick={(e) => handleOpenCaseStudy(e, medicalai.id)}
-                    className="project-preview-link"
-                    data-cursor="project"
-                    aria-label={`View ${medicalai.title} case study`}
-                  >
-                    <ProjectVisualPreview project={medicalai} />
-                  </a>
-                </div>
-
-                <div className="project-narrative-col">
-                  <p className="project-problem-line">
-                    <strong>Problem:</strong> {medicalai.problem}
-                  </p>
-                  <p className="project-story">{medicalai.solution}</p>
-                  <p className="project-contribution-line">
-                    <strong>My contribution:</strong> {medicalai.contribution}
-                  </p>
-
-                  <div className="project-tech-stack-row">
-                    {medicalai.tech.map((tech) => (
-                      <span key={tech} className="tech-tag">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="project-links-row">
-                    <a
-                      href={`/projects/${medicalai.id}`}
-                      onClick={(e) => handleOpenCaseStudy(e, medicalai.id)}
-                      className="project-action-link primary"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowRight size={14} />
-                    </a>
-                    {medicalai.demo && (
-                      <a
-                        href={medicalai.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="project-action-link secondary"
-                      >
-                        <ExternalLink size={14} />
-                        <span>Live Demo</span>
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                    <a
-                      href={medicalai.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-action-link secondary"
-                    >
-                      <FaGithub size={14} />
-                      <span>GitHub</span>
-                      <ArrowUpRight size={13} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          )}
-
-          {/* 03. CAMPUSFIXIT — WORKFLOW-ORIENTED SPLIT */}
-          {campusfixit && (
-            <article
-              ref={tilt3.cardRef}
-              {...tilt3.tiltHandlers}
-              className="featured-project-block layout-civic is-tilt-enabled"
-              id="project-campusfixit"
-            >
-              <div className="project-detail-header">
-                <div className="project-title-cluster">
-                  <span className="project-order">{campusfixit.order}</span>
-                  <div>
-                    <h3 className="project-main-title">{campusfixit.title}</h3>
-                    <div className="project-sub-title">{campusfixit.subtitle}</div>
-                  </div>
-                </div>
-                <span className="project-status-pill">{campusfixit.status}</span>
-              </div>
-
-              <div className="project-grid-columns">
-                <div className="project-narrative-col">
-                  <p className="project-problem-line">
-                    <strong>Problem:</strong> {campusfixit.problem}
-                  </p>
-                  <p className="project-story">{campusfixit.solution}</p>
-                  <p className="project-contribution-line">
-                    <strong>My contribution:</strong> {campusfixit.contribution}
-                  </p>
-
-                  <div className="project-tech-stack-row">
-                    {campusfixit.tech.map((tech) => (
-                      <span key={tech} className="tech-tag">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="project-links-row">
-                    <a
-                      href={`/projects/${campusfixit.id}`}
-                      onClick={(e) => handleOpenCaseStudy(e, campusfixit.id)}
-                      className="project-action-link primary"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowRight size={14} />
-                    </a>
-                    {campusfixit.github && (
-                      <a
-                        href={campusfixit.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="project-action-link secondary"
-                      >
-                        <FaGithub size={14} />
-                        <span>GitHub</span>
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div className="project-preview-col">
-                  <a
-                    href={`/projects/${campusfixit.id}`}
-                    onClick={(e) => handleOpenCaseStudy(e, campusfixit.id)}
-                    className="project-preview-link"
-                    data-cursor="project"
-                    aria-label={`View ${campusfixit.title} case study`}
-                  >
-                    <ProjectVisualPreview project={campusfixit} />
-                  </a>
-                </div>
-              </div>
-            </article>
-          )}
         </div>
 
-        {/* MORE ENGINEERING WORK (QR NOVA, NLAMS, STUDENTOS, VOICESHIELD, SARAL, FOCUSFLOW) */}
+        {/* MORE ENGINEERING WORK (CAMPUSFIXIT, QR NOVA, NLAMS, STUDENTOS, VOICESHIELD, SARAL) */}
         <div className="secondary-projects-block">
           <div className="secondary-block-header">
             <span className="meta-label">ADDITIONAL PROJECTS &amp; UTILITIES</span>

@@ -15,6 +15,13 @@ const ARCHIVE_FILTERS = ["All", "Hackathons", "Certifications", "Shortlisted"];
  */
 export default function AchievementsPage({ onNavigate }) {
   const [activeFilter, setActiveFilter] = useState("All");
+  const basePrefix =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio"
+      : "";
+  const resolveLink = (url) =>
+    url && url.startsWith("/certificates/") ? `${basePrefix}${url}` : url;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -170,7 +177,7 @@ export default function AchievementsPage({ onNavigate }) {
                   <div className="curated-role">{cert.detail}</div>
                   {cert.link && (
                     <a
-                      href={cert.link}
+                      href={resolveLink(cert.link)}
                       target="_blank"
                       rel="noreferrer"
                       className="curated-verify-link"

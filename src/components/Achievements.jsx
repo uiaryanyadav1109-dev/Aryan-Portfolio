@@ -12,6 +12,13 @@ import {
 export default function Achievements({ onOpenAll }) {
   const featuredHackathons = hackathonExperiences.filter((h) => h.featured);
   const featuredCerts = selectedCertifications.filter((c) => c.featured);
+  const basePrefix =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio"
+      : "";
+  const resolveLink = (url) =>
+    url && url.startsWith("/certificates/") ? `${basePrefix}${url}` : url;
 
   return (
     <section id="achievements" className="section achievements-editorial-section">
@@ -115,7 +122,7 @@ export default function Achievements({ onOpenAll }) {
 
                   {cert.link && (
                     <a
-                      href={cert.link}
+                      href={resolveLink(cert.link)}
                       target="_blank"
                       rel="noreferrer"
                       className="curated-verify-link"

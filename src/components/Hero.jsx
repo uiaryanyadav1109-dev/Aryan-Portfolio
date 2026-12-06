@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -9,6 +9,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
  */
 function Hero({ introPhase = "done" }) {
   const portraitRef = useRef(null);
+  const [portraitLoaded, setPortraitLoaded] = useState(false);
 
   const basePrefix =
     typeof window !== "undefined" &&
@@ -138,12 +139,14 @@ function Hero({ introPhase = "done" }) {
         {/* RIGHT COLUMN: ARYAN'S REAL PORTRAIT */}
         <div className="hero-editorial-right">
           <div ref={portraitRef} className="hero-portrait-card">
-            <div className="hero-portrait-frame">
+            <div className={`hero-portrait-frame ${portraitLoaded ? "is-loaded" : ""}`}>
               <img
                 src={portraitPath}
-                alt="Aryan Yadav"
+                alt="Aryan Yadav — Computer Science undergraduate and AI/ML & Full-Stack Developer"
                 className="hero-portrait-image"
                 loading="eager"
+                decoding="async"
+                onLoad={() => setPortraitLoaded(true)}
               />
             </div>
 

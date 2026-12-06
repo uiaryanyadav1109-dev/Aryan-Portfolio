@@ -4,6 +4,11 @@ import { BrandLockup } from "./BrandLogo";
 
 function Footer({ onNavigate, isSubPage = false }) {
   const currentYear = new Date().getFullYear();
+  const resumePath =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
+      : "/resume/Aryan_Yadav_Resume.pdf";
 
   const handleScrollTop = (e) => {
     e.preventDefault();
@@ -39,6 +44,10 @@ function Footer({ onNavigate, isSubPage = false }) {
             <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>
             <span className="dot" aria-hidden="true">·</span>
             <a href="#contact" onClick={(e) => handleSectionLink(e, "contact")}>Contact</a>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href={resumePath} target="_blank" rel="noopener noreferrer">
+              Resume ↗
+            </a>
           </div>
 
           <div className="footer-social-row">

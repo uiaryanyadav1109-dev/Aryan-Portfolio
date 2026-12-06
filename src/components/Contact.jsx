@@ -190,8 +190,7 @@ function Contact() {
               <a
                 href={resumePath}
                 target="_blank"
-                rel="noreferrer"
-                download="Aryan_Yadav_Resume.pdf"
+                rel="noopener noreferrer"
                 className="social-reach-card"
               >
                 <div className="reach-icon-wrap">

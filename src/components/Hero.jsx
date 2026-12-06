@@ -100,13 +100,12 @@ function Hero({ introPhase = "done" }) {
             <a
               href={resumePath}
               target="_blank"
-              rel="noreferrer"
-              download="Aryan_Yadav_Resume.pdf"
+              rel="noopener noreferrer"
               className="btn btn-outline"
-              title="Download Aryan Yadav's Resume (PDF)"
+              title="View Aryan Yadav's Resume (PDF)"
             >
               <FileText size={14} />
-              <span>Download Resume</span>
+              <span>View Resume</span>
               <ArrowUpRight size={13} className="btn-icon-subtle" />
             </a>
 

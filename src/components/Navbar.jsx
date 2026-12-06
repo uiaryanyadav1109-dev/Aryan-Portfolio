@@ -124,8 +124,7 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           <a
             href={resumePath}
             target="_blank"
-            rel="noreferrer"
-            download="Aryan_Yadav_Resume.pdf"
+            rel="noopener noreferrer"
             className="resume-pill-btn"
           >
             <span>Resume</span>
@@ -174,8 +173,7 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
             <a
               href={resumePath}
               target="_blank"
-              rel="noreferrer"
-              download="Aryan_Yadav_Resume.pdf"
+              rel="noopener noreferrer"
               className="btn btn-lime-outline btn-block"
               onClick={() => setIsOpen(false)}
             >

@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { BrandLockup } from "./BrandLogo";
 
 function Footer({ onNavigate, isSubPage = false }) {
@@ -71,6 +72,17 @@ function Footer({ onNavigate, isSubPage = false }) {
             >
               <FaLinkedin size={14} />
               <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://leetcode.com/u/aryanyadav_11/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
+              className="footer-social-pill"
+            >
+              <SiLeetcode size={14} />
+              <span>LeetCode</span>
             </a>
 
             <button

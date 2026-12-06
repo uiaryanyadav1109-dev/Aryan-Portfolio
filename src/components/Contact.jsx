@@ -11,6 +11,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { submitContactForm } from "../services/contact";
 
 function Contact() {
@@ -183,6 +184,22 @@ function Contact() {
                 <div>
                   <div className="reach-title">LinkedIn</div>
                   <div className="reach-handle">Aryan Yadav</div>
+                </div>
+                <ArrowUpRight size={15} className="reach-arrow" />
+              </a>
+
+              <a
+                href="https://leetcode.com/u/aryanyadav_11/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-reach-card"
+              >
+                <div className="reach-icon-wrap">
+                  <SiLeetcode size={19} />
+                </div>
+                <div>
+                  <div className="reach-title">LeetCode</div>
+                  <div className="reach-handle">@aryanyadav_11</div>
                 </div>
                 <ArrowUpRight size={15} className="reach-arrow" />
               </a>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 /**
  * ARYAN YADAV — EDITORIAL HERO SECTION
@@ -130,6 +131,17 @@ function Hero({ introPhase = "done" }) {
                 title="LinkedIn Profile"
               >
                 <FaLinkedin size={17} />
+              </a>
+
+              <a
+                href="https://leetcode.com/u/aryanyadav_11/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon-btn"
+                aria-label="LeetCode Profile (@aryanyadav_11)"
+                title="LeetCode (@aryanyadav_11)"
+              >
+                <SiLeetcode size={17} />
               </a>
             </div>
           </div>

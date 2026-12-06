@@ -137,10 +137,11 @@ export const selectedCertifications = [
   {
     id: "iict-ai-readiness",
     title: "Foundation Course on AI Readiness",
-    organization: "Ministry of Information & Broadcasting and IICT",
+    organization:
+      "Ministry of Information & Broadcasting, Government of India; Indian Institute of Creative Technologies (IICT); YouTube; Google",
     date: "24 Nov, 2026",
     outcome: "Certificate completion",
-    detail: "In partnership with Google & YouTube • Credential ID: IICT-08112677285",
+    detail: "Credential ID: IICT-08112677285",
     link: null,
     featured: false,
   },

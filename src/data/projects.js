@@ -279,7 +279,7 @@ export const projects = [
       "Verified zero outbound network requests during generation via browser DevTools.",
     ],
     github: null,
-    demo: null,
+    demo: "https://qrnova.vercel.app",
   },
 
   {

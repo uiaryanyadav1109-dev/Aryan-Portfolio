@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { AYMonogram } from "./BrandLogo";
 
 /**
  * ARYAN — FINAL REFINED 404 PAGE

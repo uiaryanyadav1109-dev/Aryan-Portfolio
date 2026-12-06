@@ -1,12 +1,15 @@
-import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 /**
- * ARYAN YADAV — HERO SECTION
- * Concise, recruiter-focused introduction featuring Aryan's real portrait,
- * clear professional identity, and immediate access to projects, resume, and links.
+ * ARYAN YADAV — EDITORIAL HERO SECTION
+ * Large editorial typography, clear engineering positioning, subtle desktop
+ * portrait parallax (disabled on touch/reduced-motion), and direct CTAs.
  */
 function Hero({ introPhase = "done" }) {
+  const portraitRef = useRef(null);
+
   const basePrefix =
     typeof window !== "undefined" &&
     window.location.pathname.startsWith("/aryan-portfolio")
@@ -22,37 +25,74 @@ function Hero({ introPhase = "done" }) {
       ? "intro-revealing"
       : "intro-settled";
 
+  // Subtle natural parallax on desktop only; disabled on touch or reduced motion
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch || reduced) return;
+
+    let rafId = null;
+    const handleMove = (e) => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        if (portraitRef.current) {
+          const x = (e.clientX / window.innerWidth - 0.5) * 10;
+          const y = (e.clientY / window.innerHeight - 0.5) * 10;
+          portraitRef.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        }
+        rafId = null;
+      });
+    };
+
+    const handleLeave = () => {
+      if (portraitRef.current) {
+        portraitRef.current.style.transform = "translate3d(0, 0, 0)";
+      }
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: true });
+    document.addEventListener("mouseleave", handleLeave);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      document.removeEventListener("mouseleave", handleLeave);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <section id="home" className={`hero-editorial-section ${heroIntroClass}`}>
       <div className="container hero-editorial-grid">
-        {/* LEFT COLUMN: CLEAR IDENTITY & ACTIONS */}
+        {/* LEFT COLUMN: EDITORIAL IDENTITY & ACTIONS */}
         <div className="hero-editorial-left">
-          <div className="hero-identity-line">
-            <span>B.Tech Computer Science &amp; Technology</span>
-            <span className="identity-sep" aria-hidden="true">•</span>
-            <span>Kolkata, India</span>
-            <span className="identity-sep" aria-hidden="true">•</span>
-            <span className="identity-status">Open to Internships</span>
+          <div className="hero-identity-stack">
+            <span className="hero-eyebrow-name">ARYAN YADAV</span>
+            <p className="hero-role-line">
+              B.Tech Computer Science &amp; Technology
+              <br />
+              AI/ML Enthusiast · Full-Stack Developer · Engineering Explorer
+            </p>
+            <div className="hero-identity-line">
+              <span>Kolkata, India</span>
+              <span className="identity-sep" aria-hidden="true">·</span>
+              <span className="identity-status">Open to Internships</span>
+            </div>
           </div>
 
           <h1 className="hero-headline">
-            Aryan Yadav
-            <span className="hero-headline-sub">
-              I build software, explore AI, and turn ideas into working products.
-            </span>
+            Building <span className="highlight-text">intelligent software</span> and engineering meaningful solutions.
           </h1>
 
           <p className="hero-sublead">
-            Computer Science &amp; Technology undergraduate interested in AI/ML,
-            full-stack engineering, and systems. Smart India Hackathon Top 11
-            finalist building practical tools with Python, FastAPI, React, and
-            PostgreSQL.
+            Computer Science &amp; Technology undergraduate at JIS College of
+            Engineering. Smart India Hackathon Top 11 finalist building practical
+            systems with Python, FastAPI, React, Next.js, and PostgreSQL.
           </p>
 
           {/* PRIMARY CTAS & RECRUITER LINKS */}
           <div className="hero-action-cluster">
             <a href="#projects" className="btn btn-lime">
-              <span>View Projects</span>
+              <span>Explore Projects</span>
               <ArrowDown size={14} className="action-arrow-down" />
             </a>
 
@@ -91,22 +131,13 @@ function Hero({ introPhase = "done" }) {
               >
                 <FaLinkedin size={17} />
               </a>
-
-              <a
-                href="#contact"
-                className="social-icon-btn"
-                aria-label="Contact Aryan Yadav"
-                title="Contact (uiaryanyadav1109@gmail.com)"
-              >
-                <Mail size={16} />
-              </a>
             </div>
           </div>
         </div>
 
         {/* RIGHT COLUMN: ARYAN'S REAL PORTRAIT */}
         <div className="hero-editorial-right">
-          <div className="hero-portrait-card">
+          <div ref={portraitRef} className="hero-portrait-card">
             <div className="hero-portrait-frame">
               <img
                 src={portraitPath}
@@ -119,7 +150,7 @@ function Hero({ introPhase = "done" }) {
             <div className="hero-portrait-caption">
               <div className="caption-name">Aryan Yadav</div>
               <div className="caption-detail">
-                JIS College of Engineering • AI/ML &amp; Full-Stack
+                JIS College of Engineering · AI/ML &amp; Full-Stack
               </div>
             </div>
           </div>

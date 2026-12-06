@@ -1,12 +1,12 @@
 import { GraduationCap, MapPin } from "lucide-react";
 
 const technicalInterests = [
-  "Artificial Intelligence & Machine Learning",
-  "Generative AI & Large Language Models",
-  "Full-Stack Web Development",
-  "Cybersecurity & AI Security",
-  "Hackathons, rapid prototyping & real-world problem-solving",
-  "Hardware & IoT exploration",
+  "Artificial Intelligence and Machine Learning",
+  "Generative AI and LLMs",
+  "Full-Stack Development",
+  "Cybersecurity and AI Security",
+  "Hackathons and Product Engineering",
+  "Hardware and IoT",
 ];
 
 function About() {
@@ -58,7 +58,7 @@ function About() {
             <div className="about-quick-meta">
               <span>
                 <GraduationCap size={14} className="meta-inline-icon" />
-                B.Tech CST — JIS College of Engineering, Kalyani (2025 — Present • CGPA: 8.2/10)
+                B.Tech CST — JIS College of Engineering, Kalyani (2025–Present · CGPA: 8.2/10)
               </span>
               <span>
                 <MapPin size={14} className="meta-inline-icon" />

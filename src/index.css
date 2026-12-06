@@ -9208,6 +9208,111 @@ body,
   color: #386B0B;
 }
 
+/* ===================================================================
+   REBUILD ADDITIONS: HERO IDENTITY, LOADING PROGRESS, ARCHIVE & TOC
+   =================================================================== */
+
+.hero-identity-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-lime);
+}
+
+[data-theme="light"] .hero-eyebrow-name {
+  color: #386B0B;
+}
+
+.hero-role-line {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.loading-progress-track {
+  width: 160px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: var(--border-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.loading-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent-lime);
+  transform-origin: left center;
+  animation: loadingSweep 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loadingSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.archive-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.note-toc-box {
+  margin: 24px 0 32px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.note-toc-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.note-toc-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 16px;
+}
+
+.note-toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+
+.note-toc-link:hover {
+  color: var(--accent-lime);
+}
+
+[data-theme="light"] .note-toc-link:hover {
+  color: #386B0B;
+}
+
+.note-toc-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

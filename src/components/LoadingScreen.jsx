@@ -134,6 +134,10 @@ function LoadingScreen({ onStartTravel, onComplete }) {
               </span>
             ))}
           </p>
+
+          <div className="loading-progress-track" aria-hidden="true">
+            <div className="loading-progress-bar" />
+          </div>
         </div>
       </div>
     </div>

@@ -4,12 +4,15 @@ import { articles } from "../data/articles";
 
 /**
  * Dedicated readable detail page for an individual Engineering Note.
- * Follows the 6-part structure: Problem, Why it was difficult, What I tried,
- * What worked and what didn't, Final solution, What I learned.
+ * Includes Table of Contents, code block, 6-part structure, and Prev/Next navigation.
  */
 export default function NoteDetail({ noteId, onNavigate }) {
   const noteIndex = articles.findIndex((a) => a.id === noteId);
   const note = noteIndex >= 0 ? articles[noteIndex] : null;
+  const prevNote =
+    noteIndex >= 0 && articles.length > 1
+      ? articles[(noteIndex - 1 + articles.length) % articles.length]
+      : null;
   const nextNote =
     noteIndex >= 0 && articles.length > 1
       ? articles[(noteIndex + 1) % articles.length]
@@ -48,12 +51,12 @@ export default function NoteDetail({ noteId, onNavigate }) {
   }
 
   const structuredParts = [
-    { num: "01", label: "The Problem", text: note.sections.problem },
-    { num: "02", label: "Why It Was Difficult", text: note.sections.whyDifficult },
-    { num: "03", label: "What I Tried", text: note.sections.whatITried },
-    { num: "04", label: "What Worked and What Didn't", text: note.sections.whatWorked },
-    { num: "05", label: "Final Solution", text: note.sections.finalSolution },
-    { num: "06", label: "What I Learned", text: note.sections.whatILearned },
+    { num: "01", id: "part-01", label: "The Problem", text: note.sections.problem },
+    { num: "02", id: "part-02", label: "Why It Was Difficult", text: note.sections.whyDifficult },
+    { num: "03", id: "part-03", label: "What I Tried", text: note.sections.whatITried },
+    { num: "04", id: "part-04", label: "What Worked and What Didn't", text: note.sections.whatWorked },
+    { num: "05", id: "part-05", label: "Final Solution", text: note.sections.finalSolution },
+    { num: "06", id: "part-06", label: "What I Learned", text: note.sections.whatILearned },
   ];
 
   return (
@@ -77,12 +80,12 @@ export default function NoteDetail({ noteId, onNavigate }) {
         <header className="note-article-header">
           <div className="note-article-meta">
             <span>{note.date}</span>
-            <span aria-hidden="true">•</span>
+            <span aria-hidden="true">·</span>
             <span className="note-meta-inline">
               <Clock size={12} />
               <span>{note.readTime}</span>
             </span>
-            <span aria-hidden="true">•</span>
+            <span aria-hidden="true">·</span>
             <button
               type="button"
               className="note-project-ref"
@@ -96,6 +99,19 @@ export default function NoteDetail({ noteId, onNavigate }) {
           <h1 className="note-article-title">{note.title}</h1>
           <p className="note-article-summary">{note.summary}</p>
         </header>
+
+        {/* TABLE OF CONTENTS */}
+        <nav className="note-toc-box" aria-label="Table of contents">
+          <span className="note-toc-label">CONTENTS</span>
+          <div className="note-toc-links">
+            {structuredParts.map((part) => (
+              <a key={part.id} href={`#${part.id}`} className="note-toc-link">
+                <span className="note-toc-num">{part.num}</span>
+                <span>{part.label}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
 
         {/* OPTIONAL CODE SNIPPET */}
         {note.codeSnippet && (
@@ -112,7 +128,7 @@ export default function NoteDetail({ noteId, onNavigate }) {
         {/* 6-PART TECHNICAL CONTENT */}
         <div className="note-article-body">
           {structuredParts.map((part) => (
-            <section key={part.num} className="note-part-section">
+            <section key={part.num} id={part.id} className="note-part-section">
               <h2 className="note-part-heading">
                 <span className="note-part-num">{part.num}</span>
                 <span>{part.label}</span>
@@ -122,16 +138,20 @@ export default function NoteDetail({ noteId, onNavigate }) {
           ))}
         </div>
 
-        {/* FOOTER NAVIGATION */}
+        {/* FOOTER NAVIGATION: PREV / BACK / NEXT */}
         <footer className="note-article-footer">
-          <button
-            type="button"
-            className="case-back-link"
-            onClick={() => onNavigate("/#notes")}
-          >
-            <ArrowLeft size={15} />
-            <span>Back to all Engineering Notes</span>
-          </button>
+          {prevNote && (
+            <button
+              type="button"
+              className="case-next-btn"
+              onClick={() => onNavigate(`/notes/${prevNote.id}`)}
+            >
+              <ArrowLeft size={15} />
+              <span>
+                Previous: <strong>{prevNote.title}</strong>
+              </span>
+            </button>
+          )}
 
           {nextNote && (
             <button
@@ -140,7 +160,7 @@ export default function NoteDetail({ noteId, onNavigate }) {
               onClick={() => onNavigate(`/notes/${nextNote.id}`)}
             >
               <span>
-                Next Note: <strong>{nextNote.title}</strong>
+                Next: <strong>{nextNote.title}</strong>
               </span>
               <ArrowRight size={15} />
             </button>

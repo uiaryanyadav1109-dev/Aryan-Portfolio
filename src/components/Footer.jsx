@@ -4,11 +4,6 @@ import { BrandLockup } from "./BrandLogo";
 
 function Footer({ onNavigate, isSubPage = false }) {
   const currentYear = new Date().getFullYear();
-  const resumePath =
-    typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/aryan-portfolio")
-      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
-      : "/resume/Aryan_Yadav_Resume.pdf";
 
   const handleScrollTop = (e) => {
     e.preventDefault();
@@ -25,33 +20,25 @@ function Footer({ onNavigate, isSubPage = false }) {
   return (
     <footer className="site-editorial-footer">
       <div className="container footer-editorial-container">
-        {/* BRAND COLUMN */}
         <div className="footer-col-brand">
           <div className="footer-brand-title">
             <BrandLockup size={22} />
           </div>
-          <p className="footer-tagline">
-            B.Tech Computer Science &amp; Technology undergraduate building practical software,
-            AI/ML workflows, and full-stack systems.
-          </p>
         </div>
 
-        {/* NAVIGATION / ACTIONS */}
         <div className="footer-col-links">
           <div className="footer-nav-row">
             <a href="#projects" onClick={(e) => handleSectionLink(e, "projects")}>Work</a>
-            <span className="dot">•</span>
-            <a href="#about" onClick={(e) => handleSectionLink(e, "about")}>About</a>
-            <span className="dot">•</span>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href="#notes" onClick={(e) => handleSectionLink(e, "notes")}>Notes</a>
+            <span className="dot" aria-hidden="true">·</span>
             <a href="#lab" onClick={(e) => handleSectionLink(e, "lab")}>Lab</a>
-            <span className="dot">•</span>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href="#about" onClick={(e) => handleSectionLink(e, "about")}>About</a>
+            <span className="dot" aria-hidden="true">·</span>
             <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>
-            <span className="dot">•</span>
+            <span className="dot" aria-hidden="true">·</span>
             <a href="#contact" onClick={(e) => handleSectionLink(e, "contact")}>Contact</a>
-            <span className="dot">•</span>
-            <a href={resumePath} target="_blank" rel="noreferrer">
-              Resume ↗
-            </a>
           </div>
 
           <div className="footer-social-row">
@@ -94,9 +81,6 @@ function Footer({ onNavigate, isSubPage = false }) {
         <div className="container footer-sub-container">
           <span className="footer-copy">
             © {currentYear} Aryan Yadav. All rights reserved.
-          </span>
-          <span className="footer-spec">
-            Obsidian &amp; Lime System • Kolkata, India
           </span>
         </div>
       </div>

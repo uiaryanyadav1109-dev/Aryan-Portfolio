@@ -233,5 +233,5 @@ export const educationRecord = {
   location: "West Bengal, India",
   period: "2025 — Present",
   focus:
-    "CGPA: 8.2 / 10 • Computer systems, algorithms, machine learning fundamentals, and full-stack software engineering.",
+    "CGPA: 8.1/10 • Computer systems, algorithms, machine learning fundamentals, and full-stack software engineering.",
 };

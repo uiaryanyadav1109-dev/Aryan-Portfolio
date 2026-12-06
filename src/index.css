@@ -9444,6 +9444,106 @@ body,
   }
 }
 
+/* ===================================================================
+   SECOND-PASS VISUAL, THEME, ACCESSIBILITY & RESPONSIVE REFINEMENT
+   =================================================================== */
+
+/* Prevent horizontal overflow from grid children & code blocks */
+.portfolio-app-root,
+#main-content {
+  overflow-x: clip;
+}
+
+.hero-editorial-left,
+.hero-editorial-right,
+.project-narrative-col,
+.project-preview-col,
+.about-story-col,
+.about-passions-col,
+.contact-direct-panel,
+.contact-form-panel,
+.achievements-col {
+  min-width: 0;
+}
+
+.code-snippet-body {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Consistent keyboard focus-visible ring across themes */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+[data-theme="light"] a:focus-visible,
+[data-theme="light"] button:focus-visible,
+[data-theme="light"] input:focus-visible,
+[data-theme="light"] textarea:focus-visible,
+[data-theme="light"] [tabindex]:focus-visible {
+  outline-color: #386B0B;
+}
+
+/* Consistent section spacing & breathing room */
+.section {
+  padding: clamp(56px, 6.5vw, 88px) 0;
+}
+
+/* Light theme high-contrast refinements */
+[data-theme="light"] .highlight-text,
+[data-theme="light"] .accent-lime {
+  color: #386B0B;
+}
+
+[data-theme="light"] .project-status-pill.is-live {
+  color: #2F5E06;
+  background: rgba(75, 124, 16, 0.12);
+  border-color: rgba(75, 124, 16, 0.3);
+}
+
+[data-theme="light"] .code-preview-window,
+[data-theme="light"] .clinical-preview-window,
+[data-theme="light"] .ticket-preview-window,
+[data-theme="light"] .gis-preview-window,
+[data-theme="light"] .note-code-block {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] .preview-editorial-bar {
+  background: var(--bg-secondary);
+  border-bottom-color: var(--border-subtle);
+}
+
+/* Responsive mobile touch targets & spacing */
+@media (max-width: 640px) {
+  .section {
+    padding: 44px 0;
+  }
+
+  .filter-pill-btn,
+  .year-tab-btn,
+  .project-action-link,
+  .case-back-link,
+  .case-next-btn {
+    min-height: 40px;
+  }
+
+  .hero-action-cluster {
+    gap: 10px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 8.2vw, 2.6rem);
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

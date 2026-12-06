@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AYMonogram, BrandLockup } from "./BrandLogo";
 
 const NAV_LINKS = [
@@ -23,12 +23,6 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
       : introPhase === "revealing"
       ? "intro-revealing"
       : "intro-settled";
-
-  const resumePath =
-    typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/aryan-portfolio")
-      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
-      : "/resume/Aryan_Yadav_Resume.pdf";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -119,18 +113,8 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           </ul>
         </nav>
 
-        {/* HEADER ACTIONS: RESUME BUTTON */}
+        {/* HEADER ACTIONS */}
         <div className="header-actions">
-          <a
-            href={resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="resume-pill-btn"
-          >
-            <span>Resume</span>
-            <ArrowUpRight size={14} className="resume-pill-icon" />
-          </a>
-
           {/* MOBILE MENU TOGGLE */}
           <button
             type="button"
@@ -170,17 +154,6 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           </ul>
 
           <div className="mobile-drawer-footer">
-            <a
-              href={resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-lime-outline btn-block"
-              onClick={() => setIsOpen(false)}
-            >
-              <FileText size={16} />
-              <span>View Full Resume (PDF)</span>
-            </a>
-
             <div className="mobile-drawer-meta">
               <span>Aryan Yadav • B.Tech CST</span>
               <span className="text-muted">Kolkata, India</span>

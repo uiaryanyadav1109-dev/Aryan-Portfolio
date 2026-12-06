@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 
@@ -18,7 +18,6 @@ function Hero({ introPhase = "done" }) {
       ? "/aryan-portfolio"
       : "";
   const portraitPath = `${basePrefix}/images/developer.png`;
-  const resumePath = `${basePrefix}/resume/Aryan_Yadav_Resume.pdf`;
 
   const heroIntroClass =
     introPhase === "loading" || introPhase === "traveling"
@@ -96,18 +95,6 @@ function Hero({ introPhase = "done" }) {
             <a href="#projects" className="btn btn-lime">
               <span>Explore Projects</span>
               <ArrowDown size={14} className="action-arrow-down" />
-            </a>
-
-            <a
-              href={resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-              title="View Aryan Yadav's Resume (PDF)"
-            >
-              <FileText size={14} />
-              <span>View Resume</span>
-              <ArrowUpRight size={13} className="btn-icon-subtle" />
             </a>
 
             <div className="hero-social-strip">

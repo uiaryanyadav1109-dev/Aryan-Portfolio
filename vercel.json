@@ -1,19 +1,6 @@
 {
   "headers": [
     {
-      "source": "/resume/(.*)\\.pdf",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/pdf"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "inline"
-        }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
         {
@@ -44,10 +31,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/resume/(.*)",
-      "destination": "/resume/$1"
-    },
     {
       "source": "/certificates/(.*)",
       "destination": "/certificates/$1"

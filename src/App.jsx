@@ -99,7 +99,6 @@ function AppContent() {
   const isAchievementsPage = relativePath === "/achievements";
 
   const isHomePage = relativePath === "/";
-  const isResumePath = pathname.includes("/resume/");
   const isCertificatePath = pathname.includes("/certificates/");
 
   const isNotFound =
@@ -107,7 +106,6 @@ function AppContent() {
     !activeProjectId &&
     !activeNoteId &&
     !isAchievementsPage &&
-    !isResumePath &&
     !isCertificatePath;
 
   const routeKey = activeProjectId
@@ -184,7 +182,7 @@ function AppContent() {
     );
   }
 
-  if (isResumePath || isCertificatePath) {
+  if (isCertificatePath) {
     return null;
   }
 

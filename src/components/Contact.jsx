@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Send,
   MapPin,
-  FileText,
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
@@ -27,11 +26,6 @@ function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const directEmail = "uiaryanyadav1109@gmail.com";
-  const resumePath =
-    typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/aryan-portfolio")
-      ? "/aryan-portfolio/resume/Aryan_Yadav_Resume.pdf"
-      : "/resume/Aryan_Yadav_Resume.pdf";
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
@@ -154,7 +148,7 @@ function Contact() {
               </div>
             </div>
 
-            {/* SOCIAL & RESUME REACH */}
+            {/* SOCIAL REACH */}
             <div className="contact-social-links-grid">
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
@@ -200,22 +194,6 @@ function Contact() {
                 <div>
                   <div className="reach-title">LeetCode</div>
                   <div className="reach-handle">@aryanyadav_11</div>
-                </div>
-                <ArrowUpRight size={15} className="reach-arrow" />
-              </a>
-
-              <a
-                href={resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-reach-card"
-              >
-                <div className="reach-icon-wrap">
-                  <FileText size={18} />
-                </div>
-                <div>
-                  <div className="reach-title">Resume (PDF)</div>
-                  <div className="reach-handle">Aryan_Yadav_Resume.pdf</div>
                 </div>
                 <ArrowUpRight size={15} className="reach-arrow" />
               </a>

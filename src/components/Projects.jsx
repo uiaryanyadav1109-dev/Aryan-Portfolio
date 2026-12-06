@@ -8,7 +8,7 @@ import { useSelectiveTilt } from "../utils/useSelectiveTilt";
  * ARYAN YADAV — FEATURED ENGINEERING SHOWCASE
  * Highlights 3 featured projects with distinct, non-repetitive layouts
  * (MedicalAI, FocusFlow, GreenOps) plus a compact grid for CampusFixIt,
- * QR Nova, NLAMS AI Engine, StudentOS, VoiceShield, and Saral.
+ * QR Nova, and NLAMS AI Engine.
  * Each project links to its dedicated 10-section engineering case study page.
  */
 function Projects({ onOpenProject }) {
@@ -307,7 +307,7 @@ function Projects({ onOpenProject }) {
           )}
         </div>
 
-        {/* MORE ENGINEERING WORK (CAMPUSFIXIT, QR NOVA, NLAMS, STUDENTOS, VOICESHIELD, SARAL) */}
+        {/* MORE ENGINEERING WORK (CAMPUSFIXIT, QR NOVA, NLAMS) */}
         <div className="secondary-projects-block">
           <div className="secondary-block-header">
             <span className="meta-label">ADDITIONAL PROJECTS &amp; UTILITIES</span>

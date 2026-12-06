@@ -58,7 +58,7 @@ function About() {
             <div className="about-quick-meta">
               <span>
                 <GraduationCap size={14} className="meta-inline-icon" />
-                B.Tech CST — JIS College of Engineering (2023 — Present)
+                B.Tech CST — JIS College of Engineering, Kalyani (2025 — Present • CGPA: 8.2/10)
               </span>
               <span>
                 <MapPin size={14} className="meta-inline-icon" />
@@ -73,9 +73,9 @@ function About() {
               <div className="passions-header">
                 <span className="passions-tag">EDUCATION &amp; APPROACH</span>
                 <p className="passions-intro">
-                  B.Tech in Computer Science &amp; Technology at JIS College of Engineering.
-                  I learn actively by building practical software, shipping full-stack tools,
-                  and collaborating in hackathons.
+                  B.Tech in Computer Science &amp; Technology at JIS College of Engineering, Kalyani
+                  (CGPA: 8.2 / 10). I learn actively by building practical software, shipping
+                  full-stack tools, and collaborating in hackathons.
                 </p>
               </div>
             </div>

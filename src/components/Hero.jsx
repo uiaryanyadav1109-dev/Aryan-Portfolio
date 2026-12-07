@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { useMagnetic } from "../utils/useMagnetic";
 
 /**
  * ARYAN YADAV — EDITORIAL HERO SECTION
@@ -11,6 +12,7 @@ import { SiLeetcode } from "react-icons/si";
 function Hero({ introPhase = "done" }) {
   const portraitRef = useRef(null);
   const [portraitLoaded, setPortraitLoaded] = useState(false);
+  const exploreMagnetic = useMagnetic(6);
 
   const basePrefix =
     typeof window !== "undefined" &&
@@ -92,7 +94,12 @@ function Hero({ introPhase = "done" }) {
 
           {/* PRIMARY CTAS & RECRUITER LINKS */}
           <div className="hero-action-cluster">
-            <a href="#projects" className="btn btn-lime">
+            <a
+              ref={exploreMagnetic.targetRef}
+              {...exploreMagnetic.magneticHandlers}
+              href="#projects"
+              className="btn btn-lime magnetic-cta"
+            >
               <span>Explore Projects</span>
               <ArrowDown size={14} className="action-arrow-down" />
             </a>

@@ -9829,6 +9829,139 @@ textarea:focus-visible,
   color: var(--text-muted);
 }
 
+/* ===================================================================
+   AWARD-LEVEL SCROLL REVEALS, PARALLAX, NAVBAR & MASK TRANSITIONS
+   =================================================================== */
+
+.interactive-bg-wrapper {
+  --scroll-y: 0;
+}
+
+.bg-grid-mesh {
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.025px), 0);
+  will-change: transform;
+}
+
+/* Masked Editorial Heading & Meta Reveals on Scroll */
+.section.reveal-ready .header-meta-tag,
+.section.reveal-ready .editorial-title {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 12px, 0);
+  transition:
+    clip-path var(--motion-reveal) var(--ease-out-expo),
+    transform var(--motion-reveal) var(--ease-out-expo);
+}
+
+.section.reveal-ready.is-visible .header-meta-tag,
+.section.reveal-ready.is-visible .editorial-title {
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Project Preview Mask Reveal */
+.section.reveal-ready .project-preview-col {
+  clip-path: inset(8% 0 0 0 round 10px);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition:
+    clip-path 620ms var(--ease-out-expo) 80ms,
+    opacity 540ms var(--ease-out-expo) 80ms,
+    transform 620ms var(--ease-out-expo) 80ms;
+}
+
+.section.reveal-ready.is-visible .project-preview-col {
+  clip-path: inset(0 0 0 0 round 10px);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Staggered Editorial Card & Row Entrances */
+.section.reveal-ready .toolkit-category-card,
+.section.reveal-ready .curated-row,
+.section.reveal-ready .leetcode-stat-card {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo),
+    border-color var(--motion-fast) var(--ease-out-expo);
+}
+
+.section.reveal-ready.is-visible .toolkit-category-card,
+.section.reveal-ready.is-visible .curated-row,
+.section.reveal-ready.is-visible .leetcode-stat-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.section.reveal-ready.is-visible .toolkit-category-card:nth-child(2),
+.section.reveal-ready.is-visible .curated-row:nth-child(2),
+.section.reveal-ready.is-visible .leetcode-stat-card:nth-child(2) { transition-delay: 50ms; }
+.section.reveal-ready.is-visible .toolkit-category-card:nth-child(3),
+.section.reveal-ready.is-visible .curated-row:nth-child(3),
+.section.reveal-ready.is-visible .leetcode-stat-card:nth-child(3) { transition-delay: 100ms; }
+.section.reveal-ready.is-visible .toolkit-category-card:nth-child(4),
+.section.reveal-ready.is-visible .curated-row:nth-child(4),
+.section.reveal-ready.is-visible .leetcode-stat-card:nth-child(4) { transition-delay: 150ms; }
+.section.reveal-ready.is-visible .toolkit-category-card:nth-child(5),
+.section.reveal-ready.is-visible .leetcode-stat-card:nth-child(5) { transition-delay: 200ms; }
+.section.reveal-ready.is-visible .toolkit-category-card:nth-child(6) { transition-delay: 250ms; }
+
+/* Animated Navbar Active Underline Indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--accent-lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+[data-theme="light"] .nav-link::after {
+  background: #386B0B;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Magnetic CTA Smooth Transition */
+.magnetic-cta {
+  transition:
+    transform 180ms var(--ease-out-expo),
+    background-color var(--motion-fast) var(--ease-out-expo),
+    color var(--motion-fast) var(--ease-out-expo),
+    box-shadow var(--motion-standard) var(--ease-out-expo);
+  will-change: transform;
+}
+
+/* Masked Route Page Transition */
+.page-transition-view {
+  animation: pageMaskEnter var(--motion-page) var(--ease-out-expo) both;
+}
+
+@keyframes pageMaskEnter {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 2% 0);
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

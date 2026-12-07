@@ -22,6 +22,7 @@ function InteractiveBackground() {
     if (isTouch || isSmallScreen || prefersReduced) return;
 
     let rafId = null;
+    let scrollRafId = null;
     let latestX = window.innerWidth * 0.5;
     let latestY = window.innerHeight * 0.28;
 
@@ -33,6 +34,14 @@ function InteractiveBackground() {
       rafId = null;
     };
 
+    const updateScrollDepth = () => {
+      if (wrapperRef.current) {
+        const y = Math.min(window.scrollY || 0, 4000);
+        wrapperRef.current.style.setProperty("--scroll-y", `${y.toFixed(1)}`);
+      }
+      scrollRafId = null;
+    };
+
     const handlePointerMove = (e) => {
       latestX = e.clientX;
       latestY = e.clientY;
@@ -41,11 +50,22 @@ function InteractiveBackground() {
       }
     };
 
+    const handleScroll = () => {
+      if (scrollRafId === null) {
+        scrollRafId = requestAnimationFrame(updateScrollDepth);
+      }
+    };
+
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("scroll", handleScroll);
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
+      }
+      if (scrollRafId !== null) {
+        cancelAnimationFrame(scrollRafId);
       }
     };
   }, []);

@@ -11,7 +11,9 @@ export default function SectionBackground({ variant = "hero", eager = false }) {
       : "";
 
   const src =
-    variant === "hero" || variant === "projects"
+    variant === "hero"
+      ? `${basePrefix}/images/bg-hero-wave.jpg`
+      : variant === "projects"
       ? `${basePrefix}/images/bg-obsidian-lime-1.jpg`
       : `${basePrefix}/images/bg-obsidian-lime-2.jpg`;
 

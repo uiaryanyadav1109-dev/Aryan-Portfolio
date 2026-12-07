@@ -11,6 +11,11 @@ import { useEffect, useRef } from "react";
  */
 function InteractiveBackground() {
   const wrapperRef = useRef(null);
+  const basePrefix =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio"
+      : "";
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -72,6 +77,13 @@ function InteractiveBackground() {
 
   return (
     <div ref={wrapperRef} className="interactive-bg-wrapper" aria-hidden="true">
+      <img
+        src={`${basePrefix}/images/bg-hero-wave.jpg`}
+        alt=""
+        className="bg-page-wave"
+        loading="lazy"
+        decoding="async"
+      />
       <div className="bg-ambient-glow-primary" />
       <div className="bg-ambient-glow-secondary" />
       <div className="bg-pointer-spotlight" />

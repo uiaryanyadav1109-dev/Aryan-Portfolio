@@ -10033,8 +10033,8 @@ textarea:focus-visible,
 
 /* Distinct per-section framing & slow atmospheric motion */
 .section-bg-hero .section-bg-image {
-  opacity: 0.34;
-  object-position: 82% 22%;
+  opacity: 0.42;
+  object-position: 62% 55%;
   animation: sectionBgDriftA 28s ease-in-out infinite alternate;
 }
 
@@ -10172,6 +10172,36 @@ textarea:focus-visible,
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition: opacity 420ms var(--ease-out-expo) 220ms, transform 460ms var(--ease-out-expo) 220ms;
+}
+
+/* Full-Page Subtle Wave Background Layer */
+.bg-page-wave {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  opacity: 0.14;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.02px), 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+[data-theme="light"] .bg-page-wave {
+  opacity: 0.04;
+  filter: invert(1) saturate(0.7);
+}
+
+@media (max-width: 768px), (hover: none) {
+  .bg-page-wave {
+    transform: none;
+    opacity: 0.08;
+  }
+
+  [data-theme="light"] .bg-page-wave {
+    opacity: 0.03;
+  }
 }
 
 /* Reduced Motion */

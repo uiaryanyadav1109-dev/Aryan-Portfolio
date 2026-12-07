@@ -18,7 +18,7 @@ function Hero({ introPhase = "done" }) {
 
   const basePrefix =
     typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/aryan-portfolio")
+      window.location.pathname.startsWith("/aryan-portfolio")
       ? "/aryan-portfolio"
       : "";
   const portraitPath = `${basePrefix}/images/developer.png`;
@@ -27,8 +27,8 @@ function Hero({ introPhase = "done" }) {
     introPhase === "loading" || introPhase === "traveling"
       ? "intro-awaiting"
       : introPhase === "revealing"
-      ? "intro-revealing"
-      : "intro-settled";
+        ? "intro-revealing"
+        : "intro-settled";
 
   // Subtle natural parallax on desktop only; disabled on touch or reduced motion
   useEffect(() => {

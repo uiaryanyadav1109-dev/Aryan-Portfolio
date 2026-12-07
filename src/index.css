@@ -9962,6 +9962,11 @@ textarea:focus-visible,
   }
 }
 
+/* Featured Project Single-Column Narrative Layout */
+.project-grid-columns {
+  grid-template-columns: 1fr;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
-import { ProjectVisualPreview } from "./ProjectDetail";
 import { useSelectiveTilt } from "../utils/useSelectiveTilt";
 
 /**
@@ -126,18 +125,6 @@ function Projects({ onOpenProject }) {
                     )}
                   </div>
                 </div>
-
-                <div className="project-preview-col">
-                  <a
-                    href={`/projects/${medicalai.id}`}
-                    onClick={(e) => handleOpenCaseStudy(e, medicalai.id)}
-                    className="project-preview-link"
-                    data-cursor="project"
-                    aria-label={`View ${medicalai.title} case study`}
-                  >
-                    <ProjectVisualPreview project={medicalai} />
-                  </a>
-                </div>
               </div>
             </article>
           )}
@@ -161,19 +148,7 @@ function Projects({ onOpenProject }) {
                 <span className="project-status-pill is-live">{focusflow.status}</span>
               </div>
 
-              <div className="project-grid-columns is-reversed">
-                <div className="project-preview-col">
-                  <a
-                    href={`/projects/${focusflow.id}`}
-                    onClick={(e) => handleOpenCaseStudy(e, focusflow.id)}
-                    className="project-preview-link"
-                    data-cursor="project"
-                    aria-label={`View ${focusflow.title} case study`}
-                  >
-                    <ProjectVisualPreview project={focusflow} />
-                  </a>
-                </div>
-
+              <div className="project-grid-columns">
                 <div className="project-narrative-col">
                   <p className="project-problem-line">
                     <strong>Problem:</strong> {focusflow.problem}
@@ -289,18 +264,6 @@ function Projects({ onOpenProject }) {
                       </a>
                     )}
                   </div>
-                </div>
-
-                <div className="project-preview-col">
-                  <a
-                    href={`/projects/${greenops.id}`}
-                    onClick={(e) => handleOpenCaseStudy(e, greenops.id)}
-                    className="project-preview-link"
-                    data-cursor="project"
-                    aria-label={`View ${greenops.title} case study`}
-                  >
-                    <ProjectVisualPreview project={greenops} />
-                  </a>
                 </div>
               </div>
             </article>

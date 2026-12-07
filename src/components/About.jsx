@@ -1,4 +1,5 @@
 import { GraduationCap, MapPin } from "lucide-react";
+import SectionBackground from "./SectionBackground";
 
 const technicalInterests = [
   "Artificial Intelligence & Machine Learning",
@@ -12,6 +13,7 @@ const technicalInterests = [
 function About() {
   return (
     <section id="about" className="section about-editorial-section">
+      <SectionBackground variant="about" />
       <div className="container">
         {/* SECTION HEADER */}
         <div className="editorial-section-header">

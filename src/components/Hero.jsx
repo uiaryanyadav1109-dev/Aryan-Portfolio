@@ -3,6 +3,7 @@ import { ArrowDown } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
+import SectionBackground from "./SectionBackground";
 
 /**
  * ARYAN YADAV — EDITORIAL HERO SECTION
@@ -65,6 +66,7 @@ function Hero({ introPhase = "done" }) {
 
   return (
     <section id="home" className={`hero-editorial-section ${heroIntroClass}`}>
+      <SectionBackground variant="hero" eager />
       <div className="container hero-editorial-grid">
         {/* LEFT COLUMN: EDITORIAL IDENTITY & ACTIONS */}
         <div className="hero-editorial-left">

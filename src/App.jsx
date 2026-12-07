@@ -6,6 +6,7 @@ import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import ProjectDetail from "./components/ProjectDetail";
 import GitHubActivity from "./components/GitHubActivity";
+import LeetCodeActivity from "./components/LeetCodeActivity";
 import About from "./components/About";
 import Achievements from "./components/Achievements";
 import AchievementsPage from "./components/AchievementsPage";
@@ -227,6 +228,7 @@ function AppContent() {
               <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <Toolkit />
               <GitHubActivity />
+              <LeetCodeActivity />
               <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <Contact />
             </>

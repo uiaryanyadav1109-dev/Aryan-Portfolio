@@ -42,6 +42,8 @@ function Footer({ onNavigate, isSubPage = false }) {
             <span className="dot" aria-hidden="true">·</span>
             <a href="#github-activity" onClick={(e) => handleSectionLink(e, "github-activity")}>GitHub</a>
             <span className="dot" aria-hidden="true">·</span>
+            <a href="#leetcode-activity" onClick={(e) => handleSectionLink(e, "leetcode-activity")}>LeetCode</a>
+            <span className="dot" aria-hidden="true">·</span>
             <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>
             <span className="dot" aria-hidden="true">·</span>
             <a href="#contact" onClick={(e) => handleSectionLink(e, "contact")}>Contact</a>

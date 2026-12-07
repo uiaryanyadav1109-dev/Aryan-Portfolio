@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { id: "projects", label: "Projects" },
   { id: "toolkit", label: "Expertise" },
   { id: "github-activity", label: "GitHub" },
+  { id: "leetcode-activity", label: "LeetCode" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];

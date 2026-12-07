@@ -1,7 +1,9 @@
+import { Fragment } from "react";
+
 /**
  * Accessible word-by-word masked text reveal component.
- * Preserves natural spacing and text selection; fails safe to visible
- * if IntersectionObserver or animations are unavailable.
+ * Preserves natural word spacing outside inline-block masks and fails safe
+ * to visible if IntersectionObserver or animations are unavailable.
  */
 export default function SplitRevealText({
   text,
@@ -19,15 +21,17 @@ export default function SplitRevealText({
         const isHighlighted = highlightTokens.includes(clean);
 
         return (
-          <span key={`${word}-${idx}`} className="split-word-mask">
-            <span
-              className={`split-word ${isHighlighted ? "highlight-text" : ""}`.trim()}
-              style={{ "--word-idx": idx }}
-            >
-              {word}
+          <Fragment key={`${word}-${idx}`}>
+            <span className="split-word-mask">
+              <span
+                className={`split-word ${isHighlighted ? "highlight-text" : ""}`.trim()}
+                style={{ "--word-idx": idx }}
+              >
+                {word}
+              </span>
             </span>
-            {idx < words.length - 1 ? " " : ""}
-          </span>
+            {idx < words.length - 1 ? " " : null}
+          </Fragment>
         );
       })}
     </Tag>

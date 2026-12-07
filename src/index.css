@@ -10170,40 +10170,40 @@ textarea:focus-visible,
   inset: 0;
   background: linear-gradient(180deg,
       var(--bg-primary) 0%,
-      rgba(10, 10, 10, 0.58) 38%,
-      rgba(10, 10, 10, 0.64) 68%,
+      rgba(10, 10, 10, 0.2) 20%,
+      rgba(10, 10, 10, 0.24) 80%,
       var(--bg-primary) 100%);
 }
 
 [data-theme="light"] .section-bg-image {
-  opacity: 0.065;
+  opacity: 0.1;
   filter: invert(1) saturate(0.75);
 }
 
 [data-theme="light"] .section-bg-scrim {
   background: linear-gradient(180deg,
       var(--bg-primary) 0%,
-      rgba(247, 246, 242, 0.72) 40%,
-      rgba(247, 246, 242, 0.78) 70%,
+      rgba(247, 246, 242, 0.55) 25%,
+      rgba(247, 246, 242, 0.6) 75%,
       var(--bg-primary) 100%);
 }
 
 /* Distinct per-section framing & slow atmospheric motion */
 .section-bg-hero .section-bg-image {
-  opacity: 0.42;
+  opacity: 0.65;
   object-position: 62% 55%;
   transform: scale(1.04) translate3d(0, calc(var(--scroll-y, 0) * -0.025px), 0);
   animation: sectionBgDriftA 28s ease-in-out infinite alternate;
 }
 
 .section-bg-about .section-bg-image {
-  opacity: 0.14;
+  opacity: 0.28;
   object-position: 20% 70%;
   animation: sectionBgDriftB 34s ease-in-out infinite alternate;
 }
 
 .section-bg-projects .section-bg-image {
-  opacity: 0.24;
+  opacity: 0.44;
   object-position: 75% 35%;
   animation: sectionBgDriftB 32s ease-in-out infinite alternate;
 }
@@ -10211,13 +10211,13 @@ textarea:focus-visible,
 .section-bg-projects .section-bg-scrim {
   background: linear-gradient(180deg,
       var(--bg-primary) 0%,
-      rgba(10, 10, 10, 0.72) 35%,
-      rgba(10, 10, 10, 0.78) 70%,
+      rgba(10, 10, 10, 0.36) 22%,
+      rgba(10, 10, 10, 0.42) 78%,
       var(--bg-primary) 100%);
 }
 
 .section-bg-contact .section-bg-image {
-  opacity: 0.16;
+  opacity: 0.34;
   object-position: 35% 65%;
   animation: sectionBgDriftA 30s ease-in-out infinite alternate;
 }
@@ -10399,12 +10399,24 @@ textarea:focus-visible,
   height: 112%;
   object-fit: cover;
   object-position: 50% 60%;
-  opacity: 0.14;
+  opacity: 0.28;
   transform: translate3d(calc(var(--ptr-nx, 0) * -10px),
       calc(var(--ptr-ny, 0) * -8px + var(--scroll-y, 0) * -0.02px),
       0);
   will-change: transform;
   pointer-events: none;
+}
+
+.highlight-text {
+  color: var(--accent-lime);
+}
+
+[data-theme="light"] .highlight-text {
+  color: #386B0B;
+}
+
+.section {
+  background-color: transparent;
 }
 
 .bg-arch-lines {
@@ -10431,7 +10443,7 @@ textarea:focus-visible,
 }
 
 [data-theme="light"] .bg-page-wave {
-  opacity: 0.04;
+  opacity: 0.08;
   filter: invert(1) saturate(0.7);
 }
 

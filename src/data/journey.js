@@ -255,9 +255,8 @@ export const journeyMilestones = [
       },
     ],
     visual: {
-      type: "image",
-      src: "/images/bg-hero-wave.jpg",
-      alt: "Abstract lime particle wave representing rapid hackathon engineering sprints",
+      type: "schematic",
+      variant: "sprints",
       caption: "7 Innovation & Rapid Prototyping Sprints · 2026",
     },
     links: [
@@ -382,10 +381,9 @@ export const journeyMilestones = [
       },
     ],
     visual: {
-      type: "image",
-      src: "/certificates/HackerRank_Python_Basic_Aryan_Yadav.png",
-      alt: "HackerRank Python (Basic) Certificate earned by Aryan Yadav",
-      caption: "Verified Certificate · Python (Basic) & GenAI/RAG Tracks",
+      type: "schematic",
+      variant: "certifications",
+      caption: "Verified Credentials · Python, GenAI, RAG & Cloud Tracks",
     },
     links: [
       {
@@ -396,6 +394,11 @@ export const journeyMilestones = [
       {
         label: "GenAI Certificate PDF",
         href: "/certificates/Aryan_certificate_Generative_AI.pdf",
+        type: "external",
+      },
+      {
+        label: "Python Certificate",
+        href: "/certificates/HackerRank_Python_Basic_Aryan_Yadav.png",
         type: "external",
       },
     ],

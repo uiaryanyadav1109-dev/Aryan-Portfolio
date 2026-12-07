@@ -98,6 +98,22 @@ function MilestoneSchematic({ variant }) {
           <text x="216" y="76" className="sch-sub">Shapely + Gemini</text>
         </svg>
       );
+    case "sprints":
+      return (
+        <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
+          <rect x="18" y="22" width="84" height="64" rx="6" className="sch-box-accent" />
+          <text x="60" y="50" textAnchor="middle" className="sch-label-accent">7 SPRINTS</text>
+          <text x="60" y="68" textAnchor="middle" className="sch-sub">2026 Builds</text>
+          <line x1="102" y1="54" x2="128" y2="54" className="sch-line-accent" />
+          <rect x="128" y="22" width="84" height="64" rx="6" className="sch-box" />
+          <text x="170" y="50" textAnchor="middle" className="sch-label">36h–48h</text>
+          <text x="170" y="68" textAnchor="middle" className="sch-sub">Rapid MVP</text>
+          <line x1="212" y1="54" x2="236" y2="54" className="sch-line-accent" />
+          <rect x="236" y="22" width="66" height="64" rx="6" className="sch-box" />
+          <text x="269" y="50" textAnchor="middle" className="sch-label">TEAM</text>
+          <text x="269" y="68" textAnchor="middle" className="sch-sub">AI + Web</text>
+        </svg>
+      );
     case "clinical":
       return (
         <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
@@ -470,20 +486,9 @@ export default function JourneyTimeline({ onOpenProject, onNavigate }) {
                     {/* Visual Storytelling Block */}
                     {item.visual && (
                       <div className="journey-visual-frame">
-                        {item.visual.type === "image" ? (
-                          <div className="journey-visual-image-wrap">
-                            <img
-                              src={item.visual.src}
-                              alt={item.visual.alt}
-                              loading="lazy"
-                              className="journey-visual-img"
-                            />
-                          </div>
-                        ) : (
-                          <div className="journey-visual-schematic-wrap">
-                            <MilestoneSchematic variant={item.visual.variant} />
-                          </div>
-                        )}
+                        <div className="journey-visual-schematic-wrap">
+                          <MilestoneSchematic variant={item.visual.variant} />
+                        </div>
                         <div className="journey-visual-caption">
                           <span>{item.visual.caption}</span>
                           <span className="journey-status-chip">{item.status}</span>

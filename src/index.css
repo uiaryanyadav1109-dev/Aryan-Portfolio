@@ -11276,25 +11276,6 @@ textarea:focus-visible,
   overflow: hidden;
 }
 
-.journey-visual-image-wrap {
-  position: relative;
-  height: 138px;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-}
-
-.journey-visual-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease-out-expo);
-}
-
-.journey-card:hover .journey-visual-img {
-  transform: scale(1.03);
-}
-
 .journey-visual-schematic-wrap {
   padding: 0.65rem 0.75rem 0.35rem;
   background: radial-gradient(

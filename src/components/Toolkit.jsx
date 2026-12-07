@@ -7,13 +7,13 @@ function Toolkit() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">05</span>
+            <span className="mono-num">04</span>
             <span className="meta-divider">—</span>
-            <span className="meta-label">ENGINEERING TOOLKIT</span>
+            <span className="meta-label">TECHNICAL EXPERTISE</span>
           </div>
 
           <h2 className="editorial-title">
-            Technologies &amp; <span className="highlight-text">Applied Stack</span>.
+            Technical <span className="highlight-text">Expertise</span> &amp; Stack.
           </h2>
 
           <p className="editorial-lead">

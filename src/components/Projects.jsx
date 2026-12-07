@@ -36,9 +36,9 @@ function Projects({ onOpenProject }) {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">01</span>
+            <span className="mono-num">03</span>
             <span className="meta-divider">—</span>
-            <span className="meta-label">SELECTED WORK</span>
+            <span className="meta-label">FEATURED PROJECTS</span>
           </div>
 
           <h2 className="editorial-title">

@@ -223,11 +223,11 @@ function AppContent() {
           ) : (
             <>
               <Hero introPhase={introPhase} />
-              <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
-              <GitHubActivity />
               <About />
-              <Achievements onOpenAll={() => navigateTo("/achievements")} />
+              <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <Toolkit />
+              <GitHubActivity />
+              <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <Contact />
             </>
           )}

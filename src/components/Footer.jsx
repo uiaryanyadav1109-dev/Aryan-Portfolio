@@ -25,13 +25,22 @@ function Footer({ onNavigate, isSubPage = false }) {
           <div className="footer-brand-title">
             <BrandLockup size={22} />
           </div>
+          <p className="footer-tagline">
+            AI/ML Enthusiast &amp; Full-Stack Developer · B.Tech CST
+          </p>
         </div>
 
         <div className="footer-col-links">
           <div className="footer-nav-row">
-            <a href="#projects" onClick={(e) => handleSectionLink(e, "projects")}>Work</a>
+            <a href="#home" onClick={(e) => handleSectionLink(e, "home")}>Home</a>
             <span className="dot" aria-hidden="true">·</span>
             <a href="#about" onClick={(e) => handleSectionLink(e, "about")}>About</a>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href="#projects" onClick={(e) => handleSectionLink(e, "projects")}>Projects</a>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href="#toolkit" onClick={(e) => handleSectionLink(e, "toolkit")}>Expertise</a>
+            <span className="dot" aria-hidden="true">·</span>
+            <a href="#github-activity" onClick={(e) => handleSectionLink(e, "github-activity")}>GitHub</a>
             <span className="dot" aria-hidden="true">·</span>
             <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>
             <span className="dot" aria-hidden="true">·</span>

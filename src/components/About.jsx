@@ -1,12 +1,12 @@
 import { GraduationCap, MapPin } from "lucide-react";
 
 const technicalInterests = [
-  "Artificial Intelligence and Machine Learning",
+  "Artificial Intelligence & Machine Learning",
   "Generative AI and LLMs",
   "Full-Stack Development",
-  "Cybersecurity and AI Security",
-  "Hackathons and Product Engineering",
-  "Hardware and IoT",
+  "Backend Architecture",
+  "Cybersecurity",
+  "Hardware & IoT",
 ];
 
 function About() {
@@ -16,7 +16,7 @@ function About() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">03</span>
+            <span className="mono-num">02</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">ABOUT</span>
           </div>

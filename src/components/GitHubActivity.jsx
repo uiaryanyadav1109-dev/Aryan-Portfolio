@@ -161,7 +161,7 @@ export default function GitHubActivity() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">02</span>
+            <span className="mono-num">05</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">GITHUB ACTIVITY</span>
           </div>

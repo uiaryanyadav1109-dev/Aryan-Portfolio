@@ -3,8 +3,11 @@ import { Menu, X } from "lucide-react";
 import { AYMonogram, BrandLockup } from "./BrandLogo";
 
 const NAV_LINKS = [
-  { id: "projects", label: "Work" },
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "toolkit", label: "Expertise" },
+  { id: "github-activity", label: "GitHub" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];

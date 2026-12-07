@@ -75,9 +75,9 @@ function Contact() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">06</span>
+            <span className="mono-num">07</span>
             <span className="meta-divider">—</span>
-            <span className="meta-label">GET IN TOUCH</span>
+            <span className="meta-label">LET'S CONNECT</span>
           </div>
 
           <h2 className="editorial-title">

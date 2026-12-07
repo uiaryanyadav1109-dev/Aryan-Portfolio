@@ -136,6 +136,7 @@ function Hero({ introPhase = "done" }) {
 
         {/* RIGHT COLUMN: ARYAN'S REAL PORTRAIT */}
         <div className="hero-editorial-right">
+          <div className="hero-portrait-ambient" aria-hidden="true" />
           <div ref={portraitRef} className="hero-portrait-card">
             <div className={`hero-portrait-frame ${portraitLoaded ? "is-loaded" : ""}`}>
               <img

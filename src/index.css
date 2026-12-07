@@ -47,7 +47,13 @@
   /* Header Height */
   --header-height: 68px;
 
-  /* Transitions */
+  /* Transitions & Motion System */
+  --motion-fast: 160ms;
+  --motion-standard: 260ms;
+  --motion-reveal: 520ms;
+  --motion-page: 320ms;
+  --motion-ambient: 26s;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -9541,6 +9547,237 @@ textarea:focus-visible,
 
   .hero-headline {
     font-size: clamp(2rem, 8.2vw, 2.6rem);
+  }
+}
+
+/* ===================================================================
+   LAYERED ATMOSPHERIC BACKGROUND & GLOBAL MOTION SYSTEM
+   =================================================================== */
+
+.interactive-bg-wrapper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+  --ptr-x: 50vw;
+  --ptr-y: 28vh;
+}
+
+.bg-ambient-glow-primary {
+  position: absolute;
+  top: -18%;
+  left: -10%;
+  width: 68vw;
+  height: 68vw;
+  max-width: 820px;
+  max-height: 820px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(182, 243, 106, 0.055) 0%,
+    rgba(182, 243, 106, 0.015) 45%,
+    transparent 72%
+  );
+  will-change: transform;
+  animation: ambientDriftPrimary var(--motion-ambient) ease-in-out infinite alternate;
+}
+
+.bg-ambient-glow-secondary {
+  position: absolute;
+  bottom: -22%;
+  right: -12%;
+  width: 62vw;
+  height: 62vw;
+  max-width: 760px;
+  max-height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(182, 243, 106, 0.012) 42%,
+    transparent 70%
+  );
+  will-change: transform;
+  animation: ambientDriftSecondary calc(var(--motion-ambient) * 1.15) ease-in-out infinite alternate;
+}
+
+.bg-pointer-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--ptr-x) var(--ptr-y),
+    rgba(182, 243, 106, 0.042),
+    transparent 65%
+  );
+  transition: opacity var(--motion-standard) var(--ease-out-expo);
+}
+
+.bg-grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+[data-theme="light"] .bg-ambient-glow-primary {
+  background: radial-gradient(
+    circle at center,
+    rgba(75, 124, 16, 0.055) 0%,
+    rgba(75, 124, 16, 0.015) 45%,
+    transparent 72%
+  );
+}
+
+[data-theme="light"] .bg-ambient-glow-secondary {
+  background: radial-gradient(
+    circle at center,
+    rgba(20, 20, 20, 0.03) 0%,
+    rgba(75, 124, 16, 0.012) 45%,
+    transparent 70%
+  );
+}
+
+[data-theme="light"] .bg-pointer-spotlight {
+  background: radial-gradient(
+    520px circle at var(--ptr-x) var(--ptr-y),
+    rgba(75, 124, 16, 0.045),
+    transparent 65%
+  );
+}
+
+[data-theme="light"] .bg-grain-overlay {
+  opacity: 0.018;
+}
+
+@keyframes ambientDriftPrimary {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+}
+
+@keyframes ambientDriftSecondary {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4vw, -3vh, 0) scale(1.05); }
+}
+
+/* Hero Portrait Subtle Ambient Halo & Coordinated Entrance */
+.hero-editorial-right {
+  position: relative;
+}
+
+.hero-portrait-ambient {
+  position: absolute;
+  inset: -18px;
+  border-radius: 28px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(182, 243, 106, 0.12) 0%,
+    rgba(182, 243, 106, 0.03) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .hero-portrait-ambient {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(75, 124, 16, 0.1) 0%,
+    rgba(75, 124, 16, 0.025) 48%,
+    transparent 72%
+  );
+}
+
+.hero-portrait-card {
+  z-index: 1;
+}
+
+/* Coordinated Hero Entrance Stagger */
+.hero-editorial-section.intro-revealing .hero-identity-stack,
+.hero-editorial-section.intro-revealing .hero-headline,
+.hero-editorial-section.intro-revealing .hero-sublead,
+.hero-editorial-section.intro-revealing .hero-action-cluster {
+  animation: heroRiseIn var(--motion-reveal) var(--ease-out-expo) both;
+}
+
+.hero-editorial-section.intro-revealing .hero-identity-stack { animation-delay: 40ms; }
+.hero-editorial-section.intro-revealing .hero-headline { animation-delay: 100ms; }
+.hero-editorial-section.intro-revealing .hero-sublead { animation-delay: 160ms; }
+.hero-editorial-section.intro-revealing .hero-action-cluster { animation-delay: 220ms; }
+
+@keyframes heroRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Route & Section Transitions */
+.page-transition-view {
+  animation: pageFadeEnter var(--motion-page) var(--ease-out-expo) both;
+}
+
+@keyframes pageFadeEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.section.reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--motion-reveal) var(--ease-out-expo),
+    transform var(--motion-reveal) var(--ease-out-expo);
+}
+
+.section.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Refined Micro-interactions */
+.btn:active,
+.social-icon-btn:active,
+.footer-social-pill:active,
+.project-action-link:active,
+.filter-pill-btn:active {
+  transform: scale(0.98);
+}
+
+.featured-project-block,
+.secondary-project-row {
+  transition:
+    transform var(--motion-standard) var(--ease-out-expo),
+    border-color var(--motion-fast) var(--ease-out-expo),
+    box-shadow var(--motion-standard) var(--ease-out-expo);
+}
+
+.featured-project-block:hover,
+.secondary-project-row:hover {
+  border-color: var(--accent-lime-border);
+}
+
+/* Mobile & Tablet Background Performance Optimization */
+@media (max-width: 768px), (hover: none) {
+  .bg-ambient-glow-primary,
+  .bg-ambient-glow-secondary {
+    animation: none;
+  }
+
+  .bg-pointer-spotlight {
+    display: none;
   }
 }
 

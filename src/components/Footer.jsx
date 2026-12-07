@@ -31,10 +31,6 @@ function Footer({ onNavigate, isSubPage = false }) {
           <div className="footer-nav-row">
             <a href="#projects" onClick={(e) => handleSectionLink(e, "projects")}>Work</a>
             <span className="dot" aria-hidden="true">·</span>
-            <a href="#notes" onClick={(e) => handleSectionLink(e, "notes")}>Notes</a>
-            <span className="dot" aria-hidden="true">·</span>
-            <a href="#lab" onClick={(e) => handleSectionLink(e, "lab")}>Lab</a>
-            <span className="dot" aria-hidden="true">·</span>
             <a href="#about" onClick={(e) => handleSectionLink(e, "about")}>About</a>
             <span className="dot" aria-hidden="true">·</span>
             <a href="#achievements" onClick={(e) => handleSectionLink(e, "achievements")}>Achievements</a>

@@ -1,6 +1,6 @@
 # Aryan Yadav — Developer Portfolio
 
-Personal software engineering portfolio built with **React** and **Vite**, featuring project case studies, live GitHub activity, engineering notes, an experimental lab, and a verified achievements & credentials archive.
+Personal software engineering portfolio built with **React** and **Vite**, featuring project case studies, live GitHub activity, and a verified achievements & credentials archive.
 
 ## Local Development
 

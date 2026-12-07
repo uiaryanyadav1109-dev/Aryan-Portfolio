@@ -6,9 +6,6 @@ import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import ProjectDetail from "./components/ProjectDetail";
 import GitHubActivity from "./components/GitHubActivity";
-import EngineeringNotes from "./components/EngineeringNotes";
-import NoteDetail from "./components/NoteDetail";
-import Lab from "./components/Lab";
 import About from "./components/About";
 import Achievements from "./components/Achievements";
 import AchievementsPage from "./components/AchievementsPage";
@@ -93,9 +90,6 @@ function AppContent() {
   const projectMatch = relativePath.match(/^\/projects\/([a-z0-9-]+)$/);
   const activeProjectId = projectMatch ? projectMatch[1] : null;
 
-  const noteMatch = relativePath.match(/^\/notes\/([a-z0-9-]+)$/);
-  const activeNoteId = noteMatch ? noteMatch[1] : null;
-
   const isAchievementsPage = relativePath === "/achievements";
 
   const isHomePage = relativePath === "/";
@@ -104,14 +98,11 @@ function AppContent() {
   const isNotFound =
     !isHomePage &&
     !activeProjectId &&
-    !activeNoteId &&
     !isAchievementsPage &&
     !isCertificatePath;
 
   const routeKey = activeProjectId
     ? `project-${activeProjectId}`
-    : activeNoteId
-    ? `note-${activeNoteId}`
     : isAchievementsPage
     ? "achievements"
     : "home";
@@ -217,7 +208,7 @@ function AppContent() {
 
       {/* MINIMAL STICKY NAVIGATION */}
       <Navbar
-        isCaseStudy={Boolean(activeProjectId || activeNoteId || isAchievementsPage)}
+        isCaseStudy={Boolean(activeProjectId || isAchievementsPage)}
         onNavigate={navigateTo}
         introPhase={introPhase}
       />
@@ -227,8 +218,6 @@ function AppContent() {
         <div key={routeKey} className="page-transition-view">
           {activeProjectId ? (
             <ProjectDetail projectId={activeProjectId} onNavigate={navigateTo} />
-          ) : activeNoteId ? (
-            <NoteDetail noteId={activeNoteId} onNavigate={navigateTo} />
           ) : isAchievementsPage ? (
             <AchievementsPage onNavigate={navigateTo} />
           ) : (
@@ -236,8 +225,6 @@ function AppContent() {
               <Hero introPhase={introPhase} />
               <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <GitHubActivity />
-              <EngineeringNotes onOpenNote={(id) => navigateTo(`/notes/${id}`)} />
-              <Lab />
               <About />
               <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <Toolkit />
@@ -250,7 +237,7 @@ function AppContent() {
       {/* MINIMAL OBSIDIAN FOOTER */}
       <Footer
         onNavigate={navigateTo}
-        isSubPage={Boolean(activeProjectId || activeNoteId || isAchievementsPage)}
+        isSubPage={Boolean(activeProjectId || isAchievementsPage)}
       />
     </div>
   );

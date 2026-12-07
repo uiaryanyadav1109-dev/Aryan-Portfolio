@@ -4,8 +4,6 @@ import { AYMonogram, BrandLockup } from "./BrandLogo";
 
 const NAV_LINKS = [
   { id: "projects", label: "Work" },
-  { id: "notes", label: "Notes" },
-  { id: "lab", label: "Lab" },
   { id: "about", label: "About" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },

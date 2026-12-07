@@ -8,6 +8,7 @@ import ProjectDetail from "./components/ProjectDetail";
 import GitHubActivity from "./components/GitHubActivity";
 import LeetCodeActivity from "./components/LeetCodeActivity";
 import About from "./components/About";
+import JourneyTimeline from "./components/JourneyTimeline";
 import Achievements from "./components/Achievements";
 import AchievementsPage from "./components/AchievementsPage";
 import Toolkit from "./components/Toolkit";
@@ -225,6 +226,10 @@ function AppContent() {
             <>
               <Hero introPhase={introPhase} />
               <About />
+              <JourneyTimeline
+                onOpenProject={(id) => navigateTo(`/projects/${id}`)}
+                onNavigate={navigateTo}
+              />
               <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <Toolkit />
               <GitHubActivity />

@@ -1,20 +1,112 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
 import { useTheme } from "../context/ThemeContext";
 
+const VERTEX_SHADER = `
+  uniform float uTime;
+  uniform vec2 uPointer;
+  uniform float uPointerActive;
+  uniform float uDpr;
+  uniform float uReducedMotion;
+
+  attribute float aSeed;
+  attribute float aLayer;
+
+  varying float vElevation;
+  varying float vDepth;
+  varying float vPointerGlow;
+  varying float vLayer;
+
+  void main() {
+    vec3 pos = position;
+    float t = uReducedMotion > 0.5 ? 0.0 : uTime;
+
+    // Primary sweeping S-curve ridges + overlapping organic waves
+    float wave1 = sin(pos.x * 0.24 + t * 0.48) * cos(pos.z * 0.28 - t * 0.36) * 1.45;
+    float wave2 = sin(pos.x * 0.13 - pos.z * 0.21 + t * 0.28 + aSeed * 0.4) * 1.1;
+    float pulse = sin((pos.x * 0.42 + pos.z * 0.35) - t * 0.65) * 0.32;
+
+    // Secondary deep horizon layer has softer, broader undulation
+    float layerScale = mix(1.0, 0.72, aLayer);
+    float elevation = (wave1 + wave2 + pulse) * layerScale;
+
+    // Interactive cursor ripple & gentle surface lift
+    float dist = distance(pos.xz, uPointer);
+    float influence = smoothstep(5.5, 0.0, dist) * uPointerActive * (1.0 - aLayer * 0.55);
+    float ripple = sin(dist * 1.65 - t * 2.8) * exp(-dist * 0.34) * 0.55 * uPointerActive;
+    elevation += influence * 0.85 + ripple;
+
+    pos.y += elevation;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+
+    float baseSize = mix(2.35, 1.65, aLayer) + max(0.0, elevation) * 0.45 + influence * 1.1;
+    gl_PointSize = clamp((baseSize * uDpr) * (15.5 / max(-mvPosition.z, 1.0)), 1.0, 8.5);
+
+    vElevation = elevation;
+    vDepth = -mvPosition.z;
+    vPointerGlow = influence;
+    vLayer = aLayer;
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  uniform float uIsLight;
+  uniform float uScroll;
+
+  varying float vElevation;
+  varying float vDepth;
+  varying float vPointerGlow;
+  varying float vLayer;
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float d = length(uv);
+    if (d > 0.5) discard;
+
+    // Soft circular particle with subtle luminous core
+    float alpha = smoothstep(0.5, 0.08, d);
+    float crest = smoothstep(-0.6, 2.1, vElevation);
+
+    // Dark theme: Obsidian valley -> muted olive -> #B6F36A lime crest
+    vec3 darkLow = vec3(0.16, 0.21, 0.11);
+    vec3 darkMid = vec3(0.52, 0.72, 0.24);
+    vec3 darkHigh = vec3(0.714, 0.953, 0.416); // #B6F36A
+    vec3 darkCore = vec3(0.90, 1.0, 0.72);
+
+    vec3 darkColor = mix(darkLow, darkMid, smoothstep(0.0, 0.58, crest));
+    darkColor = mix(darkColor, darkHigh, smoothstep(0.48, 0.95, crest));
+    darkColor = mix(darkColor, darkCore, vPointerGlow * 0.55);
+
+    // Light theme: Warm graphite particles + restrained olive-lime crests
+    vec3 lightLow = vec3(0.24, 0.26, 0.23);
+    vec3 lightHigh = vec3(0.294, 0.486, 0.063); // #4B7C10
+    vec3 lightColor = mix(lightLow, lightHigh, smoothstep(0.35, 0.95, crest + vPointerGlow * 0.45));
+
+    vec3 finalColor = mix(darkColor, lightColor, uIsLight);
+
+    // Natural atmospheric depth falloff + subtle attenuation below Hero
+    float depthFade = smoothstep(42.0, 9.0, vDepth);
+    float layerOpacity = mix(0.88, 0.42, vLayer);
+    float scrollAttenuation = mix(1.0, 0.58, smoothstep(0.0, 0.28, uScroll));
+    float themeOpacity = mix(1.0, 0.55, uIsLight);
+
+    float finalAlpha = alpha * depthFade * layerOpacity * scrollAttenuation * themeOpacity * (0.28 + crest * 0.72 + vPointerGlow * 0.35);
+
+    gl_FragColor = vec4(finalColor, clamp(finalAlpha, 0.0, 0.92));
+  }
+`;
+
 /**
- * ARYAN YADAV — REAL 3D INTERACTIVE WAVE BACKGROUND
- *
- * Samples /images/bg-hero-wave.jpg into a 3D vertex mesh and renders
- * true perspective-projected 3D particles with:
- * - Smooth damped 3D camera tilt following pointer movement
- * - Real-time Z-axis wave undulation & cursor proximity ripple
- * - Subtle scroll-depth Z-shift
- * - Automatic dark (Obsidian + Lime) / light (Warm Ivory + Olive) adaptation
- * - Tab-visibility pause & static-frame fallback for mobile / reduced-motion
+ * ARYAN YADAV — THREE.JS + GLSL 3D INTERACTIVE PARTICLE WAVE
+ * Falls back to static /images/bg-hero-wave.jpg if WebGL is unavailable.
  */
 function InteractiveBackground() {
   const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
+  const [webglFailed, setWebglFailed] = useState(false);
+
   const { isLight } = useTheme();
   const isLightRef = useRef(isLight);
 
@@ -27,14 +119,12 @@ function InteractiveBackground() {
     window.location.pathname.startsWith("/aryan-portfolio")
       ? "/aryan-portfolio"
       : "";
-  const waveImageSrc = `${basePrefix}/images/bg-hero-wave.jpg`;
+  const fallbackSrc = `${basePrefix}/images/bg-hero-wave.jpg`;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
     const isTouch =
       window.matchMedia &&
@@ -44,249 +134,239 @@ function InteractiveBackground() {
     const prefersReduced =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const staticOnly = isTouch || isSmall || prefersReduced;
+    const isMobileOrTouch = isTouch || isSmall;
 
-    let rafId = null;
-    let isDisposed = false;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      setWebglFailed(true);
+      return;
+    }
 
-    // 3D grid vertices sampled from bg-hero-wave.jpg
-    const COLS = staticOnly ? 44 : 68;
-    const ROWS = staticOnly ? 24 : 38;
-    const vertices = [];
+    if (!renderer || !renderer.getContext()) {
+      setWebglFailed(true);
+      return;
+    }
 
-    const camera = {
-      targetRotY: 0,
-      targetRotX: 0,
-      rotY: 0,
-      rotX: 0,
-      ptrX: 0.5,
-      ptrY: 0.5,
-      scrollZ: 0,
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobileOrTouch ? 1.25 : 1.75);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      46,
+      window.innerWidth / Math.max(window.innerHeight, 1),
+      0.1,
+      100
+    );
+    camera.position.set(0, 5.4, 15.5);
+    camera.lookAt(0, -0.3, -2.5);
+
+    // Build dual-layer particle landscape BufferGeometry
+    const cols = isMobileOrTouch ? 54 : 112;
+    const rows = isMobileOrTouch ? 32 : 64;
+    const primaryCount = cols * rows;
+    const secondaryCols = isMobileOrTouch ? 28 : 56;
+    const secondaryRows = isMobileOrTouch ? 16 : 32;
+    const secondaryCount = secondaryCols * secondaryRows;
+    const totalCount = primaryCount + secondaryCount;
+
+    const positions = new Float32Array(totalCount * 3);
+    const seeds = new Float32Array(totalCount);
+    const layers = new Float32Array(totalCount);
+
+    let ptr = 0;
+    const widthSpan = 34;
+    const depthSpan = 24;
+
+    // Layer 0: Primary sweeping particle wave
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const u = c / (cols - 1) - 0.5;
+        const v = r / (rows - 1) - 0.5;
+        positions[ptr * 3] = u * widthSpan;
+        positions[ptr * 3 + 1] = -0.4;
+        positions[ptr * 3 + 2] = v * depthSpan - 1.5;
+        seeds[ptr] = Math.sin(c * 12.9898 + r * 78.233) * 0.5;
+        layers[ptr] = 0.0;
+        ptr += 1;
+      }
+    }
+
+    // Layer 1: Secondary deeper atmospheric particle surface
+    for (let r = 0; r < secondaryRows; r++) {
+      for (let c = 0; c < secondaryCols; c++) {
+        const u = c / (secondaryCols - 1) - 0.5;
+        const v = r / (secondaryRows - 1) - 0.5;
+        positions[ptr * 3] = u * (widthSpan * 1.2);
+        positions[ptr * 3 + 1] = -1.6;
+        positions[ptr * 3 + 2] = v * (depthSpan * 1.25) - 6.0;
+        seeds[ptr] = Math.cos(c * 9.13 + r * 41.7) * 0.5;
+        layers[ptr] = 1.0;
+        ptr += 1;
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
+    geometry.setAttribute("aLayer", new THREE.BufferAttribute(layers, 1));
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uPointer: { value: new THREE.Vector2(0, 0) },
+      uPointerActive: { value: 0 },
+      uDpr: { value: dpr },
+      uReducedMotion: { value: prefersReduced ? 1.0 : 0.0 },
+      uIsLight: { value: isLightRef.current ? 1.0 : 0.0 },
+      uScroll: { value: 0 },
     };
 
-    const resizeCanvas = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const material = new THREE.ShaderMaterial({
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.NormalBlending,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    const interaction = {
+      targetCamX: 0,
+      targetCamY: 5.4,
+      targetPtrX: 0,
+      targetPtrZ: 0,
+      targetPtrActive: 0,
+      targetScroll: 0,
     };
 
-    const buildMeshFromImage = (img) => {
-      vertices.length = 0;
-      const off = document.createElement("canvas");
-      off.width = COLS;
-      off.height = ROWS;
-      const octx = off.getContext("2d");
-      let imgData = null;
-
-      if (octx && img && img.naturalWidth > 0) {
-        octx.drawImage(img, 0, 0, COLS, ROWS);
-        imgData = octx.getImageData(0, 0, COLS, ROWS).data;
-      }
-
-      const spreadX = 1100;
-      const spreadY = 580;
-
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const u = c / (COLS - 1) - 0.5;
-          const v = r / (ROWS - 1) - 0.5;
-
-          let luminance = 0.2;
-          if (imgData) {
-            const idx = (r * COLS + c) * 4;
-            const red = imgData[idx];
-            const green = imgData[idx + 1];
-            const blue = imgData[idx + 2];
-            luminance = (0.25 * red + 0.65 * green + 0.1 * blue) / 255;
-          } else {
-            luminance =
-              0.35 + 0.35 * Math.sin(u * 6.5) * Math.cos(v * 4.5);
-          }
-
-          // Map bright lime crests forward in 3D Z-space
-          const baseZ = (0.5 - luminance) * 260;
-          vertices.push({
-            x: u * spreadX,
-            y: v * spreadY + 35,
-            baseZ,
-            lum: luminance,
-            phase: u * 5.2 + v * 3.8,
-          });
-        }
-      }
-    };
-
-    const renderFrame = (timeMs) => {
-      if (isDisposed) return;
-      const t = timeMs * 0.001;
-
-      // Smoothly damp 3D camera rotation toward pointer
-      camera.rotY += (camera.targetRotY - camera.rotY) * 0.06;
-      camera.rotX += (camera.targetRotX - camera.rotX) * 0.06;
-
-      ctx.clearRect(0, 0, width, height);
-
-      const cosY = Math.cos(camera.rotY);
-      const sinY = Math.sin(camera.rotY);
-      const cosX = Math.cos(camera.rotX);
-      const sinX = Math.sin(camera.rotX);
-
-      const fov = 720;
-      const camZ = 620 - camera.scrollZ;
-      const cx = width * 0.5;
-      const cy = height * 0.52;
-      const lightMode = isLightRef.current;
-
-      const ptrWorldX = (camera.ptrX - 0.5) * 900;
-      const ptrWorldY = (camera.ptrY - 0.5) * 520;
-
-      for (let i = 0; i < vertices.length; i++) {
-        const pt = vertices[i];
-        if (pt.lum < 0.06) continue; // Skip pure black background areas for crispness
-
-        // Gentle organic 3D wave undulation + pointer Z-ripple
-        const wave = staticOnly
-          ? 0
-          : Math.sin(t * 0.9 + pt.phase) * 16 +
-            Math.cos(t * 0.6 + pt.x * 0.004) * 10;
-
-        let ripple = 0;
-        if (!staticOnly) {
-          const dx = pt.x - ptrWorldX;
-          const dy = pt.y - ptrWorldY;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 48400) {
-            // 220px radius 3D push
-            ripple = (1 - distSq / 48400) * -65;
-          }
-        }
-
-        const z0 = pt.baseZ + wave + ripple;
-
-        // Rotate around Y axis
-        const x1 = pt.x * cosY - z0 * sinY;
-        const z1 = z0 * cosY + pt.x * sinY;
-
-        // Rotate around X axis
-        const y2 = pt.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + pt.y * sinX;
-
-        const depth = fov + z2 + camZ;
-        if (depth <= 40) continue;
-
-        const scale = fov / depth;
-        const sx = cx + x1 * scale;
-        const sy = cy + y2 * scale;
-
-        if (sx < -10 || sx > width + 10 || sy < -10 || sy > height + 10) continue;
-
-        const radius = Math.max(0.7, (0.9 + pt.lum * 1.9) * scale);
-        const alpha = Math.min(0.88, (0.14 + pt.lum * 0.72) * scale);
-
-        if (lightMode) {
-          ctx.fillStyle = `rgba(56, 107, 11, ${(alpha * 0.55).toFixed(3)})`;
-        } else if (pt.lum > 0.42) {
-          ctx.fillStyle = `rgba(182, 243, 106, ${alpha.toFixed(3)})`;
-        } else {
-          ctx.fillStyle = `rgba(148, 178, 110, ${(alpha * 0.65).toFixed(3)})`;
-        }
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const tick = (now) => {
-      if (isDisposed) return;
-      if (document.visibilityState !== "hidden") {
-        renderFrame(now);
-      }
-      if (!staticOnly) {
-        rafId = requestAnimationFrame(tick);
-      }
+    const handleResize = () => {
+      const w = window.innerWidth;
+      const h = Math.max(window.innerHeight, 1);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
     };
 
     const handlePointerMove = (e) => {
-      if (staticOnly) return;
-      const nx = e.clientX / Math.max(width, 1);
-      const ny = e.clientY / Math.max(height, 1);
-      camera.ptrX = nx;
-      camera.ptrY = ny;
-      camera.targetRotY = (nx - 0.5) * 0.26;
-      camera.targetRotX = (0.5 - ny) * 0.18;
+      if (isMobileOrTouch || prefersReduced) return;
+      const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+
+      interaction.targetCamX = nx * 1.15;
+      interaction.targetCamY = 5.4 - ny * 0.65;
+      interaction.targetPtrX = nx * 11.5;
+      interaction.targetPtrZ = ny * 7.5 - 1.5;
+      interaction.targetPtrActive = 1.0;
 
       if (wrapperRef.current) {
         wrapperRef.current.style.setProperty("--ptr-x", `${e.clientX}px`);
         wrapperRef.current.style.setProperty("--ptr-y", `${e.clientY}px`);
-        wrapperRef.current.style.setProperty("--ptr-nx", ((nx - 0.5) * 2).toFixed(3));
-        wrapperRef.current.style.setProperty("--ptr-ny", ((ny - 0.5) * 2).toFixed(3));
       }
+    };
+
+    const handlePointerLeave = () => {
+      interaction.targetCamX = 0;
+      interaction.targetCamY = 5.4;
+      interaction.targetPtrActive = 0;
     };
 
     const handleScroll = () => {
-      const y = Math.min(window.scrollY || 0, 4000);
-      camera.scrollZ = y * 0.045;
-      if (wrapperRef.current) {
-        wrapperRef.current.style.setProperty("--scroll-y", `${y.toFixed(1)}`);
-      }
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      interaction.targetScroll = Math.min(window.scrollY / maxScroll, 1);
     };
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.addEventListener("mouseleave", handlePointerLeave);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
-    const img = new Image();
-    img.onload = () => {
+    let rafId = null;
+    let isDisposed = false;
+    const startTime = performance.now();
+
+    const animate = (now) => {
       if (isDisposed) return;
-      buildMeshFromImage(img);
-      if (staticOnly) {
-        renderFrame(0);
-      } else if (rafId === null) {
-        rafId = requestAnimationFrame(tick);
+
+      if (document.visibilityState !== "hidden") {
+        const elapsed = (now - startTime) * 0.001;
+        uniforms.uTime.value = elapsed;
+        uniforms.uIsLight.value +=
+          ((isLightRef.current ? 1.0 : 0.0) - uniforms.uIsLight.value) * 0.08;
+
+        // Smooth camera & pointer damping
+        uniforms.uScroll.value +=
+          (interaction.targetScroll - uniforms.uScroll.value) * 0.06;
+        uniforms.uPointer.value.x +=
+          (interaction.targetPtrX - uniforms.uPointer.value.x) * 0.08;
+        uniforms.uPointer.value.y +=
+          (interaction.targetPtrZ - uniforms.uPointer.value.y) * 0.08;
+        uniforms.uPointerActive.value +=
+          (interaction.targetPtrActive - uniforms.uPointerActive.value) * 0.07;
+
+        const scrollOffsetY = uniforms.uScroll.value * -1.4;
+        const scrollOffsetZ = uniforms.uScroll.value * -2.2;
+        camera.position.x += (interaction.targetCamX - camera.position.x) * 0.05;
+        camera.position.y +=
+          (interaction.targetCamY + scrollOffsetY - camera.position.y) * 0.05;
+        camera.position.z += (15.5 + scrollOffsetZ - camera.position.z) * 0.05;
+        camera.lookAt(0, -0.3 - uniforms.uScroll.value * 0.5, -2.5);
+
+        renderer.render(scene, camera);
+      }
+
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(animate);
       }
     };
-    img.onerror = () => {
-      if (isDisposed) return;
-      buildMeshFromImage(null);
-      if (staticOnly) {
-        renderFrame(0);
-      } else if (rafId === null) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-    img.src = waveImageSrc;
+
+    if (prefersReduced) {
+      renderer.render(scene, camera);
+    } else {
+      rafId = requestAnimationFrame(animate);
+    }
 
     return () => {
       isDisposed = true;
-      window.removeEventListener("resize", resizeCanvas);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("scroll", handleScroll);
-      img.onload = null;
-      img.onerror = null;
       if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("mouseleave", handlePointerLeave);
+      window.removeEventListener("scroll", handleScroll);
+      scene.remove(points);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
     };
-  }, [waveImageSrc]);
+  }, []);
 
   return (
     <div ref={wrapperRef} className="interactive-bg-wrapper" aria-hidden="true">
       <div className="bg-base-tonal" />
-      <img
-        src={waveImageSrc}
-        alt=""
-        className="bg-page-wave"
-        loading="eager"
-        decoding="async"
-      />
-      <canvas ref={canvasRef} className="bg-3d-canvas" />
+      {webglFailed ? (
+        <img
+          src={fallbackSrc}
+          alt=""
+          className="bg-page-wave-fallback"
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <canvas ref={canvasRef} className="bg-3d-canvas" />
+      )}
       <div className="bg-pointer-spotlight" />
       <div className="bg-grain-overlay" />
     </div>

@@ -217,7 +217,7 @@ export const projects = [
       "Validated end-to-end ticket creation, proximity clustering, and status transition workflows locally against PostgreSQL.",
       "Verified responsive intake forms across mobile and desktop viewports.",
     ],
-    github: null,
+    github: "https://github.com/uiaryanyadav1109-dev/CampusFixIt",
     demo: null,
   },
 

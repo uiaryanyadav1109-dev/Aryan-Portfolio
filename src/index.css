@@ -10873,6 +10873,47 @@ textarea:focus-visible,
   }
 }
 
+/* ===================================================================
+   REALISTIC TRANSPARENT / FROSTED GLASS HEADER
+   =================================================================== */
+
+.site-header {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition:
+    background-color 260ms var(--ease-out-expo),
+    border-color 260ms var(--ease-out-expo),
+    backdrop-filter 260ms var(--ease-out-expo),
+    box-shadow 260ms var(--ease-out-expo);
+}
+
+.site-header.is-scrolled {
+  background: rgba(10, 10, 10, 0.42);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .site-header {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(247, 246, 242, 0.52);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

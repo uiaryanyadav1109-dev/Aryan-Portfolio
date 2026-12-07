@@ -105,8 +105,8 @@ function AppContent() {
   const routeKey = activeProjectId
     ? `project-${activeProjectId}`
     : isAchievementsPage
-    ? "achievements"
-    : "home";
+      ? "achievements"
+      : "home";
 
   // Smooth section reveal via IntersectionObserver (never hides content without JS or reduced motion)
   useEffect(() => {

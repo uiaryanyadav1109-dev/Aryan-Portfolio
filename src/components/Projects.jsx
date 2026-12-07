@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
 import { useSelectiveTilt } from "../utils/useSelectiveTilt";
-import SectionBackground from "./SectionBackground";
 import SplitRevealText from "./SplitRevealText";
 
 /**
@@ -33,7 +32,6 @@ function Projects({ onOpenProject }) {
 
   return (
     <section id="projects" className="section projects-editorial-section">
-      <SectionBackground variant="projects" />
       <div className="container">
         {/* SECTION HEADER */}
         <div className="editorial-section-header">

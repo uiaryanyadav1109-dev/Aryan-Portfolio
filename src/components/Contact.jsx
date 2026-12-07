@@ -12,7 +12,6 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { submitContactForm } from "../services/contact";
-import SectionBackground from "./SectionBackground";
 import SplitRevealText from "./SplitRevealText";
 
 function Contact() {
@@ -73,7 +72,6 @@ function Contact() {
 
   return (
     <section id="contact" className="section contact-editorial-section">
-      <SectionBackground variant="contact" />
       <div className="container">
         {/* SECTION HEADER */}
         <div className="editorial-section-header">

@@ -15,11 +15,6 @@ const FOOTER_NAV = [
 
 export default function Footer({ onNavigate, isSubPage = false }) {
   const currentYear = new Date().getFullYear();
-  const basePrefix =
-    typeof window !== "undefined" &&
-    window.location.pathname.startsWith("/aryan-portfolio")
-      ? "/aryan-portfolio"
-      : "";
 
   const handleScrollTop = (e) => {
     e.preventDefault();
@@ -62,16 +57,8 @@ export default function Footer({ onNavigate, isSubPage = false }) {
 
   return (
     <footer className="site-editorial-footer">
-      {/* Subtle masked background texture + ambient radial lighting */}
+      {/* Subtle ambient lighting + watermark */}
       <div className="footer-bg-layer" aria-hidden="true">
-        <img
-          src={`${basePrefix}/images/bg-projects-grid.jpg`}
-          alt=""
-          className="footer-bg-image"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="footer-bg-scrim" />
         <div className="footer-ambient-glow" />
         <div className="footer-watermark-monogram">
           <AYMonogram size={280} monochrome />

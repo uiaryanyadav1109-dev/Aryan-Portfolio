@@ -1,5 +1,4 @@
 import { GraduationCap, MapPin } from "lucide-react";
-import SectionBackground from "./SectionBackground";
 import SplitRevealText from "./SplitRevealText";
 
 const technicalInterests = [
@@ -14,7 +13,6 @@ const technicalInterests = [
 function About() {
   return (
     <section id="about" className="section about-editorial-section">
-      <SectionBackground variant="about" />
       <div className="container">
         {/* SECTION HEADER */}
         <div className="editorial-section-header">

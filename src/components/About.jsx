@@ -1,5 +1,6 @@
 import { GraduationCap, MapPin } from "lucide-react";
 import SectionBackground from "./SectionBackground";
+import SplitRevealText from "./SplitRevealText";
 
 const technicalInterests = [
   "Artificial Intelligence & Machine Learning",
@@ -24,7 +25,7 @@ function About() {
           </div>
 
           <h2 className="editorial-title">
-            About <span className="highlight-text">Me</span>.
+            <SplitRevealText text="About Me." highlight="Me" />
           </h2>
         </div>
 

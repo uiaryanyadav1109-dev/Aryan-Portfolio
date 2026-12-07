@@ -13,6 +13,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { submitContactForm } from "../services/contact";
 import SectionBackground from "./SectionBackground";
+import SplitRevealText from "./SplitRevealText";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -83,7 +84,7 @@ function Contact() {
           </div>
 
           <h2 className="editorial-title">
-            Have an interesting <span className="highlight-text">problem</span> to solve?
+            <SplitRevealText text="Have an interesting problem to solve?" highlight="problem" />
           </h2>
 
           <p className="editorial-lead">

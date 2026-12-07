@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
 import SectionBackground from "./SectionBackground";
+import SplitRevealText from "./SplitRevealText";
 
 /**
  * ARYAN YADAV — EDITORIAL HERO SECTION
@@ -71,7 +72,7 @@ function Hero({ introPhase = "done" }) {
         {/* LEFT COLUMN: EDITORIAL IDENTITY & ACTIONS */}
         <div className="hero-editorial-left">
           <div className="hero-identity-stack">
-            <span className="hero-eyebrow-name">ARYAN YADAV</span>
+            <SplitRevealText text="ARYAN YADAV" as="span" className="hero-eyebrow-name" />
             <p className="hero-role-line">
               B.Tech Computer Science &amp; Technology
               <br />
@@ -85,7 +86,10 @@ function Hero({ introPhase = "done" }) {
           </div>
 
           <h1 className="hero-headline">
-            Building <span className="highlight-text">intelligent software</span> and engineering meaningful solutions.
+            <SplitRevealText
+              text="Building intelligent software and engineering meaningful solutions."
+              highlight="intelligent software"
+            />
           </h1>
 
           <p className="hero-sublead">

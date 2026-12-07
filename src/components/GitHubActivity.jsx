@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { ArrowUpRight, ExternalLink, RefreshCw, Star } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import SplitRevealText from "./SplitRevealText";
 import {
   fetchFeaturedRepositories,
   fetchGitHubContributions,
@@ -169,7 +170,7 @@ export default function GitHubActivity() {
           <div className="github-heading-row">
             <div>
               <h2 className="editorial-title">
-                GitHub <span className="highlight-text">Activity</span>.
+                <SplitRevealText text="GitHub Activity." highlight="Activity" />
               </h2>
               <p className="editorial-lead">
                 Public contribution history and selected repositories from{" "}

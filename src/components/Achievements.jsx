@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import SplitRevealText from "./SplitRevealText";
 import {
   hackathonExperiences,
   selectedCertifications,
@@ -34,7 +35,7 @@ export default function Achievements({ onOpenAll }) {
           <div className="achievements-header-row">
             <div>
               <h2 className="editorial-title">
-                Competitions &amp; <span className="highlight-text">Credentials</span>.
+                <SplitRevealText text="Competitions & Credentials." highlight="Credentials" />
               </h2>
               <p className="editorial-lead">
                 Verified hackathon participation, national shortlist results, and

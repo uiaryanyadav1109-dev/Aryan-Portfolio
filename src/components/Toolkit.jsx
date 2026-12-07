@@ -1,4 +1,5 @@
 import { toolkitCategories } from "../data/toolkit.js";
+import SplitRevealText from "./SplitRevealText";
 
 function Toolkit() {
   return (
@@ -13,7 +14,7 @@ function Toolkit() {
           </div>
 
           <h2 className="editorial-title">
-            Technical <span className="highlight-text">Expertise</span> &amp; Stack.
+            <SplitRevealText text="Technical Expertise & Stack." highlight="Expertise" />
           </h2>
 
           <p className="editorial-lead">

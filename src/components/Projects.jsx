@@ -3,6 +3,7 @@ import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
 import { useSelectiveTilt } from "../utils/useSelectiveTilt";
 import SectionBackground from "./SectionBackground";
+import SplitRevealText from "./SplitRevealText";
 
 /**
  * ARYAN YADAV — FEATURED ENGINEERING SHOWCASE
@@ -43,7 +44,7 @@ function Projects({ onOpenProject }) {
           </div>
 
           <h2 className="editorial-title">
-            Featured <span className="highlight-text">Projects</span> &amp; Systems.
+            <SplitRevealText text="Featured Projects & Systems." highlight="Projects" />
           </h2>
 
           <p className="editorial-lead">

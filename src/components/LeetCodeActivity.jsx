@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
+import SplitRevealText from "./SplitRevealText";
 import {
   fetchLeetCodeStats,
   formatLeetCodeDate,
@@ -122,7 +123,7 @@ export default function LeetCodeActivity() {
           <div className="github-heading-row">
             <div>
               <h2 className="editorial-title">
-                LeetCode <span className="highlight-text">Activity</span>.
+                <SplitRevealText text="LeetCode Activity." highlight="Activity" />
               </h2>
               <p className="editorial-lead">
                 Live problem-solving statistics and submission calendar from{" "}

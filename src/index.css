@@ -10089,6 +10089,91 @@ textarea:focus-visible,
   }
 }
 
+/* ===================================================================
+   ANIMATED TYPOGRAPHY & SPLIT-TEXT REVEALS (FAIL-SAFE)
+   =================================================================== */
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Hidden initial state ONLY when JS reveal-ready is active and not yet visible */
+.section.reveal-ready:not(.is-visible) .split-word {
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  filter: blur(4px);
+}
+
+.section.reveal-ready.is-visible .split-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transition:
+    opacity 480ms var(--ease-out-expo) calc(var(--word-idx, 0) * 42ms),
+    transform 540ms var(--ease-out-expo) calc(var(--word-idx, 0) * 42ms),
+    filter 480ms var(--ease-out-expo) calc(var(--word-idx, 0) * 42ms);
+}
+
+/* Hero split-text stagger synchronized with introPhase */
+.hero-editorial-section.intro-awaiting .split-word {
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  filter: blur(4px);
+}
+
+.hero-editorial-section.intro-revealing .split-word,
+.hero-editorial-section.intro-settled .split-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transition:
+    opacity 500ms var(--ease-out-expo) calc(var(--word-idx, 0) * 48ms),
+    transform 560ms var(--ease-out-expo) calc(var(--word-idx, 0) * 48ms),
+    filter 500ms var(--ease-out-expo) calc(var(--word-idx, 0) * 48ms);
+}
+
+/* Staggered Project Content Sequence: Title -> Description -> Tech -> Actions */
+.section.reveal-ready:not(.is-visible) .project-detail-header,
+.section.reveal-ready:not(.is-visible) .project-narrative-col > p,
+.section.reveal-ready:not(.is-visible) .project-tech-stack-row,
+.section.reveal-ready:not(.is-visible) .project-links-row {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.section.reveal-ready.is-visible .project-detail-header {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out-expo) 40ms, transform 460ms var(--ease-out-expo) 40ms;
+}
+
+.section.reveal-ready.is-visible .project-narrative-col > p {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 440ms var(--ease-out-expo) 110ms, transform 480ms var(--ease-out-expo) 110ms;
+}
+
+.section.reveal-ready.is-visible .project-tech-stack-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out-expo) 170ms, transform 460ms var(--ease-out-expo) 170ms;
+}
+
+.section.reveal-ready.is-visible .project-links-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out-expo) 220ms, transform 460ms var(--ease-out-expo) 220ms;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 

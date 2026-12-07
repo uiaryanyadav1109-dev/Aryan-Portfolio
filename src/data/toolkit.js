@@ -19,7 +19,7 @@ export const toolkitCategories = [
   {
     category: "Frontend & Full-Stack Development",
     description: "Responsive interfaces, component systems, and browser-based utilities.",
-    appliedIn: "MedicalAI, FocusFlow, CampusFixIt, QR Nova",
+    appliedIn: "MedicalAI, FocusFlow, CampusFixIt",
     skills: ["React", "Next.js", "Tailwind CSS", "Vite", "HTML5 / CSS3", "shadcn/ui", "Recharts"],
   },
   {

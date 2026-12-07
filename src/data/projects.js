@@ -222,69 +222,8 @@ export const projects = [
   },
 
   {
-    id: "qr-nova",
-    order: "05",
-    title: "QR Nova",
-    subtitle: "Privacy-First Client-Side QR Code Studio",
-    category: "Developer Tools",
-    status: "Completed",
-    featured: false,
-    featuredRank: 4,
-    visualType: "canvas",
-    tagline:
-      "100% browser-based PNG and SVG vector QR generator with zero tracking redirects.",
-    problem:
-      "Many free online QR generators inject tracking redirect URLs, require sign-ups for vector exports, or clutter simple workflows with ads.",
-    whoExperiencesIt:
-      "Developers, students, and event organizers needing clean, print-ready SVG/PNG QR codes without third-party tracking.",
-    solution:
-      "A completely client-side React utility using HTML5 2D Canvas and inline SVG path serialization with configurable error correction (L, M, Q, H) and zero backend calls.",
-    description:
-      "QR Nova generates high-resolution PNG and crisp SVG vector QR codes directly inside the browser with zero network telemetry or intermediary URLs.",
-    contribution:
-      "Built the client-side React interface, implemented HTML5 Canvas rendering and inline SVG path serialization, and added interactive error-correction level controls.",
-    architectureFlow: [
-      { layer: "Input", detail: "URL / Text + Error Level (L/M/Q/H)" },
-      { layer: "Matrix", detail: "Client-Side QR Encoding" },
-      { layer: "Canvas", detail: "HTML5 2D Canvas PNG Export" },
-      { layer: "Vector", detail: "Pure SVG XML Serializer" },
-    ],
-    tech: ["React", "JavaScript", "HTML5 Canvas", "SVG"],
-    techDecisions: [
-      {
-        tech: "Zero-Backend Architecture",
-        reason:
-          "Guarantees user inputs never leave the browser and eliminates server hosting overhead.",
-      },
-      {
-        tech: "Inline SVG Serialization",
-        reason:
-          "Produces infinitely scalable vector files suitable for symposium posters and print flyers without pixelation.",
-      },
-    ],
-    challenges: [
-      {
-        challenge: "Crisp vector scaling without antialiasing blur",
-        resolution:
-          "Generated exact integer-grid SVG rect paths directly from the encoded matrix rather than rasterizing and upscaling Canvas bitmaps.",
-      },
-    ],
-    features: [
-      { label: "100% client-side QR matrix generation", state: "Implemented" },
-      { label: "Configurable L / M / Q / H error-correction levels", state: "Implemented" },
-      { label: "Instant PNG & SVG vector export", state: "Implemented" },
-    ],
-    testingValidation: [
-      "Scanned generated PNG and SVG outputs across iOS and Android camera readers at multiple print sizes.",
-      "Verified zero outbound network requests during generation via browser DevTools.",
-    ],
-    github: null,
-    demo: "https://qrnova.vercel.app/",
-  },
-
-  {
     id: "nlams",
-    order: "06",
+    order: "05",
     title: "NLAMS AI Engine",
     subtitle: "Cadastral GIS & Land Deed Verification Engine",
     category: "AI & GIS",

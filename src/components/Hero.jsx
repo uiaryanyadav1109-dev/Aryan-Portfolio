@@ -155,8 +155,11 @@ function Hero({ introPhase = "done" }) {
               <img
                 src={portraitPath}
                 alt="Aryan Yadav — Computer Science undergraduate and AI/ML & Full-Stack Developer"
+                width="800"
+                height="848"
                 className="hero-portrait-image"
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 onLoad={() => setPortraitLoaded(true)}
               />

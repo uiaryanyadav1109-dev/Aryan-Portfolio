@@ -10400,11 +10400,9 @@ textarea:focus-visible,
   object-fit: cover;
   object-position: 50% 60%;
   opacity: 0.14;
-  transform: translate3d(
-    calc(var(--ptr-nx, 0) * -10px),
-    calc(var(--ptr-ny, 0) * -8px + var(--scroll-y, 0) * -0.02px),
-    0
-  );
+  transform: translate3d(calc(var(--ptr-nx, 0) * -10px),
+      calc(var(--ptr-ny, 0) * -8px + var(--scroll-y, 0) * -0.02px),
+      0);
   will-change: transform;
   pointer-events: none;
 }
@@ -10416,11 +10414,9 @@ textarea:focus-visible,
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
   background-size: 180px 180px;
-  transform: translate3d(
-    calc(var(--ptr-nx, 0) * 6px),
-    calc(var(--ptr-ny, 0) * 5px + var(--scroll-y, 0) * -0.012px),
-    0
-  );
+  transform: translate3d(calc(var(--ptr-nx, 0) * 6px),
+      calc(var(--ptr-ny, 0) * 5px + var(--scroll-y, 0) * -0.012px),
+      0);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 90%);
   pointer-events: none;
 }
@@ -10466,23 +10462,20 @@ textarea:focus-visible,
 
 .github-editorial-section {
   position: relative;
-  background-image: radial-gradient(
-    ellipse 55% 40% at 15% 25%,
-    rgba(255, 255, 255, 0.024),
-    transparent 70%
-  );
+  background-image: radial-gradient(ellipse 55% 40% at 15% 25%,
+      rgba(255, 255, 255, 0.024),
+      transparent 70%);
 }
 
 [data-theme="light"] .github-editorial-section {
-  background-image: radial-gradient(
-    ellipse 55% 40% at 15% 25%,
-    rgba(20, 20, 20, 0.025),
-    transparent 70%
-  );
+  background-image: radial-gradient(ellipse 55% 40% at 15% 25%,
+      rgba(20, 20, 20, 0.025),
+      transparent 70%);
 }
 
 @media (max-width: 768px),
 (hover: none) {
+
   .bg-page-wave,
   .bg-arch-lines {
     transform: none;
@@ -10494,6 +10487,38 @@ textarea:focus-visible,
 
   [data-theme="light"] .bg-page-wave {
     opacity: 0.03;
+  }
+}
+
+/* Hero Portrait Clip-Path Mask Reveal & Subtle Hover Light Reflection */
+.hero-portrait-frame {
+  clip-path: inset(6% 0 0 0 round 10px);
+  transition: clip-path 620ms var(--ease-out-expo);
+}
+
+.hero-portrait-frame.is-loaded {
+  clip-path: inset(0 0 0 0 round 10px);
+}
+
+.hero-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(182, 243, 106, 0.08) 52%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 720ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-portrait-card:hover .hero-portrait-frame::after {
+    transform: translateX(120%);
   }
 }
 

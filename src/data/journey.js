@@ -268,6 +268,55 @@ export const journeyMilestones = [
     ],
   },
   {
+    id: "cert-cloud-ai-2026",
+    date: "2026",
+    title: "Cloud & AI Hardware Learning Tracks",
+    subtitle: "Google Cloud Skills Boost · AWS · Google TPU",
+    category: "certifications",
+    categoryLabel: "Certifications",
+    status: "3 Verified Tracks",
+    shortDescription:
+      "Completed foundational cloud and AI compute tracks covering Google Gen AI SDK, AWS Data Analytics & AI Foundations, and the Google TPU Learning Track.",
+    detailedDescription:
+      "Built practical familiarity with cloud AI SDKs, data analytics pipelines, and hardware acceleration concepts across Google Cloud, AWS, and Google TPU tracks in 2026.",
+    technologies: [
+      "Google Gen AI SDK",
+      "AWS Data Analytics",
+      "AWS Foundations of AI",
+      "Google TPU Compute",
+    ],
+    achievement: {
+      badge: "Learning Tracks",
+      detail: "3 verified 2026 completions across Google Cloud, AWS, and TPU tracks.",
+    },
+    subItems: [
+      {
+        title: "Getting Started with Google Generative AI Using the Gen AI SDK",
+        meta: "2026 · Google Cloud Skills Boost · Skill Badge ID: GSP1209",
+      },
+      {
+        title: "AWS (Data Analytics, Foundations of AI)",
+        meta: "2026 · Amazon Web Services · Learning Track",
+      },
+      {
+        title: "Google TPU Learning Track",
+        meta: "2026 · Google · Hardware Acceleration & ML Compute",
+      },
+    ],
+    visual: {
+      type: "schematic",
+      variant: "certifications",
+      caption: "2026 · Cloud SDKs, AWS Analytics & TPU Compute",
+    },
+    links: [
+      {
+        label: "All Certifications",
+        href: "/achievements",
+        type: "internal-route",
+      },
+    ],
+  },
+  {
     id: "proj-medicalai-hackinverse",
     date: "Oct 2026",
     title: "MedicalAI & HackInverse 1.0 Showcase",
@@ -328,28 +377,26 @@ export const journeyMilestones = [
   },
   {
     id: "cert-genai-rag-python",
-    date: "Oct 2026",
-    title: "Applied GenAI, RAG, Cloud & Python Tracks",
-    subtitle: "euron. · HackerRank · Google Cloud · AWS",
+    date: "12 – 21 Oct 2026",
+    title: "Generative AI, Python & RAG Masters",
+    subtitle: "euron. · HackerRank",
     category: "certifications",
     categoryLabel: "Certifications",
-    status: "6 Verified Credentials",
+    status: "3 Verified Credentials",
     shortDescription:
-      "Completed intensive training in Generative AI, Retrieval-Augmented Generation (RAG Masters), Python (Basic), Google Gen AI SDK, AWS AI/Analytics, and Google TPU tracks.",
+      "Completed Generative AI Basic to Advance (12 Oct), HackerRank Python (Basic) (14 Oct), and the 3-month RAG Masters program (21 Oct).",
     detailedDescription:
-      "Expanded hands-on depth across LLM architectures, vector retrieval pipelines, Python fundamentals, and cloud AI tooling during October 2026 and across 2026 learning tracks.",
+      "Expanded hands-on depth across LLM architectures, vector retrieval pipelines, and Python fundamentals with three verified assessments and training completions in October 2026.",
     technologies: [
       "Python",
       "RAG Pipelines",
       "Generative AI",
-      "Google Gen AI SDK",
-      "AWS Analytics",
-      "TPU Compute",
+      "Vector Retrieval",
     ],
     achievement: {
-      badge: "Verified Credentials",
+      badge: "Oct 2026 Credentials",
       detail:
-        "Includes 3-month RAG Masters, 39-hour GenAI training, and HackerRank Python (Basic) assessment.",
+        "Completed 12 Oct (39h GenAI), 14 Oct (HackerRank Python Basic), and 21 Oct (3-month RAG Masters).",
     },
     subItems: [
       {
@@ -367,23 +414,11 @@ export const journeyMilestones = [
         meta: "12 Oct, 2026 · 39 hours · ID: adaf0f89-5e46-4715-9103-0a6b167c87aa",
         href: "/certificates/Aryan_certificate_Generative_AI.pdf",
       },
-      {
-        title: "Getting Started with Google Generative AI Using the Gen AI SDK",
-        meta: "2026 · Google Cloud Skills Boost · Skill Badge ID: GSP1209",
-      },
-      {
-        title: "AWS (Data Analytics, Foundations of AI)",
-        meta: "2026 · Amazon Web Services · Learning Track",
-      },
-      {
-        title: "Google TPU Learning Track",
-        meta: "2026 · Google · Hardware Acceleration & ML Compute",
-      },
     ],
     visual: {
       type: "schematic",
       variant: "certifications",
-      caption: "Verified Credentials · Python, GenAI, RAG & Cloud Tracks",
+      caption: "12 – 21 Oct 2026 · Python, GenAI & RAG Masters",
     },
     links: [
       {
@@ -405,7 +440,7 @@ export const journeyMilestones = [
   },
   {
     id: "cert-google-iict-nov",
-    date: "Nov 2026",
+    date: "18 – 24 Nov 2026",
     title: "Google AI & Prompting Specializations",
     subtitle: "Google (Coursera) · IICT · Ministry of I&B",
     category: "certifications",

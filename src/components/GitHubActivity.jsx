@@ -5,6 +5,7 @@ import SplitRevealText from "./SplitRevealText";
 import {
   fetchFeaturedRepositories,
   fetchGitHubContributions,
+  fetchGitHubLanguageStats,
   formatContributionDate,
   formatRepoUpdatedDate,
 } from "../services/githubContributions";
@@ -17,6 +18,10 @@ const LANG_COLORS = {
   JavaScript: "#f1e05a",
   Python: "#3572A5",
   HTML: "#e34c26",
+  CSS: "#563d7c",
+  Jupyter: "#DA5B0B",
+  "Jupyter Notebook": "#DA5B0B",
+  Shell: "#89e051",
 };
 
 export default function GitHubActivity() {
@@ -24,6 +29,7 @@ export default function GitHubActivity() {
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [reposLoading, setReposLoading] = useState(true);
+  const [langStats, setLangStats] = useState({ status: "loading", languages: [], repoCount: 0 });
   const [selectedYear, setSelectedYear] = useState("last");
   const [hoveredCell, setHoveredCell] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -66,6 +72,21 @@ export default function GitHubActivity() {
       }
     }
     loadRepos();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadLanguages() {
+      setLangStats({ status: "loading", languages: [], repoCount: 0 });
+      const res = await fetchGitHubLanguageStats();
+      if (isMounted) {
+        setLangStats(res);
+      }
+    }
+    loadLanguages();
     return () => {
       isMounted = false;
     };
@@ -380,6 +401,93 @@ export default function GitHubActivity() {
                 <span className="legend-label">More</span>
               </div>
             </div>
+          )}
+        </div>
+
+        {/* MOST USED LANGUAGES — GITHUB */}
+        <div className="lang-stats-panel">
+          <div className="lang-panel-header">
+            <div>
+              <h3 className="lang-panel-title">Most Used Languages — GitHub</h3>
+              <p className="lang-panel-sub">
+                Calculated from non-fork, non-archived public repositories on{" "}
+                <a
+                  href={PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lang-profile-inline-link"
+                >
+                  @{USERNAME}
+                </a>
+                {langStats.status === "ok" && langStats.repoCount > 0
+                  ? ` (${langStats.repoCount} repositories)`
+                  : ""}
+              </p>
+            </div>
+            <a
+              href={PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lang-ext-link"
+            >
+              <span>GitHub Profile</span>
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
+
+          {langStats.status === "loading" ? (
+            <div className="github-loading-state">
+              <RefreshCw size={15} className="spin-icon" />
+              <span>Calculating repository languages...</span>
+            </div>
+          ) : langStats.status === "rate-limited" ? (
+            <p className="lang-unavailable-note">
+              GitHub API rate limit reached temporarily. View live language breakdown directly on{" "}
+              <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                github.com/{USERNAME}
+              </a>
+              .
+            </p>
+          ) : langStats.status === "error" || langStats.status === "empty" ? (
+            <p className="lang-unavailable-note">
+              Language statistics are currently unavailable. Check public repositories on{" "}
+              <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                github.com/{USERNAME}
+              </a>
+              .
+            </p>
+          ) : (
+            <>
+              <div className="lang-stacked-bar" aria-label="GitHub language distribution bar">
+                {langStats.languages.map((lang) => (
+                  <span
+                    key={lang.name}
+                    className="lang-bar-segment"
+                    style={{
+                      width: `${Math.max(lang.percentage, 2)}%`,
+                      backgroundColor: LANG_COLORS[lang.name] || "var(--accent-lime)",
+                    }}
+                    title={`${lang.name}: ${lang.percentage}%`}
+                  />
+                ))}
+              </div>
+              <ul className="lang-ranked-list">
+                {langStats.languages.map((lang) => (
+                  <li key={lang.name} className="lang-ranked-item">
+                    <span className="lang-item-left">
+                      <span
+                        className="repo-lang-dot"
+                        style={{
+                          backgroundColor: LANG_COLORS[lang.name] || "var(--accent-lime)",
+                        }}
+                      />
+                      <span className="lang-item-name">{lang.name}</span>
+                    </span>
+                    <span className="lang-item-pct">{lang.percentage}%</span>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </div>
 

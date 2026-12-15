@@ -139,6 +139,18 @@ export async function fetchLeetCodeStats() {
         const days = normalizeSubmissionCalendar(json.submissionCalendar || {});
         const streaks = computeLeetCodeStreaks(days);
 
+        const rawLangs = Array.isArray(json.languageProblemCount)
+          ? json.languageProblemCount
+              .filter(
+                (item) =>
+                  item &&
+                  typeof item.languageName === "string" &&
+                  typeof item.problemsSolved === "number" &&
+                  item.problemsSolved > 0
+              )
+              .sort((a, b) => b.problemsSolved - a.problemsSolved)
+          : null;
+
         const result = {
           totalSolved: json.totalSolved,
           totalQuestions: json.totalQuestions ?? null,
@@ -149,6 +161,7 @@ export async function fetchLeetCodeStats() {
           hardSolved: json.hardSolved ?? 0,
           totalHard: json.totalHard ?? null,
           ranking: typeof json.ranking === "number" && json.ranking > 0 ? json.ranking : null,
+          languages: rawLangs && rawLangs.length > 0 ? rawLangs : null,
           days,
           ...streaks,
         };

@@ -7,7 +7,9 @@
 const USERNAME = "uiaryanyadav1109-dev";
 const CACHE_KEY_PREFIX = "gh_contrib_v1_";
 const REPOS_CACHE_KEY = "gh_featured_repos_v1_" + USERNAME;
+const LANGS_CACHE_KEY = "gh_langs_v1_" + USERNAME;
 const CACHE_DURATION_MS = 60 * 60 * 1000; // 1 hour
+const LANG_CACHE_DURATION_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 function sanitizeHttpUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== "string") return null;
@@ -307,4 +309,140 @@ export async function fetchFeaturedRepositories() {
   }
 
   return VERIFIED_REPO_FALLBACK;
+}
+
+/**
+ * Fetch and aggregate actual language byte usage across owned, non-fork,
+ * non-archived public repositories for @uiaryanyadav1109-dev.
+ */
+export async function fetchGitHubLanguageStats() {
+  if (typeof window !== "undefined") {
+    try {
+      const cached = localStorage.getItem(LANGS_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (
+          Date.now() - parsed.timestamp < LANG_CACHE_DURATION_MS &&
+          parsed.data
+        ) {
+          return parsed.data;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(
+      `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=updated&per_page=100`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timeoutId);
+
+    if (res.status === 403 || res.status === 429) {
+      return { status: "rate-limited", languages: [], repoCount: 0 };
+    }
+    if (!res.ok) {
+      return { status: "error", languages: [], repoCount: 0 };
+    }
+
+    const rawRepos = await res.json();
+    if (!Array.isArray(rawRepos)) {
+      return { status: "error", languages: [], repoCount: 0 };
+    }
+
+    // Exclude forked and archived repositories and deduplicate by repo ID
+    const seenIds = new Set();
+    const eligibleRepos = rawRepos.filter((r) => {
+      if (!r || r.fork || r.archived || seenIds.has(r.id)) return false;
+      seenIds.add(r.id);
+      return true;
+    });
+
+    if (eligibleRepos.length === 0) {
+      return { status: "empty", languages: [], repoCount: 0 };
+    }
+
+    const byteTotals = new Map();
+    const slice = eligibleRepos.slice(0, 20);
+    let rateLimited = false;
+
+    const langResponses = await Promise.allSettled(
+      slice.map(async (repo) => {
+        if (!repo.languages_url) return null;
+        const langRes = await fetch(repo.languages_url);
+        if (langRes.status === 403 || langRes.status === 429) {
+          rateLimited = true;
+          return null;
+        }
+        if (!langRes.ok) return null;
+        return langRes.json();
+      })
+    );
+
+    langResponses.forEach((outcome) => {
+      if (outcome.status === "fulfilled" && outcome.value && typeof outcome.value === "object") {
+        Object.entries(outcome.value).forEach(([lang, bytes]) => {
+          const n = Number(bytes);
+          if (Number.isFinite(n) && n > 0) {
+            byteTotals.set(lang, (byteTotals.get(lang) || 0) + n);
+          }
+        });
+      }
+    });
+
+    const totalBytes = Array.from(byteTotals.values()).reduce((a, b) => a + b, 0);
+
+    if (totalBytes === 0) {
+      if (rateLimited) {
+        return { status: "rate-limited", languages: [], repoCount: eligibleRepos.length };
+      }
+      return { status: "empty", languages: [], repoCount: eligibleRepos.length };
+    }
+
+    const languages = Array.from(byteTotals.entries())
+      .map(([name, bytes]) => ({
+        name,
+        bytes,
+        percentage: Number(((bytes / totalBytes) * 100).toFixed(1)),
+      }))
+      .sort((a, b) => b.bytes - a.bytes)
+      .slice(0, 6);
+
+    const result = {
+      status: "ok",
+      languages,
+      repoCount: slice.length,
+    };
+
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(
+          LANGS_CACHE_KEY,
+          JSON.stringify({ timestamp: Date.now(), data: result })
+        );
+      } catch {
+        // Ignore quota errors
+      }
+    }
+
+    return result;
+  } catch (err) {
+    console.warn("GitHub language stats query warning:", err);
+    if (typeof window !== "undefined") {
+      try {
+        const cached = localStorage.getItem(LANGS_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed.data) return parsed.data;
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    return { status: "error", languages: [], repoCount: 0 };
+  }
 }

@@ -115,7 +115,7 @@ export default function LeetCodeActivity() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">06</span>
+            <span className="mono-num">08B</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">LEETCODE ACTIVITY</span>
           </div>
@@ -200,6 +200,62 @@ export default function LeetCodeActivity() {
             )}
           </div>
         )}
+
+        {/* LANGUAGES USED — LEETCODE */}
+        <div className="lang-stats-panel">
+          <div className="lang-panel-header">
+            <div>
+              <h3 className="lang-panel-title">Languages Used — LeetCode</h3>
+              <p className="lang-panel-sub">
+                Accepted-submission language data for{" "}
+                <a
+                  href={LEETCODE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lang-profile-inline-link"
+                >
+                  @{LEETCODE_USERNAME}
+                </a>
+              </p>
+            </div>
+            <a
+              href={LEETCODE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lang-ext-link"
+            >
+              <span>LeetCode Profile</span>
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
+
+          {loading ? (
+            <div className="github-loading-state">
+              <RefreshCw size={15} className="spin-icon" />
+              <span>Checking LeetCode language data...</span>
+            </div>
+          ) : stats?.languages && stats.languages.length > 0 ? (
+            <ul className="lang-ranked-list">
+              {stats.languages.map((lang) => (
+                <li key={lang.languageName} className="lang-ranked-item">
+                  <span className="lang-item-name">{lang.languageName}</span>
+                  <span className="lang-item-pct">{lang.problemsSolved} solved</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="lang-unavailable-note">
+              Accepted-submission language distribution is not exposed by the public
+              LeetCode stats APIs for <code>@{LEETCODE_USERNAME}</code>. Verified
+              problem-solving totals and calendar activity are shown above, and
+              language details can be viewed on{" "}
+              <a href={LEETCODE_URL} target="_blank" rel="noopener noreferrer">
+                leetcode.com/u/{LEETCODE_USERNAME}
+              </a>
+              .
+            </p>
+          )}
+        </div>
 
         {/* SUBMISSION HEATMAP CARD */}
         <div className="github-activity-card">

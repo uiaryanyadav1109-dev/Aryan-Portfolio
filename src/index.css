@@ -12332,6 +12332,149 @@ textarea:focus-visible,
           filter: drop-shadow(1px 2px 2px rgba(15, 23, 42, 0.18));
         }
 
+        /* ===================================================================
+           MOST USED LANGUAGES PANELS (GITHUB & LEETCODE)
+           =================================================================== */
+
+        .lang-stats-panel {
+          margin-top: 1.5rem;
+          margin-bottom: 1.75rem;
+          padding: 1.25rem 1.4rem;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-subtle);
+          background: rgba(20, 20, 20, 0.85);
+        }
+
+        [data-theme="light"] .lang-stats-panel {
+          background: rgba(255, 255, 255, 0.94);
+        }
+
+        .lang-panel-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 0.75rem;
+          margin-bottom: 1rem;
+        }
+
+        .lang-panel-title {
+          font-family: var(--font-heading);
+          font-size: 1.05rem;
+          font-weight: 600;
+          color: var(--text-primary);
+          margin-bottom: 0.2rem;
+        }
+
+        .lang-panel-sub {
+          font-size: 0.82rem;
+          color: var(--text-secondary);
+        }
+
+        .lang-profile-inline-link {
+          color: var(--accent-lime);
+          text-decoration: none;
+        }
+
+        [data-theme="light"] .lang-profile-inline-link {
+          color: #386B0B;
+        }
+
+        .lang-ext-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          color: var(--text-secondary);
+          padding: 0.35rem 0.65rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-subtle);
+          transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .lang-ext-link:hover {
+          border-color: var(--accent-lime-border);
+          color: var(--accent-lime);
+        }
+
+        [data-theme="light"] .lang-ext-link:hover {
+          color: #386B0B;
+        }
+
+        .lang-stacked-bar {
+          display: flex;
+          width: 100%;
+          height: 8px;
+          border-radius: var(--radius-pill);
+          overflow: hidden;
+          background: var(--bg-secondary);
+          gap: 2px;
+          margin-bottom: 1rem;
+        }
+
+        .lang-bar-segment {
+          height: 100%;
+          display: block;
+          transition: width 360ms var(--ease-out-expo);
+        }
+
+        .lang-ranked-list {
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+          gap: 0.6rem 1.25rem;
+        }
+
+        .lang-ranked-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          padding: 0.45rem 0.7rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-subtle);
+          background: var(--bg-secondary);
+        }
+
+        .lang-item-left {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+        }
+
+        .lang-item-name {
+          font-size: 0.84rem;
+          color: var(--text-primary);
+          font-weight: 500;
+        }
+
+        .lang-item-pct {
+          font-family: var(--font-mono);
+          font-size: 0.76rem;
+          color: var(--accent-lime);
+        }
+
+        [data-theme="light"] .lang-item-pct {
+          color: #386B0B;
+        }
+
+        .lang-unavailable-note {
+          font-size: 0.85rem;
+          line-height: 1.6;
+          color: var(--text-secondary);
+        }
+
+        .lang-unavailable-note a {
+          color: var(--accent-lime);
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+
+        [data-theme="light"] .lang-unavailable-note a {
+          color: #386B0B;
+        }
+
         /* Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
 

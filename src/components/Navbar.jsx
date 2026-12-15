@@ -16,36 +16,21 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { INTERNAL_SECTION_IDS, NAV_ITEMS } from "../data/navigation";
 import { AYMonogram, BrandLockup } from "./BrandLogo";
 
-const NAV_LINKS = [
-  { id: "home", label: "Home", Icon: Home },
-  { id: "about", label: "About", Icon: User },
-  { id: "toolkit", label: "Expertise", Icon: Layers },
-  { id: "projects", label: "Projects", Icon: FolderGit2 },
-  { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "journey", label: "Journey", Icon: Compass },
-  { id: "achievements", label: "Achievements", Icon: Trophy },
-  {
-    id: "github",
-    label: "GitHub",
-    Icon: GitBranch,
-    href: "https://github.com/uiaryanyadav1109-dev",
-    external: true,
-  },
-  {
-    id: "leetcode",
-    label: "LeetCode",
-    Icon: Code2,
-    href: "https://leetcode.com/u/aryanyadav_11/",
-    external: true,
-  },
-  { id: "contact", label: "Contact", Icon: Mail, isCta: true },
-];
-
-const INTERNAL_SECTION_IDS = NAV_LINKS.filter((link) => !link.external).map(
-  (link) => link.id
-);
+const NAV_ICONS = {
+  home: Home,
+  about: User,
+  expertise: Layers,
+  projects: FolderGit2,
+  experience: Briefcase,
+  journey: Compass,
+  achievements: Trophy,
+  github: GitBranch,
+  leetcode: Code2,
+  contact: Mail,
+};
 
 function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -202,8 +187,8 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
         {/* CENTER: DESKTOP NAVIGATION */}
         <nav className="desktop-nav" aria-label="Main Navigation">
           <ul className="nav-list">
-            {NAV_LINKS.map((link, idx) => {
-              const Icon = link.Icon;
+            {NAV_ITEMS.map((link, idx) => {
+              const Icon = NAV_ICONS[link.iconKey] || Compass;
               const isActive = !link.external && activeSection === link.id;
               return (
                 <li key={link.id} style={{ "--nav-idx": idx }}>
@@ -277,8 +262,8 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
             <span>NAVIGATION</span>
           </div>
           <ul className="mobile-nav-list">
-            {NAV_LINKS.map((link, idx) => {
-              const Icon = link.Icon;
+            {NAV_ITEMS.map((link, idx) => {
+              const Icon = NAV_ICONS[link.iconKey] || Compass;
               const isActive = !link.external && activeSection === link.id;
               const numLabel = String(idx + 1).padStart(2, "0");
               return (

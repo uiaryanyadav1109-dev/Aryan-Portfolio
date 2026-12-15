@@ -75,13 +75,13 @@ export const projects = [
 
   {
     id: "medicalai",
-    order: "01",
+    order: "02",
     title: "MedicalAI",
     subtitle: "AI-Assisted Clinical Inquiry & Preliminary Triage",
     category: "Applied AI / Healthcare",
     status: "Live Deployment",
     featured: true,
-    featuredRank: 1,
+    featuredRank: 2,
     visualType: "clinical",
     tagline:
       "Structured preliminary symptom inquiry, multilingual reasoning, and patient-doctor portals.",
@@ -156,7 +156,7 @@ export const projects = [
     subtitle: "Campus Maintenance & Issue Tracking",
     category: "Full-Stack Web",
     status: "In Development",
-    featured: false,
+    featured: true,
     featuredRank: 4,
     visualType: "civic",
     tagline:
@@ -223,13 +223,13 @@ export const projects = [
 
   {
     id: "nlams",
-    order: "05",
+    order: "01",
     title: "NLAMS AI Engine",
     subtitle: "Cadastral GIS & Land Deed Verification Engine",
     category: "AI & GIS",
     status: "SIH Shortlisted (11th)",
-    featured: false,
-    featuredRank: 5,
+    featured: true,
+    featuredRank: 1,
     visualType: "gis",
     tagline:
       "Smart India Hackathon shortlisted engine (11th of 110+ teams) pairing Shapely polygon auditing with Gemini deed parsing.",
@@ -285,13 +285,13 @@ export const projects = [
 
   {
     id: "focusflow",
-    order: "02",
+    order: "05",
     title: "FocusFlow",
     subtitle: "Productivity Web App & Chrome Extension",
     category: "Full-Stack Web",
     status: "Live Deployment",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 5,
     visualType: "focusflow",
     tagline:
       "Task management, focus sessions, progress analytics, and achievement tracking in an installable app with a companion Chrome extension.",

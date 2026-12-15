@@ -1,19 +1,9 @@
 import { ArrowUp, ArrowUpRight, Mail, MessageSquare } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { FOOTER_NAV_ITEMS } from "../data/navigation";
 import { AYMonogram, BrandLockup } from "./BrandLogo";
 import SplitRevealText from "./SplitRevealText";
-
-const FOOTER_NAV = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "journey", label: "Journey" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "toolkit", label: "Expertise" },
-  { id: "achievements", label: "Achievements" },
-  { id: "contact", label: "Contact" },
-];
 
 export default function Footer({ onNavigate, isSubPage = false }) {
   const currentYear = new Date().getFullYear();
@@ -121,7 +111,7 @@ export default function Footer({ onNavigate, isSubPage = false }) {
           <nav className="footer-col-nav" aria-label="Footer navigation">
             <span className="footer-col-heading">NAVIGATION</span>
             <ul className="footer-nav-list">
-              {FOOTER_NAV.map((item) => (
+              {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}

@@ -247,8 +247,8 @@ function MilestoneSchematic({ variant }) {
           <text x="84" y="68" textAnchor="middle" className="sch-sub">Remote Internship</text>
           <line x1="150" y1="54" x2="176" y2="54" className="sch-line-accent" />
           <rect x="176" y="22" width="126" height="64" rx="6" className="sch-box-accent" />
-          <text x="239" y="50" textAnchor="middle" className="sch-label-accent">OFFER</text>
-          <text x="239" y="68" textAnchor="middle" className="sch-sub">12 Dec 2026</text>
+          <text x="239" y="50" textAnchor="middle" className="sch-label-accent">SCHEDULED</text>
+          <text x="239" y="68" textAnchor="middle" className="sch-sub">Join: 16 Dec 2026</text>
         </svg>
       );
     case "opensource":
@@ -635,9 +635,11 @@ export default function JourneyTimeline({ onOpenProject, onNavigate }) {
                                 ? "is-live"
                                 : item.deploymentState === "in-development"
                                   ? "is-dev"
-                                  : item.deploymentState === "completed"
-                                    ? "is-completed"
-                                    : ""
+                                  : item.deploymentState === "scheduled"
+                                    ? "is-scheduled"
+                                    : item.deploymentState === "completed"
+                                      ? "is-completed"
+                                      : ""
                             }`}
                           >
                             {item.status}

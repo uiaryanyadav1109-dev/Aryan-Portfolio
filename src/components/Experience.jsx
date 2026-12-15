@@ -53,7 +53,7 @@ export default function Experience() {
 
         {/* TWO EDITORIAL EXPERIENCE CARDS */}
         <div className="experience-editorial-grid">
-          {experienceEntries.map((item) => {
+          {experienceEntries.map((item, idx) => {
             const isExpanded = Boolean(expandedIds[item.id]);
             const panelId = `experience-details-${item.id}`;
             const isInternship = item.category === "Internship";
@@ -61,6 +61,7 @@ export default function Experience() {
             return (
               <article
                 key={item.id}
+                style={{ "--stagger-idx": idx }}
                 className={`experience-card tone-${item.statusTone}`}
               >
                 <div className="experience-card-top">

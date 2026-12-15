@@ -47,11 +47,12 @@ function Projects({ onOpenProject }) {
 
         {/* UNIFIED ORDERED PROJECT CARDS */}
         <div className="featured-projects-stack">
-          {orderedProjects.map((project) => {
+          {orderedProjects.map((project, idx) => {
             const isLive = project.status.toLowerCase().includes("live");
             return (
               <article
                 key={project.id}
+                style={{ "--stagger-idx": idx }}
                 className={`featured-project-block layout-${project.visualType || "clinical"}`}
                 id={`project-${project.id}`}
               >

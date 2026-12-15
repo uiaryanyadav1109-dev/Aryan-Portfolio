@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
-import ProjectDetail from "./components/ProjectDetail";
 import GitHubActivity from "./components/GitHubActivity";
 import LeetCodeActivity from "./components/LeetCodeActivity";
 import About from "./components/About";
@@ -12,7 +11,6 @@ import JourneyTimeline from "./components/JourneyTimeline";
 import Experience from "./components/Experience";
 import PeopleBehindBuilds from "./components/PeopleBehindBuilds";
 import Achievements from "./components/Achievements";
-import AchievementsPage from "./components/AchievementsPage";
 import Toolkit from "./components/Toolkit";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -20,8 +18,11 @@ import LoadingScreen from "./components/LoadingScreen";
 import NotFound from "./components/NotFound";
 
 import CustomCursor from "./components/CustomCursor";
-import InteractiveBackground from "./components/InteractiveBackground";
 import GlobalLamp from "./components/GlobalLamp";
+
+const InteractiveBackground = lazy(() => import("./components/InteractiveBackground"));
+const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
+const AchievementsPage = lazy(() => import("./components/AchievementsPage"));
 
 function AppContent() {
   const [introPhase, setIntroPhase] = useState(() => {
@@ -189,8 +190,10 @@ function AppContent() {
       {/* UNIVERSAL HANGING LAMP CONTROLLER */}
       <GlobalLamp />
 
-      {/* REACTIVE GRID & AMBIENT MOUSE SPOTLIGHT */}
-      <InteractiveBackground />
+      {/* REACTIVE 3D PARTICLE WAVE BACKGROUND (LAZY-LOADED) */}
+      <Suspense fallback={null}>
+        <InteractiveBackground />
+      </Suspense>
 
       {/* CINEMATIC LOADING SCREEN & FLIP HANDOFF (INITIAL LOAD ONLY) */}
       {(introPhase === "loading" || introPhase === "traveling") && isHomePage && (
@@ -221,9 +224,13 @@ function AppContent() {
       <main id="main-content">
         <div key={routeKey} className="page-transition-view">
           {activeProjectId ? (
-            <ProjectDetail projectId={activeProjectId} onNavigate={navigateTo} />
+            <Suspense fallback={null}>
+              <ProjectDetail projectId={activeProjectId} onNavigate={navigateTo} />
+            </Suspense>
           ) : isAchievementsPage ? (
-            <AchievementsPage onNavigate={navigateTo} />
+            <Suspense fallback={null}>
+              <AchievementsPage onNavigate={navigateTo} />
+            </Suspense>
           ) : (
             <>
               <Hero introPhase={introPhase} />

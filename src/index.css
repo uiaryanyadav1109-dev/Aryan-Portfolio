@@ -12876,6 +12876,77 @@ textarea:focus-visible,
           color: #386B0B;
         }
 
+        /* ===================================================================
+           MOTION SYSTEM ENHANCEMENTS (REVEALS, ROUTE & THEME TRANSITIONS)
+           =================================================================== */
+
+        body {
+          transition:
+            background-color 240ms ease,
+            color 240ms ease;
+        }
+
+        .page-transition-view {
+          animation: pageViewEnter var(--motion-page) var(--ease-out-expo) both;
+        }
+
+        @keyframes pageViewEnter {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Hero Portrait Clip-Path Reveal */
+        .hero-portrait-frame {
+          clip-path: inset(6% 0 0 0 round var(--radius-md));
+          opacity: 0.92;
+          transition:
+            clip-path 620ms var(--ease-out-expo),
+            opacity 420ms ease;
+        }
+
+        .hero-portrait-frame.is-loaded {
+          clip-path: inset(0 0 0 0 round var(--radius-md));
+          opacity: 1;
+        }
+
+        /* Staggered Section Child Reveals (GPU transform + opacity) */
+        .section.reveal-ready .toolkit-category-card,
+        .section.reveal-ready .featured-project-block,
+        .section.reveal-ready .experience-card,
+        .section.reveal-ready .curated-row {
+          opacity: 0;
+          transform: translateY(14px);
+          transition:
+            opacity var(--motion-reveal) var(--ease-out-expo),
+            transform var(--motion-reveal) var(--ease-out-expo),
+            border-color var(--transition-smooth),
+            box-shadow var(--transition-smooth);
+          transition-delay: calc(var(--stagger-idx, 0) * 55ms);
+        }
+
+        .section.is-visible .toolkit-category-card,
+        .section.is-visible .featured-project-block,
+        .section.is-visible .experience-card,
+        .section.is-visible .curated-row {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        /* Disable hover-only lifts on touch devices */
+        @media (hover: none) {
+          .person-card:hover,
+          .experience-card:hover,
+          .journey-filter-btn:hover {
+            transform: none;
+          }
+        }
+
         /* Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
 

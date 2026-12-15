@@ -26,7 +26,11 @@ function Toolkit() {
         {/* CATEGORIZED SPEC MATRIX */}
         <div className="toolkit-grid">
           {toolkitCategories.map((group, idx) => (
-            <div key={group.category} className="toolkit-category-card">
+            <div
+              key={group.category}
+              className="toolkit-category-card"
+              style={{ "--stagger-idx": idx }}
+            >
               <div className="toolkit-category-top">
                 <span className="toolkit-index">0{idx + 1}</span>
                 <span className="toolkit-divider">//</span>

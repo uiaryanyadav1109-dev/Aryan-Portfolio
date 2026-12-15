@@ -8,6 +8,7 @@ const FOOTER_NAV = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "toolkit", label: "Expertise" },
   { id: "achievements", label: "Achievements" },

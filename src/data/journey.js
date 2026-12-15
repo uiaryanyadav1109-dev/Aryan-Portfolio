@@ -2,7 +2,6 @@ export const JOURNEY_CATEGORIES = [
   { id: "all", label: "All" },
   { id: "education", label: "Education" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
   { id: "hackathons", label: "Hackathons" },
   { id: "achievements", label: "Achievements" },
   { id: "opensource", label: "Open Source" },
@@ -688,66 +687,5 @@ export const journeyMilestones = [
         type: "external",
       },
     ],
-  },
-  {
-    id: "exp-devnest-offer",
-    date: "16 December 2026 (Scheduled)",
-    title: "Devnest — Full Stack Development Intern",
-    subtitle: "Devnest · Remote Internship · Role: Full Stack Development Intern",
-    category: "experience",
-    categories: ["experience", "achievements"],
-    categoryLabel: "Experience",
-    milestoneIcon: "experience",
-    status: "Joining Scheduled",
-    deploymentState: "scheduled",
-    shortDescription:
-      "Selected for a remote Full Stack Development Internship at Devnest.",
-    detailedDescription:
-      "Selected for a remote Full Stack Development Internship at Devnest. Offer letter received on 12 December 2026; joining is scheduled for 16 December 2026. Responsibilities and project details will be added once confirmed.",
-    technologies: [],
-    achievement: {
-      badge: "Joining Scheduled",
-      detail:
-        "Organization: Devnest · Role: Full Stack Development Intern · Offer Letter Received: 12 December 2026 · Joining Date: 16 December 2026",
-    },
-    visual: {
-      type: "schematic",
-      variant: "experience",
-      caption: "Offer: 12 Dec 2026 · Joining Scheduled: 16 Dec 2026",
-    },
-    links: [],
-  },
-  {
-    id: "oss-ecwoc-2027",
-    date: "Winter of Code 2027",
-    title: "Elite Coders Winter of Code 2027 (ECWoC)",
-    subtitle: "Elite Coders · Role: Contributor · Open-Source Program",
-    category: "opensource",
-    categories: ["experience", "opensource"],
-    categoryLabel: "Experience · Open Source",
-    milestoneIcon: "opensource",
-    status: "Contributor · Ongoing",
-    deploymentState: "live",
-    shortDescription:
-      "Participating as a contributor in an open-source development program, gaining experience with collaborative development and community-driven software projects.",
-    detailedDescription:
-      "Participating as a contributor in Elite Coders Winter of Code 2027 (ECWoC), collaborating on community-driven open-source software projects. Program acknowledgements: Somnath (Campus Representative) and Nishant Rana (Program Lead).",
-    technologies: [
-      "Open Source",
-      "Collaborative Development",
-      "Git & GitHub",
-      "Community Projects",
-    ],
-    achievement: {
-      badge: "Contributor",
-      detail:
-        "Acknowledgements: Somnath (Campus Representative) · Nishant Rana (Program Lead)",
-    },
-    visual: {
-      type: "schematic",
-      variant: "opensource",
-      caption: "ECWoC 2027 · Open-Source Contributor",
-    },
-    links: [],
   },
 ];

@@ -9,6 +9,7 @@ import GitHubActivity from "./components/GitHubActivity";
 import LeetCodeActivity from "./components/LeetCodeActivity";
 import About from "./components/About";
 import JourneyTimeline from "./components/JourneyTimeline";
+import Experience from "./components/Experience";
 import Achievements from "./components/Achievements";
 import AchievementsPage from "./components/AchievementsPage";
 import Toolkit from "./components/Toolkit";
@@ -230,6 +231,7 @@ function AppContent() {
                 onOpenProject={(id) => navigateTo(`/projects/${id}`)}
                 onNavigate={navigateTo}
               />
+              <Experience />
               <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <Toolkit />
               <GitHubActivity />

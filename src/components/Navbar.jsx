@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Briefcase,
   Code2,
   Compass,
   FolderGit2,
@@ -21,6 +22,7 @@ const NAV_LINKS = [
   { id: "home", label: "Home", Icon: Home },
   { id: "about", label: "About", Icon: User },
   { id: "journey", label: "Journey", Icon: Compass },
+  { id: "experience", label: "Experience", Icon: Briefcase },
   { id: "projects", label: "Projects", Icon: FolderGit2 },
   { id: "toolkit", label: "Expertise", Icon: Layers },
   { id: "github-activity", label: "GitHub", Icon: GitBranch },

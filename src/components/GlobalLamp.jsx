@@ -354,11 +354,9 @@ export default function GlobalLamp() {
     }
   };
 
-  const wireTransform = isPulling
-    ? "scaleY(1.32) translateY(12px)"
-    : cordOffset > 0
-    ? `scaleY(${1 + cordOffset / 42}) translateY(${cordOffset}px)`
-    : "scaleY(1) translateY(0px)";
+  const pullStretch = isPulling ? 14 : cordOffset;
+  const cordScaleY = 1 + pullStretch / 26;
+  const knobTranslateY = pullStretch;
 
   // Subtle nearby pointer reaction (desktop non-touch, controlled directional sway)
   useEffect(() => {
@@ -459,8 +457,57 @@ export default function GlobalLamp() {
             className="global-lamp-shade-group"
             style={{ transformOrigin: "top center" }}
           >
-            <div className="global-lamp-socket" />
-            <div className="global-lamp-shade-body" />
+            {/* Architectural Pendant Shade & Recessed LED */}
+            <div className="global-lamp-collar" />
+            <svg
+              className="global-lamp-arch-shade"
+              width="76"
+              height="44"
+              viewBox="0 0 76 44"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="lamp-shade-dark" x1="0" y1="0" x2="76" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#2B2B2E" />
+                  <stop offset="45%" stopColor="#1B1B1D" />
+                  <stop offset="100%" stopColor="#0E0E10" />
+                </linearGradient>
+                <linearGradient id="lamp-shade-light" x1="0" y1="0" x2="76" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="50%" stopColor="#F1EFE8" />
+                  <stop offset="100%" stopColor="#DFDCD2" />
+                </linearGradient>
+              </defs>
+              {/* Inner cavity */}
+              <ellipse
+                cx="38"
+                cy="37"
+                rx="32"
+                ry="5"
+                className="lamp-shade-cavity"
+              />
+              {/* Outer dome */}
+              <path
+                d="M27 5 C27 2.5, 49 2.5, 49 5 L71 34 C72.5 36.2, 70 38, 66 38 L10 38 C6 38, 3.5 36.2, 5 34 Z"
+                fill={isLight ? "url(#lamp-shade-light)" : "url(#lamp-shade-dark)"}
+                className="lamp-shade-shell"
+              />
+              {/* Subtle top rim highlight */}
+              <path
+                d="M28 6 L48 6"
+                stroke={isLight ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.16)"}
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+              {/* Bottom metallic rim */}
+              <path
+                d="M7 36.5 Q38 40 69 36.5"
+                stroke={isLight ? "rgba(20,20,20,0.12)" : "rgba(182,243,106,0.22)"}
+                strokeWidth="1"
+                fill="none"
+              />
+            </svg>
             <div className="global-lamp-bulb" />
           </div>
         </div>
@@ -472,18 +519,26 @@ export default function GlobalLamp() {
           onPointerDown={handleCordPointerDown}
           onKeyDown={handleKeyDown}
           aria-label={`Switch to ${isLight ? "dark" : "light"} mode. Use arrow keys to move lamp, Enter or Space to toggle theme.`}
-          title={`Pull or press Enter to switch to ${isLight ? "dark" : "light"} mode. Arrow keys move lamp.`}
+          title={`Switch to ${isLight ? "Dark" : "Light"} Mode`}
         >
-          <div
-            className="global-pull-wire-stem"
-            style={{
-              transform: wireTransform,
-              transition: cordOffset > 0 ? "none" : undefined,
-            }}
-            aria-hidden="true"
-          >
-            <div className="global-pull-wire-chain" />
-            <div className="global-pull-knob">
+          <span className="global-lamp-tooltip" role="tooltip">
+            {isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}
+          </span>
+          <div className="global-pull-wire-stem" aria-hidden="true">
+            <div
+              className="global-pull-wire-chain"
+              style={{
+                transform: `scaleY(${cordScaleY})`,
+                transition: cordOffset > 0 ? "none" : undefined,
+              }}
+            />
+            <div
+              className="global-pull-knob"
+              style={{
+                transform: `translateY(${knobTranslateY}px)`,
+                transition: cordOffset > 0 ? "none" : undefined,
+              }}
+            >
               <span className="global-knob-bead" />
             </div>
           </div>

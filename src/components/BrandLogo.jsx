@@ -1,16 +1,16 @@
 /**
- * ARYAN YADAV — CUSTOM GEOMETRIC AY MONOGRAM
+ * ARYAN YADAV — PRECISION GEOMETRIC AY MONOGRAM
  *
- * Interlocking A + Y geometry sharing the central diagonal spine (26,14 -> 40,38):
- * - Left leg of A rises to apex (26,14) and shares the diagonal to the Y junction (40,38)
- * - Right arm of Y rises from (40,38) to (52,14); Y stem drops to baseline (40,50)
- * - A crossbar bridges cleanly from the left leg to the shared spine
- * Works in pure monochrome or with subtle lime accent; legible from 16px upward.
+ * Architectural interlocking A + Y geometry on a 64x64 grid:
+ * - Shared diagonal spine connecting the A apex (25,14) to the Y junction (39,38)
+ * - Clean mitered corners and lime-accented crossbar bridging A's left leg to the spine
+ * - Legible from 16px favicon up to full-bleed lockups; supports dark, light, and monochrome.
  */
 export function AYMonogram({
   size = 28,
   animated = false,
   monochrome = false,
+  framed = false,
   className = "",
   svgId,
 }) {
@@ -24,38 +24,49 @@ export function AYMonogram({
       xmlns="http://www.w3.org/2000/svg"
       className={`ay-monogram ${animated ? "is-animated" : ""} ${
         monochrome ? "is-monochrome" : ""
-      } ${className}`.trim()}
+      } ${framed ? "is-framed" : ""} ${className}`.trim()}
       aria-hidden="true"
     >
-      {/* Shared A chevron + central spine */}
+      {framed && (
+        <rect
+          x="2"
+          y="2"
+          width="60"
+          height="60"
+          rx="14"
+          className="ay-frame-rect"
+          strokeWidth="1.5"
+        />
+      )}
+      {/* Shared A chevron + central diagonal spine */}
       <path
         className="ay-path ay-path-a"
-        d="M 12 50 L 26 14 L 40 38"
+        d="M 12 50 L 25 14 L 39 38"
         strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
       {/* Y right arm */}
       <path
         className="ay-path ay-path-y-arm"
-        d="M 40 38 L 52 14"
+        d="M 39 38 L 52 14"
         strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
       {/* Y vertical stem */}
       <path
         className="ay-path ay-path-y-stem"
-        d="M 40 38 L 40 50"
+        d="M 39 38 L 39 50"
         strokeWidth="5"
-        strokeLinecap="round"
+        strokeLinecap="square"
       />
-      {/* A crossbar accent */}
+      {/* Lime precision crossbar */}
       <path
         className="ay-path ay-path-bar"
-        d="M 18 37 L 33 37"
+        d="M 17.5 36.5 L 30.5 36.5"
         strokeWidth="4.5"
-        strokeLinecap="round"
+        strokeLinecap="square"
       />
     </svg>
   );
@@ -78,7 +89,12 @@ export function BrandLockup({
         size={size}
         className={`brand-svg-mark ${hideMonogram ? "is-handoff-hidden" : ""}`}
       />
-      {showTitle && <span className="brand-title">ARYAN YADAV</span>}
+      {showTitle && (
+        <>
+          <span className="brand-lockup-sep" aria-hidden="true" />
+          <span className="brand-title">ARYAN YADAV</span>
+        </>
+      )}
     </span>
   );
 }

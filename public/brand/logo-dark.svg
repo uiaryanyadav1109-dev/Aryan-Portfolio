@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <rect width="260" height="64" rx="12" fill="#0A0A0A" />
+  <g transform="translate(8, 0)">
+    <path d="M 12 48 L 24 16 L 37 38" stroke="#F5F5F5" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M 37 38 L 49 16" stroke="#F5F5F5" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M 37 38 L 37 48" stroke="#F5F5F5" stroke-width="4.6" stroke-linecap="square" />
+    <path d="M 17 36 L 29 36" stroke="#B6F36A" stroke-width="4.2" stroke-linecap="square" />
+  </g>
+  <line x1="74" y1="20" x2="74" y2="44" stroke="#2A2A2A" stroke-width="1.5" />
+  <text x="90" y="38" fill="#F5F5F5" font-family="Space Grotesk, Inter, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ARYAN YADAV</text>
+</svg>

@@ -24,6 +24,31 @@
   --accent-lime-border: rgba(182, 243, 106, 0.28);
   --accent-lime-glow: rgba(182, 243, 106, 0.2);
 
+  /* Coordinated Multi-Accent System */
+  --accent-indigo: #8B9CF6;
+  --accent-indigo-muted: rgba(139, 156, 246, 0.12);
+  --accent-indigo-border: rgba(139, 156, 246, 0.30);
+
+  --accent-teal: #65D6C4;
+  --accent-teal-muted: rgba(101, 214, 196, 0.12);
+  --accent-teal-border: rgba(101, 214, 196, 0.30);
+
+  --accent-coral: #F2A77D;
+  --accent-coral-muted: rgba(242, 167, 125, 0.12);
+  --accent-coral-border: rgba(242, 167, 125, 0.30);
+
+  --accent-lavender: #D6A6F5;
+  --accent-lavender-muted: rgba(214, 166, 245, 0.12);
+  --accent-lavender-border: rgba(214, 166, 245, 0.30);
+
+  --accent-amber: #F0C76A;
+  --accent-amber-muted: rgba(240, 199, 106, 0.12);
+  --accent-amber-border: rgba(240, 199, 106, 0.30);
+
+  --accent-rose: #E58FA3;
+  --accent-rose-muted: rgba(229, 143, 163, 0.12);
+  --accent-rose-border: rgba(229, 143, 163, 0.30);
+
   /* Borders & Dividers */
   --border-subtle: #262626;
   --border-medium: #333333;
@@ -382,8 +407,19 @@ pre {
 }
 
 .brand-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: 0.11em;
+  letter-spacing: 0.09em;
+  transition: color 200ms ease;
+}
+
+.brand-lockup-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-medium);
+  flex-shrink: 0;
 }
 
 .brand-status-dot {
@@ -4081,11 +4117,35 @@ pre {
       --text-muted: #666666;
       --text-dim: #8A867E;
 
-      /* Contrast-Adjusted Lime Accent */
+      /* Contrast-Adjusted Lime & Coordinated Multi-Accent Tokens */
       --accent-lime: #5F8E1C;
       --accent-lime-muted: rgba(95, 142, 28, 0.12);
       --accent-lime-border: rgba(95, 142, 28, 0.32);
       --accent-lime-glow: rgba(95, 142, 28, 0.18);
+
+      --accent-indigo: #4657B8;
+      --accent-indigo-muted: rgba(70, 87, 184, 0.10);
+      --accent-indigo-border: rgba(70, 87, 184, 0.28);
+
+      --accent-teal: #0F766E;
+      --accent-teal-muted: rgba(15, 118, 110, 0.10);
+      --accent-teal-border: rgba(15, 118, 110, 0.28);
+
+      --accent-coral: #B85224;
+      --accent-coral-muted: rgba(184, 82, 36, 0.10);
+      --accent-coral-border: rgba(184, 82, 36, 0.28);
+
+      --accent-lavender: #7E3AF2;
+      --accent-lavender-muted: rgba(126, 58, 242, 0.10);
+      --accent-lavender-border: rgba(126, 58, 242, 0.28);
+
+      --accent-amber: #A16207;
+      --accent-amber-muted: rgba(161, 98, 7, 0.10);
+      --accent-amber-border: rgba(161, 98, 7, 0.28);
+
+      --accent-rose: #BE3A5C;
+      --accent-rose-muted: rgba(190, 58, 92, 0.10);
+      --accent-rose-border: rgba(190, 58, 92, 0.28);
 
       /* Subtle Warm Borders & Dividers */
       --border-subtle: #DDD8CD;
@@ -8680,47 +8740,40 @@ pre {
     .ay-monogram {
       display: block;
       flex-shrink: 0;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 200ms ease;
+    }
+
+    .ay-frame-rect {
+      fill: var(--bg-surface);
+      stroke: var(--border-medium);
     }
 
     .ay-path {
-      stroke: #F5F5F5;
+      stroke: var(--text-primary);
       transition: stroke 220ms ease;
     }
 
     .ay-path-bar {
-      stroke: #B6F36A;
+      stroke: var(--accent-lime);
     }
 
     .ay-monogram.is-monochrome .ay-path-bar {
-      stroke: #F5F5F5;
+      stroke: var(--text-primary);
     }
 
-    [data-theme="light"] .ay-path {
-      stroke: #141414;
-    }
-
-    [data-theme="light"] .ay-path-bar {
-      stroke: #386B0B;
-    }
-
-    [data-theme="light"] .ay-monogram.is-monochrome .ay-path-bar {
-      stroke: #141414;
-    }
-
-    /* Horizontal Lockup & Hover Motion */
+    /* Horizontal Lockup & Restrained Hover Motion */
     .brand-lockup {
       display: inline-flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-logo:hover .ay-monogram {
-      transform: scale(1.04) rotate(-2deg);
-    }
-
     .brand-logo:hover .ay-path-bar {
       stroke: var(--accent-lime);
+    }
+
+    .brand-logo:hover .brand-title {
+      color: var(--accent-lime);
     }
 
     .mobile-drawer-eyebrow {
@@ -12036,13 +12089,95 @@ pre {
 
     /* Disable hover-only lifts on touch devices */
     @media (hover: none) {
-
-      .person-card:hover,
       .experience-card:hover,
       .journey-filter-btn:hover {
         transform: none;
       }
     }
+
+    /* ===================================================================
+       SEMANTIC MULTI-ACCENT ASSIGNMENTS
+       =================================================================== */
+
+    /* Expertise Categories: AI/ML (Indigo), Full-Stack/Backend (Teal), Data (Lavender), Systems (Coral) */
+    .toolkit-category-card:nth-child(2):hover { border-color: var(--accent-indigo-border); }
+    .toolkit-category-card:nth-child(2) .toolkit-index { color: var(--accent-indigo); }
+
+    .toolkit-category-card:nth-child(3):hover,
+    .toolkit-category-card:nth-child(4):hover { border-color: var(--accent-teal-border); }
+    .toolkit-category-card:nth-child(3) .toolkit-index,
+    .toolkit-category-card:nth-child(4) .toolkit-index { color: var(--accent-teal); }
+
+    .toolkit-category-card:nth-child(5):hover { border-color: var(--accent-lavender-border); }
+    .toolkit-category-card:nth-child(5) .toolkit-index { color: var(--accent-lavender); }
+
+    .toolkit-category-card:nth-child(6):hover { border-color: var(--accent-coral-border); }
+    .toolkit-category-card:nth-child(6) .toolkit-index { color: var(--accent-coral); }
+
+    /* Featured Projects: Domain Accents */
+    .featured-project-block.layout-gis:hover { border-color: var(--accent-indigo-border); }
+    .featured-project-block.layout-gis .project-order { color: var(--accent-indigo); }
+
+    .featured-project-block.layout-clinical:hover { border-color: var(--accent-rose-border); }
+    .featured-project-block.layout-clinical .project-order { color: var(--accent-rose); }
+
+    .featured-project-block.layout-telemetry:hover { border-color: var(--accent-teal-border); }
+    .featured-project-block.layout-telemetry .project-order { color: var(--accent-teal); }
+
+    .featured-project-block.layout-civic:hover,
+    .featured-project-block.layout-focusflow:hover { border-color: var(--accent-coral-border); }
+    .featured-project-block.layout-civic .project-order,
+    .featured-project-block.layout-focusflow .project-order { color: var(--accent-coral); }
+
+    /* Experience: Scheduled Internship (Teal) */
+    .experience-org-mark.tone-scheduled,
+    .experience-status-badge.tone-scheduled {
+      border-color: var(--accent-teal-border);
+      background: var(--accent-teal-muted);
+      color: var(--accent-teal);
+    }
+
+    /* Journey: Education (Indigo), In-Development (Amber) */
+    .journey-cat-badge.cat-education {
+      border-color: var(--accent-indigo-border);
+      background: var(--accent-indigo-muted);
+      color: var(--accent-indigo);
+    }
+
+    .journey-status-chip.is-dev {
+      border-color: var(--accent-amber-border);
+      background: var(--accent-amber-muted);
+      color: var(--accent-amber);
+    }
+
+    /* Achievements: Shortlisted & Certificates (Amber / Lavender), Participant (Teal) */
+    .outcome-tag.outcome-shortlisted {
+      border-color: var(--accent-amber-border);
+      background: var(--accent-amber-muted);
+      color: var(--accent-amber);
+    }
+
+    .outcome-tag.outcome-certificate {
+      border-color: var(--accent-lavender-border);
+      background: var(--accent-lavender-muted);
+      color: var(--accent-lavender);
+    }
+
+    .outcome-tag.outcome-participant {
+      border-color: var(--accent-teal-border);
+      background: var(--accent-teal-muted);
+      color: var(--accent-teal);
+    }
+
+    /* LeetCode Difficulty Accents */
+    .lc-stat-card.diff-easy .lc-stat-value,
+    .lc-diff-easy { color: var(--accent-teal); }
+
+    .lc-stat-card.diff-medium .lc-stat-value,
+    .lc-diff-medium { color: var(--accent-amber); }
+
+    .lc-stat-card.diff-hard .lc-stat-value,
+    .lc-diff-hard { color: var(--accent-rose); }
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {

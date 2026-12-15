@@ -12295,6 +12295,43 @@ textarea:focus-visible,
           }
         }
 
+        /* 3D Ceiling Mount & Bending Cable */
+        .global-lamp-ceiling-mount {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 14px;
+          height: 4px;
+          border-radius: 0 0 4px 4px;
+          background: linear-gradient(90deg, #27272a, #52525b, #27272a);
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+          z-index: 2;
+        }
+
+        [data-theme="light"] .global-lamp-ceiling-mount {
+          background: linear-gradient(90deg, #9f9b90, #d6d3c9, #9f9b90);
+          box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+        }
+
+        .global-lamp-cable-svg {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          pointer-events: none;
+          overflow: visible;
+          z-index: 1;
+        }
+
+        .global-lamp-cable-path {
+          filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.55));
+        }
+
+        [data-theme="light"] .global-lamp-cable-path {
+          filter: drop-shadow(1px 2px 2px rgba(15, 23, 42, 0.18));
+        }
+
         /* Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
 

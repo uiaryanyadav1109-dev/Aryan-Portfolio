@@ -91,7 +91,7 @@ export default function GlobalLamp() {
 
     if (cablePathRef.current) {
       const endX = SVG_HALF_W + x;
-      const endY = Math.max(12, BASE_CABLE_HEIGHT + renderY);
+      const endY = Math.max(12, BASE_CABLE_HEIGHT + renderY + 4);
 
       // When lifted upward (y < 0), the cord goes slightly slack and bows naturally
       const slack = Math.max(0, -y);
@@ -413,7 +413,8 @@ export default function GlobalLamp() {
       } ${isDraggingLamp ? "is-dragging" : ""}`}
       aria-label={`Interactive lamp theme controller: ${theme} mode. Drag lamp in any direction, pull cord, or press Enter to toggle.`}
     >
-      {/* DYNAMIC BENDING CEILING CABLE */}
+      {/* DYNAMIC BENDING 3D CEILING CABLE */}
+      <div className="global-lamp-ceiling-mount" aria-hidden="true" />
       <svg
         className="global-lamp-cable-svg"
         width={SVG_HALF_W * 2}
@@ -421,12 +422,25 @@ export default function GlobalLamp() {
         viewBox={`0 0 ${SVG_HALF_W * 2} 300`}
         aria-hidden="true"
       >
+        <defs>
+          <linearGradient id="lamp-cord-3d-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1e1e22" />
+            <stop offset="45%" stopColor="#6e6e77" />
+            <stop offset="100%" stopColor="#26262a" />
+          </linearGradient>
+          <linearGradient id="lamp-cord-3d-light" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#78756c" />
+            <stop offset="45%" stopColor="#c9c5ba" />
+            <stop offset="100%" stopColor="#65625a" />
+          </linearGradient>
+        </defs>
         <path
           ref={cablePathRef}
           className="global-lamp-cable-path"
-          d={`M ${SVG_HALF_W} 0 Q ${SVG_HALF_W} ${BASE_CABLE_HEIGHT * 0.56} ${SVG_HALF_W} ${BASE_CABLE_HEIGHT}`}
+          d={`M ${SVG_HALF_W} 0 Q ${SVG_HALF_W} ${BASE_CABLE_HEIGHT * 0.56} ${SVG_HALF_W} ${BASE_CABLE_HEIGHT + 4}`}
           fill="none"
-          strokeWidth="2"
+          stroke={isLight ? "url(#lamp-cord-3d-light)" : "url(#lamp-cord-3d-dark)"}
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
       </svg>

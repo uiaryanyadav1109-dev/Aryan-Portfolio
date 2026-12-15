@@ -1566,7 +1566,7 @@ pre {
   border-color: var(--accent-lime-border);
 }
 
-/* 4. Canvas Visual (QR Nova) */
+/* 4. Canvas Visual */
 .visual-canvas-content {
   padding: 18px;
   display: flex;
@@ -7313,7 +7313,7 @@ body,
   grid-template-columns: 0.95fr 1.15fr;
 }
 
-/* Secondary Projects Strip (QR Nova & NLAMS) */
+/* Secondary Projects Strip (CampusFixIt & NLAMS) */
 .secondary-projects-block {
   margin-top: 44px;
   padding-top: 32px;
@@ -11419,138 +11419,26 @@ textarea:focus-visible,
   margin-bottom: 1rem;
 }
 
-/* Visual Frame */
-.journey-visual-frame {
-  margin-bottom: 1rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--bg-secondary);
-  overflow: hidden;
+.journey-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.65rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
 
-  .journey-details-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 0.65rem 0.9rem;
-    margin-bottom: 0.75rem;
-  }
+.journey-detail-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.12rem;
+}
 
-  .journey-visual-schematic-wrap {
-    padding: 0.65rem 0.75rem 0.35rem;
-    background: radial-gradient(circle at 75% 25%,
-        rgba(182, 243, 106, 0.08),
-        transparent 65%);
-  }
-
-  .journey-schematic-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .sch-box {
-    fill: rgba(255, 255, 255, 0.03);
-    stroke: var(--border-medium);
-    stroke-width: 1.2;
-  }
-
-  .sch-box-accent {
-    fill: rgba(182, 243, 106, 0.09);
-    stroke: var(--accent-lime-border);
-    stroke-width: 1.4;
-  }
-
-  .sch-line-accent {
-    stroke: var(--accent-lime);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 3;
-  }
-
-  .sch-wave {
-    fill: none;
-    stroke: var(--accent-lime);
-    stroke-width: 2;
-  }
-
-  .sch-dot {
-    fill: var(--bg-primary);
-    stroke: var(--accent-lime);
-    stroke-width: 2;
-  }
-
-  .sch-dot-bright {
-    fill: var(--accent-lime);
-  }
-
-  .sch-ring-bg {
-    fill: none;
-    stroke: var(--border-medium);
-    stroke-width: 4;
-  }
-
-  .sch-ring-fg {
-    fill: none;
-    stroke: var(--accent-lime);
-    stroke-width: 4;
-    stroke-linecap: round;
-    transform: rotate(-90deg);
-    transform-origin: 72px 55px;
-  }
-
-  .sch-poly {
-    fill: rgba(255, 255, 255, 0.04);
-    stroke: var(--text-secondary);
-    stroke-width: 1.4;
-  }
-
-  .sch-poly-accent {
-    fill: rgba(182, 243, 106, 0.14);
-    stroke: var(--accent-lime);
-    stroke-width: 1.6;
-  }
-
-  .sch-label {
-    fill: var(--text-primary);
-
-    .journey-detail-item dt {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.12rem;
-    }
-
-    .sch-label-accent {
-      fill: var(--accent-lime);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-
-      .journey-detail-item dd {
-        font-size: 0.83rem;
-        color: var(--text-primary);
-      }
-
-      .sch-sub {
-        fill: var(--text-secondary);
-        font-family: var(--font-mono);
-        font-size: 9px;
-      }
-
-      .journey-visual-caption {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        padding: 0.55rem 0.8rem;
-        border-top: 1px solid var(--border-subtle);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--text-muted);
-      }
+.journey-detail-item dd {
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
 
       .journey-status-chip {
         color: var(--accent-lime);
@@ -11824,30 +11712,10 @@ textarea:focus-visible,
         border-color: rgba(29, 78, 216, 0.25);
       }
 
-      [data-theme="light"] .journey-cat-badge.cat-hackathons {
-        color: #b45309;
-        border-color: rgba(180, 83, 9, 0.25);
-
-        [data-theme="light"] .journey-cat-badge.cat-projects {
-          color: #386B0B;
-          border-color: rgba(56, 107, 11, 0.28);
-        }
-
-        [data-theme="light"] .journey-cat-badge.cat-certifications,
-        [data-theme="light"] .journey-cat-badge.cat-achievements {
-          color: #6d28d9;
-          border-color: rgba(109, 40, 217, 0.25);
-        }
-
-        [data-theme="light"] .journey-cat-badge.cat-experience {
-          color: #3f6212;
-          border-color: rgba(63, 98, 18, 0.28);
-        }
-
-        [data-theme="light"] .journey-cat-badge.cat-opensource {
-          color: #0369a1;
-          border-color: rgba(3, 105, 161, 0.28);
-        }
+      [data-theme="light"] .journey-cat-badge.cat-projects {
+        color: #386B0B;
+        border-color: rgba(56, 107, 11, 0.28);
+      }
 
         /* Tablet & Mobile Vertical Timeline */
         @media (max-width: 960px) {

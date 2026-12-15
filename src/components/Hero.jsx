@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
@@ -21,6 +21,7 @@ function Hero({ introPhase = "done" }) {
       ? "/aryan-portfolio"
       : "";
   const portraitPath = `${basePrefix}/images/developer.png`;
+  const resumePath = `${basePrefix}/Aryan_Yadav_Resume.pdf`;
 
   const heroIntroClass =
     introPhase === "loading" || introPhase === "traveling"
@@ -92,7 +93,7 @@ function Hero({ introPhase = "done" }) {
 
           <p className="hero-sublead">
             Computer Science &amp; Technology undergraduate at JIS College of
-            Engineering. Smart India Hackathon Top 11 finalist building practical
+            Engineering. Smart India Hackathon shortlisted builder creating practical
             systems with Python, FastAPI, React, Next.js, and PostgreSQL.
           </p>
 
@@ -108,6 +109,17 @@ function Hero({ introPhase = "done" }) {
               <ArrowDown size={14} className="action-arrow-down" />
             </a>
 
+            <a
+              href={resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              aria-label="Open Resume PDF (opens in new tab)"
+            >
+              <FileText size={14} />
+              <span>Resume</span>
+            </a>
+
             <div className="hero-social-strip">
               <a
                 href="https://github.com/uiaryanyadav1109-dev"
@@ -121,7 +133,7 @@ function Hero({ introPhase = "done" }) {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/aryan-yadav-dev01/"
+                href="https://www.linkedin.com/in/aryan-yadav-7598363a1/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon-btn"

@@ -40,6 +40,10 @@
   ],
   "rewrites": [
     {
+      "source": "/Aryan_Yadav_Resume.pdf",
+      "destination": "/Aryan_Yadav_Resume.pdf"
+    },
+    {
       "source": "/certificates/(.*)",
       "destination": "/certificates/$1"
     },

@@ -1,16 +1,49 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Globe, Users } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { getValidatedPeople } from "../data/people";
+import { ArrowUpRight, Users } from "lucide-react";
+import {
+  collaborationStories,
+  getBuiltTogetherProjects,
+  getValidatedPeople,
+  getValidatedPrograms,
+} from "../data/people";
+import { projects } from "../data/projects";
+import PersonCard from "./PersonCard";
+import PersonDetailModal from "./PersonDetailModal";
 import SplitRevealText from "./SplitRevealText";
 
 export default function PeopleBehindBuilds() {
   const people = useMemo(() => getValidatedPeople(), []);
-  const [failedAvatars, setFailedAvatars] = useState({});
+  const programs = useMemo(() => getValidatedPrograms(), []);
+  const builtTogether = useMemo(() => getBuiltTogetherProjects(projects), []);
+
+  const availableCategories = useMemo(() => {
+    const cats = new Set();
+    people.forEach((p) => {
+      if (p.category) cats.add(p.category);
+    });
+    return Array.from(cats);
+  }, [people]);
+
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedPerson, setSelectedPerson] = useState(null);
   const cardRefs = useRef([]);
 
+  const filteredPeople = useMemo(() => {
+    if (activeCategory === "All") return people;
+    return people.filter((p) => p.category === activeCategory);
+  }, [activeCategory, people]);
+
   useEffect(() => {
-    if (!people.length || typeof window === "undefined") return undefined;
+    if (
+      activeCategory !== "All" &&
+      !availableCategories.includes(activeCategory)
+    ) {
+      setActiveCategory("All");
+    }
+  }, [activeCategory, availableCategories]);
+
+  useEffect(() => {
+    if (!filteredPeople.length || typeof window === "undefined") return undefined;
 
     const reduced =
       window.matchMedia &&
@@ -32,7 +65,7 @@ export default function PeopleBehindBuilds() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
     );
 
     cardRefs.current.forEach((el) => {
@@ -43,11 +76,9 @@ export default function PeopleBehindBuilds() {
     });
 
     return () => observer.disconnect();
-  }, [people]);
+  }, [filteredPeople]);
 
-  const handleImageError = (id) => {
-    setFailedAvatars((prev) => ({ ...prev, [id]: true }));
-  };
+  const showStats = people.length > 0 || programs.length > 0;
 
   return (
     <section
@@ -78,106 +109,74 @@ export default function PeopleBehindBuilds() {
           </p>
         </div>
 
-        {/* COLLABORATOR CARDS OR CLEAN EMPTY STATE */}
-        {people.length > 0 ? (
-          <div className="people-editorial-grid">
-            {people.map((person, idx) => {
-              const { github, linkedin, portfolio } = person.links;
-              const hasLinks = Boolean(github || linkedin || portfolio);
-              const showImage = Boolean(person.avatar && !failedAvatars[person.id]);
+        {/* DYNAMIC VERIFIED STATISTICS (ONLY NON-ZERO COUNTS) */}
+        {showStats && (
+          <div className="people-stats-strip" aria-label="Collaboration summary">
+            {people.length > 0 && (
+              <div className="people-stat-pill">
+                <strong>{people.length}</strong>
+                <span>Verified Collaborators</span>
+              </div>
+            )}
+            {programs.length > 0 && (
+              <div className="people-stat-pill">
+                <strong>{programs.length}</strong>
+                <span>Programs &amp; Internships</span>
+              </div>
+            )}
+            {builtTogether.length > 0 && (
+              <div className="people-stat-pill">
+                <strong>{builtTogether.length}</strong>
+                <span>Collaborative Projects</span>
+              </div>
+            )}
+            {collaborationStories.length > 0 && (
+              <div className="people-stat-pill">
+                <strong>{collaborationStories.length}</strong>
+                <span>Collaboration Stories</span>
+              </div>
+            )}
+          </div>
+        )}
 
+        {/* NON-EMPTY CATEGORY FILTERS (SHOWN WHEN >1 CATEGORY EXISTS) */}
+        {availableCategories.length > 1 && (
+          <div
+            className="journey-filters people-filters"
+            role="group"
+            aria-label="Filter collaborators by category"
+          >
+            {["All", ...availableCategories].map((cat) => {
+              const isSelected = activeCategory === cat;
               return (
-                <article
-                  key={person.id}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
-                  style={{ "--person-idx": idx }}
-                  className="person-card"
+                <button
+                  key={cat}
+                  type="button"
+                  className={`journey-filter-btn ${isSelected ? "is-active" : ""}`}
+                  onClick={() => setActiveCategory(cat)}
+                  aria-pressed={isSelected}
                 >
-                  <div className="person-card-top">
-                    <div className="person-identity">
-                      <div className="person-avatar-wrap" aria-hidden="true">
-                        {showImage ? (
-                          <img
-                            src={person.avatar}
-                            alt={person.name}
-                            loading="lazy"
-                            onError={() => handleImageError(person.id)}
-                            className="person-avatar-img"
-                          />
-                        ) : (
-                          <span className="person-avatar-initials">
-                            {person.initials}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="person-meta-text">
-                        <h3 className="person-name">{person.name}</h3>
-                        <p className="person-role">{person.role}</p>
-                      </div>
-                    </div>
-
-                    {person.category && (
-                      <span className="person-category-pill">
-                        {person.category}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="person-association">{person.association}</div>
-
-                  <p className="person-collaboration">{person.collaboration}</p>
-
-                  {hasLinks && (
-                    <div className="person-links-row">
-                      {github && (
-                        <a
-                          href={github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="person-social-link"
-                          aria-label={`${person.name} on GitHub (opens in new tab)`}
-                        >
-                          <FaGithub size={14} aria-hidden="true" />
-                          <span>GitHub</span>
-                          <ArrowUpRight size={12} aria-hidden="true" />
-                        </a>
-                      )}
-
-                      {linkedin && (
-                        <a
-                          href={linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="person-social-link"
-                          aria-label={`${person.name} on LinkedIn (opens in new tab)`}
-                        >
-                          <FaLinkedin size={14} aria-hidden="true" />
-                          <span>LinkedIn</span>
-                          <ArrowUpRight size={12} aria-hidden="true" />
-                        </a>
-                      )}
-
-                      {portfolio && (
-                        <a
-                          href={portfolio}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="person-social-link"
-                          aria-label={`${person.name} portfolio (opens in new tab)`}
-                        >
-                          <Globe size={14} aria-hidden="true" />
-                          <span>Portfolio</span>
-                          <ArrowUpRight size={12} aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </article>
+                  <span>{cat}</span>
+                </button>
               );
             })}
+          </div>
+        )}
+
+        {/* COLLABORATOR CARDS OR CLEAN EMPTY STATE */}
+        {filteredPeople.length > 0 ? (
+          <div className="people-editorial-grid">
+            {filteredPeople.map((person, idx) => (
+              <PersonCard
+                key={person.id}
+                person={person}
+                index={idx}
+                cardRef={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                onSelect={setSelectedPerson}
+              />
+            ))}
           </div>
         ) : (
           <div className="people-empty-state">
@@ -188,7 +187,67 @@ export default function PeopleBehindBuilds() {
             </p>
           </div>
         )}
+
+        {/* COMMUNITY & PROGRAM HIGHLIGHTS */}
+        {programs.length > 0 && (
+          <div className="people-programs-block">
+            <span className="people-subhead-label">
+              COMMUNITY &amp; PROGRAM HIGHLIGHTS
+            </span>
+            <div className="people-programs-grid">
+              {programs.map((prog) => (
+                <article key={prog.id} className="program-highlight-card">
+                  <div className="program-card-top">
+                    <h3 className="program-card-title">{prog.name}</h3>
+                    <span className="program-period-tag">{prog.period}</span>
+                  </div>
+                  <div className="program-relationship">{prog.relationship}</div>
+                  <p className="program-desc">{prog.description}</p>
+                  {prog.peopleNames.length > 0 && (
+                    <div className="program-people-line">
+                      <strong>People:</strong> {prog.peopleNames.join(" · ")}
+                    </div>
+                  )}
+                  {prog.link && (
+                    <a
+                      href={prog.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="person-social-link"
+                    >
+                      <span>Program Link</span>
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* BUILT TOGETHER — PROJECT CONNECTIONS (RENDERED WHEN VERIFIED) */}
+        {builtTogether.length > 0 && (
+          <div className="people-programs-block">
+            <span className="people-subhead-label">
+              BUILT TOGETHER — PROJECT CONNECTIONS
+            </span>
+            <div className="people-programs-grid">
+              {builtTogether.map((entry) => (
+                <article key={entry.project.id} className="program-highlight-card">
+                  <h3 className="program-card-title">{entry.project.title}</h3>
+                  <p className="program-desc">{entry.sharedWork}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* ACCESSIBLE PROFILE DETAIL MODAL */}
+      <PersonDetailModal
+        person={selectedPerson}
+        onClose={() => setSelectedPerson(null)}
+      />
     </section>
   );
 }

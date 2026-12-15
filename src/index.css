@@ -12679,6 +12679,203 @@ textarea:focus-visible,
           }
         }
 
+        .person-detail-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          min-height: 36px;
+          padding: 0.4rem 0.75rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-subtle);
+          background: var(--bg-secondary);
+          color: var(--text-secondary);
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          cursor: pointer;
+          transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .person-detail-btn:hover {
+          border-color: var(--accent-lime-border);
+          color: var(--accent-lime);
+        }
+
+        .person-detail-btn:focus-visible,
+        .person-modal-close:focus-visible {
+          outline: 2px solid var(--accent-lime);
+          outline-offset: 2px;
+        }
+
+        .people-stats-strip {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .people-stat-pill {
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.45rem;
+          padding: 0.45rem 0.85rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-subtle);
+          background: var(--bg-secondary);
+        }
+
+        .people-stat-pill strong {
+          font-family: var(--font-mono);
+          font-size: 0.95rem;
+          color: var(--accent-lime);
+        }
+
+        .people-stat-pill span {
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          color: var(--text-secondary);
+        }
+
+        .people-filters {
+          margin-bottom: 1.5rem;
+        }
+
+        .people-programs-block {
+          margin-top: 2rem;
+        }
+
+        .people-subhead-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 0.7rem;
+          letter-spacing: 0.1em;
+          color: var(--text-muted);
+          margin-bottom: 0.85rem;
+        }
+
+        .people-programs-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 1.15rem;
+        }
+
+        .program-highlight-card {
+          padding: 1.25rem 1.35rem;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-subtle);
+          background: rgba(18, 18, 18, 0.85);
+        }
+
+        .program-card-top {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          margin-bottom: 0.35rem;
+        }
+
+        .program-card-title {
+          font-family: var(--font-heading);
+          font-size: 1rem;
+          font-weight: 600;
+          color: var(--text-primary);
+        }
+
+        .program-period-tag {
+          font-family: var(--font-mono);
+          font-size: 0.7rem;
+          color: var(--text-muted);
+        }
+
+        .program-relationship {
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          color: var(--accent-lime);
+          margin-bottom: 0.55rem;
+        }
+
+        .program-desc {
+          font-size: 0.88rem;
+          line-height: 1.55;
+          color: var(--text-secondary);
+        }
+
+        .program-people-line {
+          margin-top: 0.65rem;
+          font-size: 0.8rem;
+          color: var(--text-secondary);
+        }
+
+        /* Profile Detail Modal */
+        .person-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.72);
+          backdrop-filter: blur(6px);
+          display: grid;
+          place-items: center;
+          padding: 1rem;
+          z-index: 1100;
+        }
+
+        .person-modal-dialog {
+          width: 100%;
+          max-width: 520px;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border-medium);
+          background: var(--bg-primary);
+          padding: 1.5rem;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .person-modal-header {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 1rem;
+          padding-bottom: 1rem;
+          border-bottom: 1px solid var(--border-subtle);
+          margin-bottom: 1rem;
+        }
+
+        .person-modal-close {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius-sm);
+          border: 1px solid var(--border-subtle);
+          background: var(--bg-surface);
+          color: var(--text-secondary);
+          cursor: pointer;
+        }
+
+        .person-modal-body {
+          display: flex;
+          flex-direction: column;
+          gap: 0.9rem;
+        }
+
+        .person-modal-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 0.66rem;
+          letter-spacing: 0.08em;
+          color: var(--text-muted);
+          margin-bottom: 0.2rem;
+        }
+
+        [data-theme="light"] .program-highlight-card {
+          background: rgba(255, 255, 255, 0.94);
+        }
+
+        [data-theme="light"] .people-stat-pill strong,
+        [data-theme="light"] .program-relationship,
+        [data-theme="light"] .person-detail-btn:hover {
+          color: #386B0B;
+        }
+
         /* Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
 

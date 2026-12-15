@@ -1,11 +1,53 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Globe, Users } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { peopleBehindBuilds } from "../data/people";
+import { getValidatedPeople } from "../data/people";
 import SplitRevealText from "./SplitRevealText";
 
 export default function PeopleBehindBuilds() {
-  const hasPeople =
-    Array.isArray(peopleBehindBuilds) && peopleBehindBuilds.length > 0;
+  const people = useMemo(() => getValidatedPeople(), []);
+  const [failedAvatars, setFailedAvatars] = useState({});
+  const cardRefs = useRef([]);
+
+  useEffect(() => {
+    if (!people.length || typeof window === "undefined") return undefined;
+
+    const reduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      cardRefs.current.forEach((el) => {
+        if (el) el.classList.add("is-visible");
+      });
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) {
+        el.classList.add("reveal-ready");
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [people]);
+
+  const handleImageError = (id) => {
+    setFailedAvatars((prev) => ({ ...prev, [id]: true }));
+  };
 
   return (
     <section
@@ -19,7 +61,9 @@ export default function PeopleBehindBuilds() {
           <div className="header-meta-tag">
             <span className="mono-num">CH.04</span>
             <span className="meta-divider">—</span>
-            <span className="meta-label">CHAPTER 04 · PEOPLE BEHIND THE BUILDS</span>
+            <span className="meta-label">
+              CHAPTER 04 · PEOPLE BEHIND THE BUILDS
+            </span>
           </div>
 
           <h2 id="people-heading" className="editorial-title">
@@ -35,35 +79,36 @@ export default function PeopleBehindBuilds() {
         </div>
 
         {/* COLLABORATOR CARDS OR CLEAN EMPTY STATE */}
-        {hasPeople ? (
+        {people.length > 0 ? (
           <div className="people-editorial-grid">
-            {peopleBehindBuilds.map((person) => {
-              const links = person.links || {};
-              const hasLinks = Boolean(
-                links.github || links.linkedin || links.website
-              );
+            {people.map((person, idx) => {
+              const { github, linkedin, portfolio } = person.links;
+              const hasLinks = Boolean(github || linkedin || portfolio);
+              const showImage = Boolean(person.avatar && !failedAvatars[person.id]);
 
               return (
-                <article key={person.id} className="person-card">
+                <article
+                  key={person.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  style={{ "--person-idx": idx }}
+                  className="person-card"
+                >
                   <div className="person-card-top">
                     <div className="person-identity">
                       <div className="person-avatar-wrap" aria-hidden="true">
-                        {person.avatar ? (
+                        {showImage ? (
                           <img
                             src={person.avatar}
                             alt={person.name}
                             loading="lazy"
+                            onError={() => handleImageError(person.id)}
                             className="person-avatar-img"
                           />
                         ) : (
                           <span className="person-avatar-initials">
-                            {person.initials ||
-                              person.name
-                                .split(" ")
-                                .map((n) => n[0])
-                                .join("")
-                                .slice(0, 2)
-                                .toUpperCase()}
+                            {person.initials}
                           </span>
                         )}
                       </div>
@@ -87,9 +132,9 @@ export default function PeopleBehindBuilds() {
 
                   {hasLinks && (
                     <div className="person-links-row">
-                      {links.github && (
+                      {github && (
                         <a
-                          href={links.github}
+                          href={github}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="person-social-link"
@@ -101,9 +146,9 @@ export default function PeopleBehindBuilds() {
                         </a>
                       )}
 
-                      {links.linkedin && (
+                      {linkedin && (
                         <a
-                          href={links.linkedin}
+                          href={linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="person-social-link"
@@ -115,16 +160,16 @@ export default function PeopleBehindBuilds() {
                         </a>
                       )}
 
-                      {links.website && (
+                      {portfolio && (
                         <a
-                          href={links.website}
+                          href={portfolio}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="person-social-link"
-                          aria-label={`${person.name} website (opens in new tab)`}
+                          aria-label={`${person.name} portfolio (opens in new tab)`}
                         >
                           <Globe size={14} aria-hidden="true" />
-                          <span>Website</span>
+                          <span>Portfolio</span>
                           <ArrowUpRight size={12} aria-hidden="true" />
                         </a>
                       )}

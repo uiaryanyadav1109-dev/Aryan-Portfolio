@@ -12497,9 +12497,21 @@ textarea:focus-visible,
           border: 1px solid var(--border-subtle);
           background: rgba(20, 20, 20, 0.88);
           transition:
+            opacity 420ms var(--ease-out-expo),
             border-color var(--transition-smooth),
-            transform var(--transition-smooth),
+            transform 420ms var(--ease-out-expo),
             box-shadow var(--transition-smooth);
+          transition-delay: calc(var(--person-idx, 0) * 60ms);
+        }
+
+        .person-card.reveal-ready {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+
+        .person-card.reveal-ready.is-visible {
+          opacity: 1;
+          transform: translateY(0);
         }
 
         .person-card:hover {
@@ -12520,6 +12532,11 @@ textarea:focus-visible,
           display: flex;
           align-items: center;
           gap: 0.85rem;
+          min-width: 0;
+        }
+
+        .person-meta-text {
+          min-width: 0;
         }
 
         .person-avatar-wrap {
@@ -12554,12 +12571,14 @@ textarea:focus-visible,
           font-weight: 600;
           color: var(--text-primary);
           line-height: 1.25;
+          overflow-wrap: anywhere;
         }
 
         .person-role {
           font-size: 0.82rem;
           color: var(--text-secondary);
           margin-top: 0.15rem;
+          overflow-wrap: anywhere;
         }
 
         .person-category-pill {
@@ -12597,6 +12616,7 @@ textarea:focus-visible,
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
+          min-height: 36px;
           padding: 0.4rem 0.75rem;
           border-radius: var(--radius-sm);
           border: 1px solid var(--border-medium);

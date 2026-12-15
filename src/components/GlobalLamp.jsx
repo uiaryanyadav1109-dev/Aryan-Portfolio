@@ -457,55 +457,18 @@ export default function GlobalLamp() {
             className="global-lamp-shade-group"
             style={{ transformOrigin: "top center" }}
           >
-            {/* Architectural Pendant Shade & Recessed LED */}
-            <div className="global-lamp-collar" />
+            {/* Minimal Geometric Lampshade */}
             <svg
               className="global-lamp-arch-shade"
-              width="76"
-              height="44"
-              viewBox="0 0 76 44"
+              width="48"
+              height="28"
+              viewBox="0 0 48 28"
               fill="none"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient id="lamp-shade-dark" x1="0" y1="0" x2="76" y2="44" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#2B2B2E" />
-                  <stop offset="45%" stopColor="#1B1B1D" />
-                  <stop offset="100%" stopColor="#0E0E10" />
-                </linearGradient>
-                <linearGradient id="lamp-shade-light" x1="0" y1="0" x2="76" y2="44" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#FFFFFF" />
-                  <stop offset="50%" stopColor="#F1EFE8" />
-                  <stop offset="100%" stopColor="#DFDCD2" />
-                </linearGradient>
-              </defs>
-              {/* Inner cavity */}
-              <ellipse
-                cx="38"
-                cy="37"
-                rx="32"
-                ry="5"
-                className="lamp-shade-cavity"
-              />
-              {/* Outer dome */}
               <path
-                d="M27 5 C27 2.5, 49 2.5, 49 5 L71 34 C72.5 36.2, 70 38, 66 38 L10 38 C6 38, 3.5 36.2, 5 34 Z"
-                fill={isLight ? "url(#lamp-shade-light)" : "url(#lamp-shade-dark)"}
+                d="M17 3 C17 1.5, 31 1.5, 31 3 L44 23 C45 24.8, 43.5 26, 41 26 L7 26 C4.5 26, 3 24.8, 4 23 Z"
                 className="lamp-shade-shell"
-              />
-              {/* Subtle top rim highlight */}
-              <path
-                d="M28 6 L48 6"
-                stroke={isLight ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.16)"}
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              {/* Bottom metallic rim */}
-              <path
-                d="M7 36.5 Q38 40 69 36.5"
-                stroke={isLight ? "rgba(20,20,20,0.12)" : "rgba(182,243,106,0.22)"}
-                strokeWidth="1"
-                fill="none"
               />
             </svg>
             <div className="global-lamp-bulb" />

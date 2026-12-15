@@ -227,12 +227,12 @@ export const projects = [
     title: "NLAMS AI Engine",
     subtitle: "Cadastral GIS & Land Deed Verification Engine",
     category: "AI & GIS",
-    status: "SIH Top 11 Finalist",
+    status: "SIH Shortlisted (11th)",
     featured: false,
     featuredRank: 5,
     visualType: "gis",
     tagline:
-      "Smart India Hackathon Top 11 finalist engine pairing Shapely polygon auditing with Gemini deed parsing.",
+      "Smart India Hackathon shortlisted engine (11th of 110+ teams) pairing Shapely polygon auditing with Gemini deed parsing.",
     problem:
       "Public land acquisition reviews face long delays due to conflicting deed descriptions, irregular plot boundaries, and multilingual legal documents.",
     whoExperiencesIt:

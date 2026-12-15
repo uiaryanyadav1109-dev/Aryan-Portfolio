@@ -227,16 +227,16 @@ function AppContent() {
             <>
               <Hero introPhase={introPhase} />
               <About />
+              <Toolkit />
+              <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
+              <Experience />
               <JourneyTimeline
                 onOpenProject={(id) => navigateTo(`/projects/${id}`)}
                 onNavigate={navigateTo}
               />
-              <Experience />
-              <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
-              <Toolkit />
+              <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <GitHubActivity />
               <LeetCodeActivity />
-              <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <Contact />
             </>
           )}

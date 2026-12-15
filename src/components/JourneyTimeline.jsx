@@ -139,7 +139,7 @@ export default function JourneyTimeline({ onOpenProject }) {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">03</span>
+            <span className="mono-num">06</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">JOURNEY</span>
           </div>

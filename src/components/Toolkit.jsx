@@ -8,7 +8,7 @@ function Toolkit() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">04</span>
+            <span className="mono-num">03</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">TECHNICAL EXPERTISE</span>
           </div>
@@ -18,8 +18,8 @@ function Toolkit() {
           </h2>
 
           <p className="editorial-lead">
-            Languages, frameworks, and systems tooling used across my projects,
-            hackathons, and engineering notes.
+            Languages, frameworks, and systems tooling used across my projects
+            and hackathons.
           </p>
         </div>
 

@@ -244,7 +244,7 @@ function MilestoneSchematic({ variant }) {
         <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
           <rect x="18" y="22" width="132" height="64" rx="6" className="sch-box" />
           <text x="84" y="50" textAnchor="middle" className="sch-label">DEVNEST</text>
-          <text x="84" y="68" textAnchor="middle" className="sch-sub">Remote Internship</text>
+          <text x="84" y="68" textAnchor="middle" className="sch-sub">Full Stack Dev Intern</text>
           <line x1="150" y1="54" x2="176" y2="54" className="sch-line-accent" />
           <rect x="176" y="22" width="126" height="64" rx="6" className="sch-box-accent" />
           <text x="239" y="50" textAnchor="middle" className="sch-label-accent">SCHEDULED</text>
@@ -650,18 +650,20 @@ export default function JourneyTimeline({ onOpenProject, onNavigate }) {
 
                     <p className="journey-card-desc">{item.shortDescription}</p>
 
-                    <div className="journey-tech-row">
-                      {item.technologies.slice(0, isExpanded ? undefined : 4).map((t) => (
-                        <span key={t} className="tech-tag">
-                          {t}
-                        </span>
-                      ))}
-                      {!isExpanded && item.technologies.length > 4 && (
-                        <span className="journey-more-tech">
-                          +{item.technologies.length - 4} more
-                        </span>
-                      )}
-                    </div>
+                    {Array.isArray(item.technologies) && item.technologies.length > 0 && (
+                      <div className="journey-tech-row">
+                        {item.technologies.slice(0, isExpanded ? undefined : 4).map((t) => (
+                          <span key={t} className="tech-tag">
+                            {t}
+                          </span>
+                        ))}
+                        {!isExpanded && item.technologies.length > 4 && (
+                          <span className="journey-more-tech">
+                            +{item.technologies.length - 4} more
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Expand / Collapse Trigger */}
                     <div className="journey-card-footer">

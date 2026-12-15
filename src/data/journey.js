@@ -692,8 +692,8 @@ export const journeyMilestones = [
   {
     id: "exp-devnest-offer",
     date: "16 December 2026 (Scheduled)",
-    title: "Devnest — Remote Internship",
-    subtitle: "Devnest · Remote Internship",
+    title: "Devnest — Full Stack Development Intern",
+    subtitle: "Devnest · Remote Internship · Role: Full Stack Development Intern",
     category: "experience",
     categories: ["experience", "achievements"],
     categoryLabel: "Experience",
@@ -701,14 +701,14 @@ export const journeyMilestones = [
     status: "Joining Scheduled",
     deploymentState: "scheduled",
     shortDescription:
-      "Selected for a remote internship opportunity with Devnest.",
+      "Selected for a remote Full Stack Development Internship at Devnest.",
     detailedDescription:
-      "Selected for a remote internship opportunity with Devnest. Offer letter received on 12 December 2026; joining is scheduled for 16 December 2026.",
-    technologies: ["Remote Internship", "Joining 16 Dec 2026"],
+      "Selected for a remote Full Stack Development Internship at Devnest. Offer letter received on 12 December 2026; joining is scheduled for 16 December 2026. Responsibilities and project details will be added once confirmed.",
+    technologies: [],
     achievement: {
       badge: "Joining Scheduled",
       detail:
-        "Organization: Devnest · Offer Letter Received: 12 December 2026 · Scheduled Joining Date: 16 December 2026",
+        "Organization: Devnest · Role: Full Stack Development Intern · Offer Letter Received: 12 December 2026 · Joining Date: 16 December 2026",
     },
     visual: {
       type: "schematic",

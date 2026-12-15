@@ -8,205 +8,153 @@ export const JOURNEY_CATEGORIES = [
 
 export const journeyMilestones = [
   {
-    id: "edu-btech-jis",
-    date: "2025 — Present",
-    title: "B.Tech in Computer Science & Technology",
-    subtitle: "JIS College of Engineering, Kalyani (MAKAUT)",
+    id: "edu-class10-start",
+    date: "May 2022",
+    title: "Started Class 10",
+    subtitle: "Kendriya Vidyalaya Bandel, Railway Colony",
     category: "education",
     categoryLabel: "Education",
-    status: "Current CGPA: 8.1 / 10",
-    shortDescription:
-      "Pursuing undergraduate studies in Computer Science & Technology with a focus on computer systems, algorithms, AI/ML fundamentals, and full-stack software engineering.",
+    milestoneIcon: "school-start",
+    status: "Completed",
+    deploymentState: "completed",
+    shortDescription: "Began secondary school education.",
     detailedDescription:
-      "Started my formal Computer Science & Technology degree at JIS College of Engineering, Kalyani (West Bengal, India). Alongside core coursework in data structures, algorithms, and systems, I focus heavily on applied learning—shipping full-stack web apps, building Python telemetry tools, and competing in national and campus hackathons.",
+      "Began Class 10 secondary school education at Kendriya Vidyalaya Bandel, Railway Colony, building foundational analytical and academic habits.",
+    technologies: ["Secondary Education", "Mathematics", "Science"],
+    achievement: {
+      badge: "Secondary School · Completed",
+      detail: "Institution: Kendriya Vidyalaya Bandel, Railway Colony · Started May 2022",
+    },
+    visual: {
+      type: "schematic",
+      variant: "edu-secondary",
+      caption: "May 2022 · Secondary Education Foundation",
+    },
+    links: [],
+  },
+  {
+    id: "edu-class10-complete",
+    date: "May 2023",
+    title: "Completed Class 10",
+    subtitle: "Kendriya Vidyalaya Bandel, Railway Colony",
+    category: "education",
+    categoryLabel: "Education",
+    milestoneIcon: "school-complete",
+    status: "Completed",
+    deploymentState: "completed",
+    shortDescription: "Successfully completed secondary education.",
+    detailedDescription:
+      "Successfully completed secondary education (Class 10) at Kendriya Vidyalaya Bandel, Railway Colony in May 2023.",
+    technologies: ["Secondary Education", "Core Academics"],
+    achievement: {
+      badge: "Milestone Completed",
+      detail: "Completed Class 10 at Kendriya Vidyalaya Bandel, Railway Colony · May 2023",
+    },
+    visual: {
+      type: "schematic",
+      variant: "edu-secondary-done",
+      caption: "May 2023 · Secondary Education Completed",
+    },
+    links: [],
+  },
+  {
+    id: "edu-class12-start",
+    date: "April 2024",
+    title: "Started Class 12",
+    subtitle: "PM SHRI Kendriya Vidyalaya Kanchrapara No. 2",
+    category: "education",
+    categoryLabel: "Education",
+    milestoneIcon: "higher-sec-start",
+    status: "Completed",
+    deploymentState: "completed",
+    shortDescription:
+      "Began higher secondary education after changing schools.",
+    detailedDescription:
+      "Transitioned to PM SHRI Kendriya Vidyalaya Kanchrapara No. 2 in April 2024 to begin Class 12 higher secondary education.",
+    technologies: ["Higher Secondary", "Science & Computing"],
+    achievement: {
+      badge: "Higher Secondary · Completed",
+      detail:
+        "Institution: PM SHRI Kendriya Vidyalaya Kanchrapara No. 2 · Started April 2024",
+    },
+    visual: {
+      type: "schematic",
+      variant: "edu-higher-sec",
+      caption: "April 2024 · Higher Secondary Transition",
+    },
+    links: [],
+  },
+  {
+    id: "edu-class12-complete",
+    date: "May 2025",
+    title: "Completed Class 12",
+    subtitle: "PM SHRI Kendriya Vidyalaya Kanchrapara No. 2",
+    category: "education",
+    categoryLabel: "Education",
+    milestoneIcon: "higher-sec-complete",
+    status: "Completed",
+    deploymentState: "completed",
+    shortDescription: "Successfully completed higher secondary education.",
+    detailedDescription:
+      "Successfully completed higher secondary education (Class 12) at PM SHRI Kendriya Vidyalaya Kanchrapara No. 2 in May 2025, preparing for undergraduate engineering studies.",
+    technologies: ["Higher Secondary", "Pre-Engineering Foundation"],
+    achievement: {
+      badge: "Milestone Completed",
+      detail:
+        "Completed Class 12 at PM SHRI Kendriya Vidyalaya Kanchrapara No. 2 · May 2025",
+    },
+    visual: {
+      type: "schematic",
+      variant: "edu-higher-sec-done",
+      caption: "May 2025 · Higher Secondary Completed",
+    },
+    links: [],
+  },
+  {
+    id: "edu-btech-jis",
+    date: "September 2025 — Present",
+    title: "Started B.Tech in Computer Science & Technology",
+    subtitle: "JIS College of Engineering · Kalyani, West Bengal, India",
+    category: "education",
+    categoryLabel: "Education",
+    milestoneIcon: "university",
+    status: "Current · Ongoing",
+    deploymentState: "live",
+    shortDescription:
+      "Began undergraduate studies in Computer Science & Technology, focusing on software development, emerging technologies, AI and machine learning.",
+    detailedDescription:
+      "Began undergraduate B.Tech studies in Computer Science & Technology at JIS College of Engineering (Kalyani, West Bengal, India) in September 2025. Focusing on software development, emerging technologies, AI, and machine learning while shipping practical full-stack tools and competing in hackathons.",
     technologies: [
-      "C / Python",
+      "Software Development",
+      "AI & Machine Learning",
+      "Emerging Technologies",
       "Data Structures & Algorithms",
-      "AI & ML Fundamentals",
       "Full-Stack Web",
-      "Systems Architecture",
     ],
     achievement: {
-      badge: "Academic Track",
-      detail: "Current CGPA: 8.1/10 · Location: West Bengal, India",
+      badge: "Current Academic Journey",
+      detail:
+        "JIS College of Engineering · Kalyani, West Bengal, India · Started September 2025",
     },
     visual: {
       type: "schematic",
       variant: "education",
-      caption: "Academic Foundation · 2025–Present",
+      caption: "Sep 2025 — Present · Current Undergraduate Track",
     },
     links: [
       { label: "About Section", href: "#about", type: "internal-section" },
     ],
   },
   {
-    id: "proj-greenops",
-    date: "2026",
-    title: "GreenOps — Host Telemetry & Monitoring",
-    subtitle: "Infrastructure & Resource Monitoring Agent",
-    category: "projects",
-    categoryLabel: "Projects",
-    status: "Active Prototype",
-    shortDescription:
-      "Lightweight Python host telemetry daemon sampling per-core CPU, memory allocation, and idle intervals with a FastAPI service and React dashboard.",
-    detailedDescription:
-      "Engineered to surface silent over-provisioning and idle compute waste in self-hosted servers and containerized nodes. Built a low-overhead psutil collector daemon, Prometheus-compatible metric export formatting, typed FastAPI endpoints, and a React telemetry dashboard.",
-    technologies: [
-      "Python",
-      "psutil",
-      "FastAPI",
-      "Pydantic",
-      "Pandas",
-      "NumPy",
-      "PostgreSQL",
-    ],
-    achievement: {
-      badge: "Active Prototype",
-      detail:
-        "Verified polling stability across Ubuntu & Windows environments and Dockerized container startup.",
-    },
-    visual: {
-      type: "schematic",
-      variant: "telemetry",
-      caption: "Host OS → psutil → Prometheus → FastAPI → React",
-    },
-    links: [
-      { label: "Case Study", projectId: "greenops", type: "case-study" },
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/uiaryanyadav1109-dev/GreenOps",
-        type: "external",
-      },
-    ],
-  },
-  {
-    id: "proj-focusflow",
-    date: "2026",
-    title: "FocusFlow — Web App & Chrome Extension",
-    subtitle: "Productivity Workspace & Deep-Work Tracker",
-    category: "projects",
-    categoryLabel: "Projects",
-    status: "Live Deployment",
-    shortDescription:
-      "Installable, offline-oriented React productivity web application paired with a companion Chrome extension for uninterrupted focus sessions.",
-    detailedDescription:
-      "Built to reduce context switching during study blocks and coding sprints. Combines task queues, focus timers, progress analytics, and achievement tracking in an offline-oriented React web app synchronized with Browser Extension APIs.",
-    technologies: ["React", "JavaScript", "Browser Extension APIs"],
-    achievement: {
-      badge: "Live Deployment",
-      detail: "Deployed on Vercel with companion Chrome extension continuity.",
-    },
-    visual: {
-      type: "schematic",
-      variant: "focusflow",
-      caption: "Web App + Browser Extension Continuity",
-    },
-    links: [
-      { label: "Case Study", projectId: "focusflow", type: "case-study" },
-      {
-        label: "Live App",
-        href: "https://focusflow-focusly.vercel.app/",
-        type: "external",
-      },
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/uiaryanyadav1109-dev/FocusFlow",
-        type: "external",
-      },
-    ],
-  },
-  {
-    id: "proj-campusfixit",
-    date: "2026",
-    title: "CampusFixIt — Maintenance & Issue Tracking",
-    subtitle: "Full-Stack Campus Facility Workflow Platform",
-    category: "projects",
-    categoryLabel: "Projects",
-    status: "In Development",
-    shortDescription:
-      "Platform for students and campus staff to report maintenance issues, track ticket lifecycles, and manage repairs through role-based dashboards.",
-    detailedDescription:
-      "Designed to replace informal maintenance logs with structured, transparent issue tracking. Features completed role-based authentication, geospatial proximity checks via Leaflet GIS to prevent duplicate reports, and Recharts analytics views.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Recharts",
-      "PostgreSQL",
-      "Prisma",
-    ],
-    achievement: {
-      badge: "In Development",
-      detail:
-        "Authentication completed; ticket lifecycle and role-based triage workflows validated locally.",
-    },
-    visual: {
-      type: "schematic",
-      variant: "civic",
-      caption: "Role-Based Auth · Ticket Lifecycle · GIS Pinning",
-    },
-    links: [
-      { label: "Case Study", projectId: "campusfixit", type: "case-study" },
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/uiaryanyadav1109-dev/CampusFixIt",
-        type: "external",
-      },
-    ],
-  },
-  {
-    id: "hack-sih-nlams",
-    date: "2026",
-    title: "Smart India Hackathon & NLAMS AI Engine",
-    subtitle: "Ministry of Education & AICTE · National Finalist Track",
-    category: "hackathons",
-    categories: ["hackathons", "projects"],
-    categoryLabel: "Hackathons · Projects",
-    status: "Shortlisted · 11th of 110+ Teams",
-    shortDescription:
-      "Shortlisted 11th among 110+ competing teams with a score of 92/100 for building NLAMS AI Engine—a cadastral GIS & multilingual land deed verification system.",
-    detailedDescription:
-      "Engineered the web client and FastAPI backend services for the National Land Acquisition Management System (NLAMS). Paired Shapely computational geometry for polygon overlap detection with Google Gemini multilingual deed parsing and automated ReportLab audit PDF generation.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "Shapely GIS",
-      "Gemini API",
-      "ReportLab",
-      "React",
-    ],
-    achievement: {
-      badge: "Shortlisted",
-      detail: "Ranked 11th among 110+ teams · Evaluation Score: 92/100",
-    },
-    visual: {
-      type: "schematic",
-      variant: "gis",
-      caption: "SIH Top 11 · Shapely Polygon Audit + Gemini Parsing",
-    },
-    links: [
-      { label: "NLAMS Case Study", projectId: "nlams", type: "case-study" },
-      {
-        label: "Live Prototype",
-        href: "https://niladri21.github.io/NLAMS-1/",
-        type: "external",
-      },
-      {
-        label: "GitHub Repository",
-        href: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
-        type: "external",
-      },
-    ],
-  },
-  {
     id: "hack-national-sprints",
     date: "2026",
     title: "National & Campus Hackathon Sprints",
-    subtitle: "MSME 6.0 · JISTECH 2026 · HackNex 2.0 · HEXAFALLS 2.0 · Webwiz · SFIC East · CRAZY BUILDS",
+    subtitle:
+      "MSME 6.0 · JISTECH 2026 · HackNex 2.0 · HEXAFALLS 2.0 · Webwiz · SFIC East · CRAZY BUILDS",
     category: "hackathons",
     categoryLabel: "Hackathons",
     status: "7 Hackathons · Participant",
+    deploymentState: "neutral",
     shortDescription:
       "Built rapid full-stack, AI backend, and embedded prototypes across 36-hour and 48-hour regional and national innovation sprints.",
     detailedDescription:
@@ -275,6 +223,7 @@ export const journeyMilestones = [
     category: "certifications",
     categoryLabel: "Certifications",
     status: "3 Verified Tracks",
+    deploymentState: "neutral",
     shortDescription:
       "Completed foundational cloud and AI compute tracks covering Google Gen AI SDK, AWS Data Analytics & AI Foundations, and the Google TPU Learning Track.",
     detailedDescription:
@@ -317,61 +266,130 @@ export const journeyMilestones = [
     ],
   },
   {
-    id: "proj-medicalai-hackinverse",
-    date: "Oct 2026",
-    title: "MedicalAI & HackInverse 1.0 Showcase",
-    subtitle: "Applied Healthcare AI · JIS University Showcase",
+    id: "proj-nlams",
+    date: "Started 26 Sep 2026",
+    title: "NLAMS AI Engine",
+    subtitle: "AI-Powered Land Acquisition & GIS Verification Platform",
     category: "projects",
     categories: ["projects", "hackathons"],
-    categoryLabel: "Projects · Hackathons",
-    status: "Live Deployment · Technical Showcase",
+    categoryLabel: "Projects · SIH Track",
+    projectIcon: "gis",
+    status: "Public Prototype · SIH Top 11",
+    deploymentState: "live",
     shortDescription:
-      "Built and live-demonstrated MedicalAI at HackInverse 1.0—combining Google Gemini 1.5 Flash preliminary symptom inquiry with Firebase patient/doctor portals.",
+      "Started contributing to an AI-powered land acquisition and GIS verification platform.",
     detailedDescription:
-      "Developed a non-diagnostic clinical inquiry support platform with strict safety pre-prompt guardrails, multilingual symptom reasoning, and role-separated Firebase authentication. Showcased and live-tested at HackInverse 1.0 (JIS University) in October 2026, alongside receiving participation recognition at AKI HACKS × Hacktoberfest '26.",
+      "Built the web client and FastAPI backend services integrating Shapely polygon overlap checks with Google Gemini multilingual deed parsing and automated ReportLab audit PDF generation. Shortlisted 11th among 110+ teams in the Smart India Hackathon (Score: 92/100).",
     technologies: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "Firebase",
+      "Python",
+      "FastAPI",
       "Gemini API",
+      "Shapely GIS",
+      "ReportLab",
+      "React",
     ],
     achievement: {
-      badge: "Live + Showcase",
-      detail:
-        "Showcased at HackInverse 1.0 (Oct 2026) · Also participated in AKI HACKS × Hacktoberfest '26 (Oct 2026).",
+      badge: "SIH Shortlisted · 11th / 110+ Teams",
+      detail: "Smart India Hackathon evaluation score: 92/100 · Public demo hosted on GitHub Pages.",
     },
-    subItems: [
+    visual: {
+      type: "schematic",
+      variant: "gis",
+      caption: "26 Sep 2026 Start · Shapely Polygon Audit + Gemini Parsing",
+    },
+    links: [
+      { label: "Case Study", projectId: "nlams", type: "case-study" },
       {
-        title: "MedicalAI Live Deployment",
-        meta: "Render · Multi-turn preliminary symptom inquiry with non-diagnostic guardrails",
+        label: "Live Demo",
+        href: "https://niladri21.github.io/NLAMS-1/",
+        type: "external",
       },
       {
-        title: "HackInverse 1.0 (JIS University)",
-        meta: "Oct 2026 · Participant & Technical Showcase",
-      },
-      {
-        title: "AKI HACKS × Hacktoberfest '26",
-        meta: "Oct 2026 · Participation Recognition for collaborative open-source contributions",
+        label: "GitHub",
+        href: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
+        type: "external",
       },
     ],
+  },
+  {
+    id: "proj-medicalai",
+    date: "Started 11 Oct 2026",
+    title: "MedicalAI",
+    subtitle: "AI-Assisted Clinical Inquiry & Preliminary Triage",
+    category: "projects",
+    categoryLabel: "Projects",
+    projectIcon: "clinical",
+    status: "Live Deployment",
+    deploymentState: "live",
+    shortDescription:
+      "Started developing an AI-assisted clinical inquiry and preliminary triage platform.",
+    detailedDescription:
+      "Combines multi-turn Google Gemini conversational symptom inquiry with Firebase authentication, dual patient/doctor portals, and strict non-diagnostic safety guardrails. Deployed publicly on Render and showcased at HackInverse 1.0.",
+    technologies: ["React", "Vite", "Node.js", "Firebase", "Gemini API"],
+    achievement: {
+      badge: "Live on Render",
+      detail:
+        "Public deployment live at medicalai-1.onrender.com · Showcased at HackInverse 1.0 (Oct 2026).",
+    },
     visual: {
       type: "schematic",
       variant: "clinical",
-      caption: "React Dual Portals · Firebase Auth · Gemini 1.5 Flash",
+      caption: "11 Oct 2026 Start · React Dual Portals + Firebase + Gemini",
     },
     links: [
       { label: "Case Study", projectId: "medicalai", type: "case-study" },
       {
-        label: "Live App",
+        label: "Live Demo",
         href: "https://medicalai-1.onrender.com/",
         type: "external",
       },
       {
-        label: "GitHub Repository",
+        label: "GitHub",
         href: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
         type: "external",
+      },
+    ],
+  },
+  {
+    id: "hack-oct-events",
+    date: "Oct 2026",
+    title: "HackInverse 1.0 & AKI HACKS × Hacktoberfest '26",
+    subtitle: "JIS University Showcase · Open-Source Hackathon",
+    category: "hackathons",
+    categoryLabel: "Hackathons",
+    status: "Participant · Showcase",
+    deploymentState: "neutral",
+    shortDescription:
+      "Showcased MedicalAI at HackInverse 1.0 (JIS University) and received participation recognition at AKI HACKS × Hacktoberfest '26.",
+    detailedDescription:
+      "Live-tested preliminary symptom inquiry workflows and safety guardrails at HackInverse 1.0 in October 2026, and contributed collaborative software features during AKI HACKS × Hacktoberfest '26.",
+    technologies: ["React", "Firebase", "Gemini API", "Open Source", "Git"],
+    achievement: {
+      badge: "Oct 2026 Events",
+      detail:
+        "Technical Showcase at HackInverse 1.0 & Participation Recognition at AKI HACKS × Hacktoberfest '26.",
+    },
+    subItems: [
+      {
+        title: "HackInverse 1.0 (JIS University)",
+        meta: "Oct 2026 · Technical Showcase · MedicalAI",
+        href: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
+      },
+      {
+        title: "AKI HACKS × Hacktoberfest '26",
+        meta: "Oct 2026 · Participation Recognition · Open-Source Contributions",
+      },
+    ],
+    visual: {
+      type: "schematic",
+      variant: "sprints",
+      caption: "Oct 2026 · Live Technical Showcase & Open Source",
+    },
+    links: [
+      {
+        label: "All Achievements",
+        href: "/achievements",
+        type: "internal-route",
       },
     ],
   },
@@ -383,6 +401,7 @@ export const journeyMilestones = [
     category: "certifications",
     categoryLabel: "Certifications",
     status: "3 Verified Credentials",
+    deploymentState: "neutral",
     shortDescription:
       "Completed Generative AI Basic to Advance (12 Oct), HackerRank Python (Basic) (14 Oct), and the 3-month RAG Masters program (21 Oct).",
     detailedDescription:
@@ -439,6 +458,48 @@ export const journeyMilestones = [
     ],
   },
   {
+    id: "proj-greenops",
+    date: "Started 1 Nov 2026",
+    title: "GreenOps",
+    subtitle: "Infrastructure Monitoring & Telemetry Collection System",
+    category: "projects",
+    categoryLabel: "Projects",
+    projectIcon: "telemetry",
+    status: "In Development · Active Prototype",
+    deploymentState: "in-development",
+    shortDescription:
+      "Started developing an infrastructure monitoring and telemetry collection system.",
+    detailedDescription:
+      "Engineered a lightweight Python host telemetry daemon using psutil to sample per-core CPU frequencies, memory allocation, and idle intervals, exporting structured metrics through Pydantic/FastAPI endpoints and PostgreSQL storage.",
+    technologies: [
+      "Python",
+      "psutil",
+      "Pydantic",
+      "Pandas",
+      "NumPy",
+      "FastAPI",
+      "PostgreSQL",
+    ],
+    achievement: {
+      badge: "Active Prototype (No Public Deployment)",
+      detail:
+        "Source code available on GitHub; currently developed and tested locally and in Docker containers.",
+    },
+    visual: {
+      type: "schematic",
+      variant: "telemetry",
+      caption: "1 Nov 2026 Start · Host OS → psutil → FastAPI",
+    },
+    links: [
+      { label: "Case Study", projectId: "greenops", type: "case-study" },
+      {
+        label: "GitHub",
+        href: "https://github.com/uiaryanyadav1109-dev/GreenOps",
+        type: "external",
+      },
+    ],
+  },
+  {
     id: "cert-google-iict-nov",
     date: "18 – 24 Nov 2026",
     title: "Google AI & Prompting Specializations",
@@ -446,6 +507,7 @@ export const journeyMilestones = [
     category: "certifications",
     categoryLabel: "Certifications",
     status: "3 Verified Credentials",
+    deploymentState: "neutral",
     shortDescription:
       "Completed Google AI Essentials (5 courses), Google Prompting Essentials (4 courses), and the Foundation Course on AI Readiness.",
     detailedDescription:
@@ -458,8 +520,7 @@ export const journeyMilestones = [
     ],
     achievement: {
       badge: "Specializations",
-      detail:
-        "3 verified completions between 18 Nov and 24 Nov, 2026.",
+      detail: "3 verified completions between 18 Nov and 24 Nov, 2026.",
     },
     subItems: [
       {
@@ -480,7 +541,7 @@ export const journeyMilestones = [
     visual: {
       type: "schematic",
       variant: "certifications",
-      caption: "Nov 2026 · 3 Verified AI & Prompting Credentials",
+      caption: "18 – 24 Nov 2026 · 3 Verified AI Credentials",
     },
     links: [
       {
@@ -491,6 +552,90 @@ export const journeyMilestones = [
       {
         label: "Verify AI Essentials",
         href: "https://coursera.org/verify/specialization/Y8JYUBEHV6VP",
+        type: "external",
+      },
+    ],
+  },
+  {
+    id: "proj-campusfixit",
+    date: "Started 20 Nov 2026",
+    title: "CampusFixIt",
+    subtitle: "Campus Maintenance & Issue-Tracking Platform",
+    category: "projects",
+    categoryLabel: "Projects",
+    projectIcon: "civic",
+    status: "In Development",
+    deploymentState: "in-development",
+    shortDescription:
+      "Started developing a campus maintenance and issue-tracking platform that helps students and staff report infrastructure problems and track their resolution.",
+    detailedDescription:
+      "Developing a Next.js and TypeScript platform with role-based dashboards, completed authentication, issue reporting workflows, and Recharts analytics so students and facility staff can follow ticket progress transparently.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Recharts",
+    ],
+    achievement: {
+      badge: "In Development (No Public Deployment Yet)",
+      detail:
+        "Authentication completed; core ticket reporting and role-based triage workflows are actively under development.",
+    },
+    visual: {
+      type: "schematic",
+      variant: "civic",
+      caption: "20 Nov 2026 Start · Role-Based Auth & Ticket Tracking",
+    },
+    links: [
+      { label: "Case Study", projectId: "campusfixit", type: "case-study" },
+      {
+        label: "GitHub",
+        href: "https://github.com/uiaryanyadav1109-dev/CampusFixIt",
+        type: "external",
+      },
+    ],
+  },
+  {
+    id: "proj-focusflow",
+    date: "Started 1 Dec 2026",
+    title: "FocusFlow",
+    subtitle: "Productivity Web App & Companion Chrome Extension",
+    category: "projects",
+    categoryLabel: "Projects",
+    projectIcon: "focusflow",
+    status: "Live Deployment",
+    deploymentState: "live",
+    shortDescription:
+      "Started developing a productivity platform with a web application and companion Chrome extension.",
+    detailedDescription:
+      "Built an installable, offline-oriented React productivity workspace paired with a companion Chrome extension using Web APIs and Chrome Extension APIs for task management, focus sessions, and progress analytics.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "Web APIs",
+      "Chrome Extension APIs",
+    ],
+    achievement: {
+      badge: "Official Live Website",
+      detail:
+        "Publicly deployed at focusflow-focusly.vercel.app alongside the GitHub repository.",
+    },
+    visual: {
+      type: "schematic",
+      variant: "focusflow",
+      caption: "1 Dec 2026 Start · Web App + Chrome Extension",
+    },
+    links: [
+      { label: "Case Study", projectId: "focusflow", type: "case-study" },
+      {
+        label: "Live Website",
+        href: "https://focusflow-focusly.vercel.app/",
+        type: "external",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/uiaryanyadav1109-dev/FocusFlow",
         type: "external",
       },
     ],

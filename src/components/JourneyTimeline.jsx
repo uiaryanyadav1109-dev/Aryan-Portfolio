@@ -1,23 +1,58 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Activity,
   Award,
+  BadgeCheck,
+  BookMarked,
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   Code2,
   Compass,
+  Cpu,
   ExternalLink,
   GraduationCap,
+  MapPin,
   RotateCcw,
   Sparkles,
+  Timer,
   Trophy,
+  Wrench,
 } from "lucide-react";
 import { JOURNEY_CATEGORIES, journeyMilestones } from "../data/journey";
 import SplitRevealText from "./SplitRevealText";
 
-function CategoryIcon({ category, size = 14 }) {
+function CategoryIcon({ category, projectIcon, milestoneIcon, size = 14 }) {
+  const iconKey = projectIcon || milestoneIcon;
+  if (iconKey) {
+    switch (iconKey) {
+      case "gis":
+        return <MapPin size={size} aria-hidden="true" />;
+      case "clinical":
+        return <Activity size={size} aria-hidden="true" />;
+      case "telemetry":
+        return <Cpu size={size} aria-hidden="true" />;
+      case "civic":
+        return <Wrench size={size} aria-hidden="true" />;
+      case "focusflow":
+        return <Timer size={size} aria-hidden="true" />;
+      case "school-start":
+        return <BookOpen size={size} aria-hidden="true" />;
+      case "school-complete":
+        return <CheckCircle2 size={size} aria-hidden="true" />;
+      case "higher-sec-start":
+        return <BookMarked size={size} aria-hidden="true" />;
+      case "higher-sec-complete":
+        return <BadgeCheck size={size} aria-hidden="true" />;
+      case "university":
+        return <GraduationCap size={size} aria-hidden="true" />;
+      default:
+        break;
+    }
+  }
   switch (category) {
     case "education":
       return <GraduationCap size={size} aria-hidden="true" />;
@@ -34,20 +69,78 @@ function CategoryIcon({ category, size = 14 }) {
 
 function MilestoneSchematic({ variant }) {
   switch (variant) {
+    case "edu-secondary":
+    case "edu-secondary-done":
+      return (
+        <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
+          <rect x="18" y="22" width="128" height="64" rx="6" className="sch-box" />
+          <text x="82" y="50" textAnchor="middle" className="sch-label">CLASS 10</text>
+          <text x="82" y="68" textAnchor="middle" className="sch-sub">KV Bandel</text>
+          <line x1="146" y1="54" x2="174" y2="54" className="sch-line-accent" />
+          <rect
+            x="174"
+            y="22"
+            width="128"
+            height="64"
+            rx="6"
+            className={variant === "edu-secondary-done" ? "sch-box-accent" : "sch-box"}
+          />
+          <text
+            x="238"
+            y="50"
+            textAnchor="middle"
+            className={variant === "edu-secondary-done" ? "sch-label-accent" : "sch-label"}
+          >
+            {variant === "edu-secondary-done" ? "COMPLETED" : "STARTED"}
+          </text>
+          <text x="238" y="68" textAnchor="middle" className="sch-sub">
+            {variant === "edu-secondary-done" ? "May 2023" : "May 2022"}
+          </text>
+        </svg>
+      );
+    case "edu-higher-sec":
+    case "edu-higher-sec-done":
+      return (
+        <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
+          <rect x="18" y="22" width="128" height="64" rx="6" className="sch-box" />
+          <text x="82" y="50" textAnchor="middle" className="sch-label">CLASS 12</text>
+          <text x="82" y="68" textAnchor="middle" className="sch-sub">KV Kanchrapara No. 2</text>
+          <line x1="146" y1="54" x2="174" y2="54" className="sch-line-accent" />
+          <rect
+            x="174"
+            y="22"
+            width="128"
+            height="64"
+            rx="6"
+            className={variant === "edu-higher-sec-done" ? "sch-box-accent" : "sch-box"}
+          />
+          <text
+            x="238"
+            y="50"
+            textAnchor="middle"
+            className={variant === "edu-higher-sec-done" ? "sch-label-accent" : "sch-label"}
+          >
+            {variant === "edu-higher-sec-done" ? "COMPLETED" : "STARTED"}
+          </text>
+          <text x="238" y="68" textAnchor="middle" className="sch-sub">
+            {variant === "edu-higher-sec-done" ? "May 2025" : "April 2024"}
+          </text>
+        </svg>
+      );
     case "education":
       return (
         <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
           <rect x="16" y="20" width="84" height="70" rx="6" className="sch-box" />
           <text x="58" y="50" textAnchor="middle" className="sch-label">B.TECH</text>
-          <text x="58" y="68" textAnchor="middle" className="sch-sub">CST · 2025</text>
+          <text x="58" y="68" textAnchor="middle" className="sch-sub">CST · Sep 2025</text>
           <line x1="100" y1="55" x2="128" y2="55" className="sch-line-accent" />
           <rect x="128" y="20" width="84" height="70" rx="6" className="sch-box" />
-          <text x="170" y="50" textAnchor="middle" className="sch-label">CORE</text>
-          <text x="170" y="68" textAnchor="middle" className="sch-sub">DSA · AI/ML</text>
+          <text x="170" y="50" textAnchor="middle" className="sch-label">JISCE</text>
+          <text x="170" y="68" textAnchor="middle" className="sch-sub">Kalyani, WB</text>
           <line x1="212" y1="55" x2="238" y2="55" className="sch-line-accent" />
           <rect x="238" y="20" width="66" height="70" rx="6" className="sch-box-accent" />
-          <text x="271" y="50" textAnchor="middle" className="sch-label-accent">8.1</text>
-          <text x="271" y="68" textAnchor="middle" className="sch-sub">CGPA</text>
+          <text x="271" y="50" textAnchor="middle" className="sch-label-accent">AI/ML</text>
+          <text x="271" y="68" textAnchor="middle" className="sch-sub">Ongoing</text>
         </svg>
       );
     case "telemetry":
@@ -473,7 +566,12 @@ export default function JourneyTimeline({ onOpenProject, onNavigate }) {
                     <div className="journey-card-top">
                       <span className="journey-date-pill">{item.date}</span>
                       <span className={`journey-cat-badge cat-${item.category}`}>
-                        <CategoryIcon category={item.category} size={12} />
+                        <CategoryIcon
+                          category={item.category}
+                          projectIcon={item.projectIcon}
+                          milestoneIcon={item.milestoneIcon}
+                          size={12}
+                        />
                         <span>{item.categoryLabel}</span>
                       </span>
                     </div>
@@ -491,7 +589,19 @@ export default function JourneyTimeline({ onOpenProject, onNavigate }) {
                         </div>
                         <div className="journey-visual-caption">
                           <span>{item.visual.caption}</span>
-                          <span className="journey-status-chip">{item.status}</span>
+                          <span
+                            className={`journey-status-chip ${
+                              item.deploymentState === "live"
+                                ? "is-live"
+                                : item.deploymentState === "in-development"
+                                  ? "is-dev"
+                                  : item.deploymentState === "completed"
+                                    ? "is-completed"
+                                    : ""
+                            }`}
+                          >
+                            {item.status}
+                          </span>
                         </div>
                       </div>
                     )}

@@ -11389,6 +11389,45 @@ textarea:focus-visible,
   color: var(--accent-lime);
 }
 
+.journey-status-chip.is-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-lime-border);
+  background: var(--accent-lime-muted);
+  color: var(--accent-lime);
+}
+
+.journey-status-chip.is-dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .journey-status-chip.is-dev {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.3);
+  background: rgba(180, 83, 9, 0.08);
+}
+
+.journey-status-chip.is-completed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
 .journey-card-desc {
   font-size: 0.92rem;
   color: var(--text-secondary);

@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Mail, MessageSquare } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Award, Download, FileText, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { FOOTER_NAV_ITEMS } from "../data/navigation";
@@ -30,20 +30,17 @@ export default function Footer({ onNavigate, isSubPage = false }) {
     }
   };
 
-  const handleStartConversation = (e) => {
-    if (isSubPage && onNavigate) {
+  const basePrefix =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio"
+      : "";
+  const resumePath = `${basePrefix}/Aryan_Yadav_Resume.pdf`;
+
+  const handleOpenAchievements = (e) => {
+    if (onNavigate) {
       e.preventDefault();
-      onNavigate("/#contact");
-      return;
-    }
-    e.preventDefault();
-    const nameInput = document.getElementById("contact-name");
-    const contactEl = document.getElementById("contact");
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
-    }
-    if (nameInput) {
-      setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+      onNavigate("/achievements");
     }
   };
 
@@ -58,39 +55,50 @@ export default function Footer({ onNavigate, isSubPage = false }) {
       </div>
 
       <div className="container footer-inner-container">
-        {/* A. CLOSING STATEMENT */}
+        {/* A. RESUME & CREDENTIALS QUICK-ACCESS BAND */}
         <div className="footer-closing-band">
           <div className="footer-closing-copy">
-            <span className="footer-closing-eyebrow">NEXT CHAPTER</span>
+            <span className="footer-closing-eyebrow">RESUME &amp; CREDENTIALS</span>
             <h2 className="footer-closing-title">
               <SplitRevealText
-                text="Have an idea worth building?"
-                highlight="worth building?"
+                text="Ready for the full overview?"
+                highlight="full overview?"
               />
             </h2>
             <p className="footer-closing-desc">
-              Let&apos;s turn meaningful ideas into useful products through
-              engineering, creativity, and technology.
+              B.Tech CST undergraduate (CGPA: 8.1) · Devnest Full Stack Development
+              Intern (Joining 16 Dec 2026) · ECWoC 2027 Open-Source Contributor.
             </p>
           </div>
 
           <div className="footer-closing-actions">
             <a
-              href="#contact"
-              onClick={handleStartConversation}
+              href={resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-lime"
             >
-              <MessageSquare size={15} />
-              <span>Start a Conversation</span>
+              <FileText size={15} />
+              <span>View Resume</span>
+              <ArrowUpRight size={13} />
             </a>
 
             <a
-              href="mailto:uiaryanyadav1109@gmail.com"
+              href={resumePath}
+              download="Aryan_Yadav_Resume.pdf"
               className="btn btn-outline"
             >
-              <Mail size={15} />
-              <span>Email Me</span>
-              <ArrowUpRight size={13} className="btn-icon-subtle" />
+              <Download size={15} />
+              <span>Download PDF</span>
+            </a>
+
+            <a
+              href="/achievements"
+              onClick={handleOpenAchievements}
+              className="btn btn-outline"
+            >
+              <Award size={15} />
+              <span>Certificates</span>
             </a>
           </div>
         </div>

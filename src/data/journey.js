@@ -2,8 +2,10 @@ export const JOURNEY_CATEGORIES = [
   { id: "all", label: "All" },
   { id: "education", label: "Education" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "hackathons", label: "Hackathons" },
-  { id: "certifications", label: "Certifications" },
+  { id: "achievements", label: "Achievements" },
+  { id: "opensource", label: "Open Source" },
 ];
 
 export const journeyMilestones = [
@@ -146,66 +148,105 @@ export const journeyMilestones = [
     ],
   },
   {
+    id: "hack-sih",
+    date: "2026",
+    title: "Smart India Hackathon",
+    subtitle: "Ministry of Education & AICTE · Shortlisted 11th of 110+ Teams",
+    category: "achievements",
+    categories: ["hackathons", "achievements"],
+    categoryLabel: "Hackathon Achievement",
+    milestoneIcon: "sih",
+    status: "Shortlisted · 92/100",
+    deploymentState: "live",
+    shortDescription:
+      "Achieved 11th position among more than 110 participating teams during the shortlisting/evaluation process with an evaluation score of 92/100.",
+    detailedDescription:
+      "Competed in the Smart India Hackathon evaluation with NLAMS AI Engine, achieving 11th position among 110+ participating teams (Score: 92/100) by building FastAPI backend services, Shapely GIS polygon verification, and Gemini multilingual deed parsing.",
+    technologies: ["Python", "FastAPI", "Shapely GIS", "Gemini API", "React"],
+    achievement: {
+      badge: "Shortlisted",
+      detail: "11th position among 110+ teams · Evaluation Score: 92/100",
+    },
+    visual: {
+      type: "schematic",
+      variant: "gis",
+      caption: "Smart India Hackathon · Shortlisted 11th / 110+ Teams",
+    },
+    links: [
+      { label: "NLAMS Case Study", projectId: "nlams", type: "case-study" },
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/uiaryanyadav1109-dev/NLAMS-1",
+        type: "external",
+      },
+    ],
+  },
+  {
     id: "hack-national-sprints",
     date: "2026",
-    title: "National & Campus Hackathon Sprints",
+    title: "Hackathons & Technical Event Participation",
     subtitle:
-      "MSME 6.0 · JISTECH 2026 · HackNex 2.0 · HEXAFALLS 2.0 · Webwiz · SFIC East · CRAZY BUILDS",
+      "MSME 6.0 · JISTECH 2026 · HackNex 2.0 · Webwiz · HEXAFALLS 2.0 · SFIC East · CRAZY BUILDS · InnovoCon",
     category: "hackathons",
-    categoryLabel: "Hackathons",
-    status: "7 Hackathons · Participant",
+    categories: ["hackathons", "achievements"],
+    categoryLabel: "Hackathons & Events",
+    milestoneIcon: "sprints",
+    status: "Participant & Organizer Recognition",
     deploymentState: "neutral",
     shortDescription:
-      "Built rapid full-stack, AI backend, and embedded prototypes across 36-hour and 48-hour regional and national innovation sprints.",
+      "Participated across national, regional, and campus hackathons alongside receiving organizer recognition at InnovoCon.",
     detailedDescription:
-      "Tested engineering speed and teamwork across seven distinct hackathons in 2026—ranging from embedded microcontroller telemetry at JISTECH 2026 to 36–48 hour full-stack and Python API sprints at MSME Idea Hackathon 6.0, HackNex 2.0, Webwiz (NIT Rourkela), HEXAFALLS 2.0, SFIC East 2026, and CRAZY BUILDS.",
+      "Built rapid prototypes and collaborated across team engineering sprints in 2026, while keeping competitive shortlisting distinct from participation and event recognition records.",
     technologies: [
       "React",
       "Python",
       "FastAPI",
       "Node.js",
-      "Embedded Sensors",
-      "REST APIs",
+      "Embedded Systems",
     ],
     achievement: {
-      badge: "Participant",
+      badge: "Verified Event Records",
       detail:
-        "7 verified hackathon participations across national, regional, and campus tracks.",
+        "Includes 7 hackathon participations and InnovoCon Organizer Recognition.",
     },
     subItems: [
       {
+        title: "InnovoCon",
+        meta: "Technical Event · Organizer Recognition",
+      },
+      {
         title: "MSME Idea Hackathon 6.0",
-        meta: "Ministry of MSME · 2026 · Full-Stack Engineering (Participant)",
+        meta: "Ministry of MSME · 2026 · Participant",
       },
       {
         title: "JISTECH 2026",
-        meta: "JIS College of Engineering · 2026 · Hardware & Embedded Systems (Participant)",
+        meta: "JIS College of Engineering · 2026 · Participant",
       },
       {
         title: "CRAZY BUILDS",
-        meta: "48h Development Sprint · 2026 · Frontend & Backend (Participant)",
+        meta: "48h Development Sprint · 2026 · Participant",
       },
       {
         title: "HackNex 2.0",
-        meta: "36-Hour Hackathon Sprint · 2026 · AI & Backend Engineering (Participant)",
+        meta: "36-Hour Hackathon Sprint · 2026 · Participant",
       },
       {
         title: "Webwiz",
-        meta: "NIT Rourkela Tech Club · 2026 · 36-Hour Online Hackathon (Participant)",
+        meta: "NIT Rourkela Tech Club · 2026 · Participant",
       },
       {
         title: "HEXAFALLS 2.0",
-        meta: "Team Build · 2026 · Full-Stack Engineering (Participant)",
+        meta: "Team Build · 2026 · Participant",
       },
       {
         title: "SFIC East 2026",
-        meta: "Regional Innovation Challenge · 2026 · Software & AI (Participant)",
+        meta: "Regional Innovation Challenge · 2026 · Participant",
       },
     ],
     visual: {
       type: "schematic",
       variant: "sprints",
-      caption: "7 Innovation & Rapid Prototyping Sprints · 2026",
+      caption: "Hackathon Participation & InnovoCon Organizer Recognition",
     },
     links: [
       {
@@ -220,10 +261,12 @@ export const journeyMilestones = [
     date: "2026",
     title: "Cloud & AI Hardware Learning Tracks",
     subtitle: "Google Cloud Skills Boost · AWS · Google TPU",
-    category: "certifications",
-    categoryLabel: "Certifications",
+    category: "achievements",
+    categories: ["achievements"],
+    categoryLabel: "Achievements · Certifications",
+    milestoneIcon: "cert",
     status: "3 Verified Tracks",
-    deploymentState: "neutral",
+    deploymentState: "completed",
     shortDescription:
       "Completed foundational cloud and AI compute tracks covering Google Gen AI SDK, AWS Data Analytics & AI Foundations, and the Google TPU Learning Track.",
     detailedDescription:
@@ -235,7 +278,7 @@ export const journeyMilestones = [
       "Google TPU Compute",
     ],
     achievement: {
-      badge: "Learning Tracks",
+      badge: "Verified Tracks",
       detail: "3 verified 2026 completions across Google Cloud, AWS, and TPU tracks.",
     },
     subItems: [
@@ -267,19 +310,18 @@ export const journeyMilestones = [
   },
   {
     id: "proj-nlams",
-    date: "Started 26 Sep 2026",
+    date: "26 September 2026",
     title: "NLAMS AI Engine",
-    subtitle: "AI-Powered Land Acquisition & GIS Verification Platform",
+    subtitle: "AI-Powered Land Acquisition & GIS Verification",
     category: "projects",
-    categories: ["projects", "hackathons"],
-    categoryLabel: "Projects · SIH Track",
+    categoryLabel: "Projects",
     projectIcon: "gis",
-    status: "Public Prototype · SIH Top 11",
+    status: "Project Started · Public Demo",
     deploymentState: "live",
     shortDescription:
       "Started contributing to an AI-powered land acquisition and GIS verification platform.",
     detailedDescription:
-      "Built the web client and FastAPI backend services integrating Shapely polygon overlap checks with Google Gemini multilingual deed parsing and automated ReportLab audit PDF generation. Shortlisted 11th among 110+ teams in the Smart India Hackathon (Score: 92/100).",
+      "Built the web client and FastAPI backend services integrating Shapely polygon overlap checks with Google Gemini multilingual deed parsing and automated ReportLab audit PDF generation.",
     technologies: [
       "Python",
       "FastAPI",
@@ -289,13 +331,14 @@ export const journeyMilestones = [
       "React",
     ],
     achievement: {
-      badge: "SIH Shortlisted · 11th / 110+ Teams",
-      detail: "Smart India Hackathon evaluation score: 92/100 · Public demo hosted on GitHub Pages.",
+      badge: "Project Started · Public Demo",
+      detail:
+        "Project start date: 26 September 2026 · Public demo hosted on GitHub Pages.",
     },
     visual: {
       type: "schematic",
       variant: "gis",
-      caption: "26 Sep 2026 Start · Shapely Polygon Audit + Gemini Parsing",
+      caption: "26 Sep 2026 · Shapely Polygon Audit + Gemini Parsing",
     },
     links: [
       { label: "Case Study", projectId: "nlams", type: "case-study" },
@@ -313,28 +356,28 @@ export const journeyMilestones = [
   },
   {
     id: "proj-medicalai",
-    date: "Started 11 Oct 2026",
+    date: "11 October 2026",
     title: "MedicalAI",
     subtitle: "AI-Assisted Clinical Inquiry & Preliminary Triage",
     category: "projects",
     categoryLabel: "Projects",
     projectIcon: "clinical",
-    status: "Live Deployment",
+    status: "Project Started · Live Deployment",
     deploymentState: "live",
     shortDescription:
       "Started developing an AI-assisted clinical inquiry and preliminary triage platform.",
     detailedDescription:
-      "Combines multi-turn Google Gemini conversational symptom inquiry with Firebase authentication, dual patient/doctor portals, and strict non-diagnostic safety guardrails. Deployed publicly on Render and showcased at HackInverse 1.0.",
+      "Combines multi-turn Google Gemini conversational symptom inquiry with Firebase authentication, dual patient/doctor portals, and strict non-diagnostic safety guardrails. Deployed publicly on Render.",
     technologies: ["React", "Vite", "Node.js", "Firebase", "Gemini API"],
     achievement: {
-      badge: "Live on Render",
+      badge: "Project Started · Live on Render",
       detail:
-        "Public deployment live at medicalai-1.onrender.com · Showcased at HackInverse 1.0 (Oct 2026).",
+        "Project start date: 11 October 2026 · Live deployment at medicalai-1.onrender.com.",
     },
     visual: {
       type: "schematic",
       variant: "clinical",
-      caption: "11 Oct 2026 Start · React Dual Portals + Firebase + Gemini",
+      caption: "11 Oct 2026 · React Dual Portals + Firebase + Gemini",
     },
     links: [
       { label: "Case Study", projectId: "medicalai", type: "case-study" },
@@ -354,9 +397,11 @@ export const journeyMilestones = [
     id: "hack-oct-events",
     date: "Oct 2026",
     title: "HackInverse 1.0 & AKI HACKS × Hacktoberfest '26",
-    subtitle: "JIS University Showcase · Open-Source Hackathon",
+    subtitle: "JIS University · Open Source & Hackathon",
     category: "hackathons",
-    categoryLabel: "Hackathons",
+    categories: ["hackathons", "opensource"],
+    categoryLabel: "Hackathons · Open Source",
+    milestoneIcon: "sprints",
     status: "Participant · Showcase",
     deploymentState: "neutral",
     shortDescription:
@@ -365,25 +410,25 @@ export const journeyMilestones = [
       "Live-tested preliminary symptom inquiry workflows and safety guardrails at HackInverse 1.0 in October 2026, and contributed collaborative software features during AKI HACKS × Hacktoberfest '26.",
     technologies: ["React", "Firebase", "Gemini API", "Open Source", "Git"],
     achievement: {
-      badge: "Oct 2026 Events",
+      badge: "Oct 2026 Participation",
       detail:
         "Technical Showcase at HackInverse 1.0 & Participation Recognition at AKI HACKS × Hacktoberfest '26.",
     },
     subItems: [
       {
         title: "HackInverse 1.0 (JIS University)",
-        meta: "Oct 2026 · Technical Showcase · MedicalAI",
+        meta: "Oct 2026 · Participant & Technical Showcase · MedicalAI",
         href: "https://github.com/uiaryanyadav1109-dev/MedicalAI",
       },
       {
         title: "AKI HACKS × Hacktoberfest '26",
-        meta: "Oct 2026 · Participation Recognition · Open-Source Contributions",
+        meta: "Oct 2026 · Participant · Participation Recognition",
       },
     ],
     visual: {
       type: "schematic",
       variant: "sprints",
-      caption: "Oct 2026 · Live Technical Showcase & Open Source",
+      caption: "Oct 2026 · Live Showcase & Open-Source Participation",
     },
     links: [
       {
@@ -398,10 +443,12 @@ export const journeyMilestones = [
     date: "12 – 21 Oct 2026",
     title: "Generative AI, Python & RAG Masters",
     subtitle: "euron. · HackerRank",
-    category: "certifications",
-    categoryLabel: "Certifications",
+    category: "achievements",
+    categories: ["achievements"],
+    categoryLabel: "Achievements · Certifications",
+    milestoneIcon: "cert",
     status: "3 Verified Credentials",
-    deploymentState: "neutral",
+    deploymentState: "completed",
     shortDescription:
       "Completed Generative AI Basic to Advance (12 Oct), HackerRank Python (Basic) (14 Oct), and the 3-month RAG Masters program (21 Oct).",
     detailedDescription:
@@ -459,16 +506,16 @@ export const journeyMilestones = [
   },
   {
     id: "proj-greenops",
-    date: "Started 1 Nov 2026",
+    date: "1 November 2026",
     title: "GreenOps",
-    subtitle: "Infrastructure Monitoring & Telemetry Collection System",
+    subtitle: "Infrastructure Telemetry & Monitoring System",
     category: "projects",
     categoryLabel: "Projects",
     projectIcon: "telemetry",
-    status: "In Development · Active Prototype",
+    status: "Project Started · Active Prototype",
     deploymentState: "in-development",
     shortDescription:
-      "Started developing an infrastructure monitoring and telemetry collection system.",
+      "Started developing an infrastructure telemetry and monitoring system.",
     detailedDescription:
       "Engineered a lightweight Python host telemetry daemon using psutil to sample per-core CPU frequencies, memory allocation, and idle intervals, exporting structured metrics through Pydantic/FastAPI endpoints and PostgreSQL storage.",
     technologies: [
@@ -481,14 +528,14 @@ export const journeyMilestones = [
       "PostgreSQL",
     ],
     achievement: {
-      badge: "Active Prototype (No Public Deployment)",
+      badge: "Project Started · Local Prototype",
       detail:
-        "Source code available on GitHub; currently developed and tested locally and in Docker containers.",
+        "Project start date: 1 November 2026 · Source code available on GitHub; no public deployment.",
     },
     visual: {
       type: "schematic",
       variant: "telemetry",
-      caption: "1 Nov 2026 Start · Host OS → psutil → FastAPI",
+      caption: "1 Nov 2026 · Host OS → psutil → FastAPI",
     },
     links: [
       { label: "Case Study", projectId: "greenops", type: "case-study" },
@@ -504,10 +551,12 @@ export const journeyMilestones = [
     date: "18 – 24 Nov 2026",
     title: "Google AI & Prompting Specializations",
     subtitle: "Google (Coursera) · IICT · Ministry of I&B",
-    category: "certifications",
-    categoryLabel: "Certifications",
+    category: "achievements",
+    categories: ["achievements"],
+    categoryLabel: "Achievements · Certifications",
+    milestoneIcon: "cert",
     status: "3 Verified Credentials",
-    deploymentState: "neutral",
+    deploymentState: "completed",
     shortDescription:
       "Completed Google AI Essentials (5 courses), Google Prompting Essentials (4 courses), and the Foundation Course on AI Readiness.",
     detailedDescription:
@@ -519,7 +568,7 @@ export const journeyMilestones = [
       "LLM Evaluation",
     ],
     achievement: {
-      badge: "Specializations",
+      badge: "Verified Specializations",
       detail: "3 verified completions between 18 Nov and 24 Nov, 2026.",
     },
     subItems: [
@@ -558,7 +607,7 @@ export const journeyMilestones = [
   },
   {
     id: "proj-campusfixit",
-    date: "Started 20 Nov 2026",
+    date: "20 November 2026",
     title: "CampusFixIt",
     subtitle: "Campus Maintenance & Issue-Tracking Platform",
     category: "projects",
@@ -567,7 +616,7 @@ export const journeyMilestones = [
     status: "In Development",
     deploymentState: "in-development",
     shortDescription:
-      "Started developing a campus maintenance and issue-tracking platform that helps students and staff report infrastructure problems and track their resolution.",
+      "Started developing a campus maintenance and issue-tracking platform.",
     detailedDescription:
       "Developing a Next.js and TypeScript platform with role-based dashboards, completed authentication, issue reporting workflows, and Recharts analytics so students and facility staff can follow ticket progress transparently.",
     technologies: [
@@ -578,14 +627,14 @@ export const journeyMilestones = [
       "Recharts",
     ],
     achievement: {
-      badge: "In Development (No Public Deployment Yet)",
+      badge: "In Development",
       detail:
-        "Authentication completed; core ticket reporting and role-based triage workflows are actively under development.",
+        "Project start date: 20 November 2026 · Authentication completed; core ticket workflows in development.",
     },
     visual: {
       type: "schematic",
       variant: "civic",
-      caption: "20 Nov 2026 Start · Role-Based Auth & Ticket Tracking",
+      caption: "20 Nov 2026 · Role-Based Auth & Ticket Tracking",
     },
     links: [
       { label: "Case Study", projectId: "campusfixit", type: "case-study" },
@@ -598,16 +647,16 @@ export const journeyMilestones = [
   },
   {
     id: "proj-focusflow",
-    date: "Started 1 Dec 2026",
+    date: "1 December 2026",
     title: "FocusFlow",
     subtitle: "Productivity Web App & Companion Chrome Extension",
     category: "projects",
     categoryLabel: "Projects",
     projectIcon: "focusflow",
-    status: "Live Deployment",
+    status: "Project Started · Live Website",
     deploymentState: "live",
     shortDescription:
-      "Started developing a productivity platform with a web application and companion Chrome extension.",
+      "Started developing a productivity web application and companion Chrome extension.",
     detailedDescription:
       "Built an installable, offline-oriented React productivity workspace paired with a companion Chrome extension using Web APIs and Chrome Extension APIs for task management, focus sessions, and progress analytics.",
     technologies: [
@@ -617,14 +666,14 @@ export const journeyMilestones = [
       "Chrome Extension APIs",
     ],
     achievement: {
-      badge: "Official Live Website",
+      badge: "Project Started · Live Website",
       detail:
-        "Publicly deployed at focusflow-focusly.vercel.app alongside the GitHub repository.",
+        "Project start date: 1 December 2026 · Publicly deployed at focusflow-focusly.vercel.app.",
     },
     visual: {
       type: "schematic",
       variant: "focusflow",
-      caption: "1 Dec 2026 Start · Web App + Chrome Extension",
+      caption: "1 Dec 2026 · Web App + Chrome Extension",
     },
     links: [
       { label: "Case Study", projectId: "focusflow", type: "case-study" },
@@ -639,5 +688,65 @@ export const journeyMilestones = [
         type: "external",
       },
     ],
+  },
+  {
+    id: "exp-devnest-offer",
+    date: "12 December 2026",
+    title: "Devnest — Remote Internship",
+    subtitle: "Devnest · Remote Internship Opportunity",
+    category: "experience",
+    categories: ["experience", "achievements"],
+    categoryLabel: "Experience",
+    milestoneIcon: "experience",
+    status: "Offer Letter Received",
+    deploymentState: "live",
+    shortDescription:
+      "Received an internship opportunity with Devnest (Offer Letter Received: 12 December 2026).",
+    detailedDescription:
+      "Received a remote internship offer letter from Devnest on 12 December 2026. Represented accurately as an offer received; joining dates and role details will be added once confirmed.",
+    technologies: ["Remote Internship", "Offer Received"],
+    achievement: {
+      badge: "Internship Offer",
+      detail: "Organization: Devnest · Type: Remote Internship · Offer Letter Received: 12 December 2026",
+    },
+    visual: {
+      type: "schematic",
+      variant: "experience",
+      caption: "12 Dec 2026 · Devnest Remote Internship Offer",
+    },
+    links: [],
+  },
+  {
+    id: "oss-ecwoc-2027",
+    date: "Winter of Code 2027",
+    title: "Elite Coders Winter of Code 2027 (ECWoC)",
+    subtitle: "Elite Coders · Role: Contributor · Open-Source Program",
+    category: "opensource",
+    categories: ["experience", "opensource"],
+    categoryLabel: "Experience · Open Source",
+    milestoneIcon: "opensource",
+    status: "Contributor · Ongoing",
+    deploymentState: "live",
+    shortDescription:
+      "Participating as a contributor in an open-source development program, gaining experience with collaborative development and community-driven software projects.",
+    detailedDescription:
+      "Participating as a contributor in Elite Coders Winter of Code 2027 (ECWoC), collaborating on community-driven open-source software projects. Program acknowledgements: Somnath (Campus Representative) and Nishant Rana (Program Lead).",
+    technologies: [
+      "Open Source",
+      "Collaborative Development",
+      "Git & GitHub",
+      "Community Projects",
+    ],
+    achievement: {
+      badge: "Contributor",
+      detail:
+        "Acknowledgements: Somnath (Campus Representative) · Nishant Rana (Program Lead)",
+    },
+    visual: {
+      type: "schematic",
+      variant: "opensource",
+      caption: "ECWoC 2027 · Open-Source Contributor",
+    },
+    links: [],
   },
 ];

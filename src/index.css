@@ -11247,9 +11247,20 @@ textarea:focus-visible,
   color: #fbbf24;
 }
 
-.journey-cat-badge.cat-certifications {
+.journey-cat-badge.cat-certifications,
+.journey-cat-badge.cat-achievements {
   border-color: rgba(196, 181, 253, 0.32);
   color: #c4b5fd;
+}
+
+.journey-cat-badge.cat-experience {
+  border-color: var(--accent-lime-border);
+  color: var(--accent-lime);
+}
+
+.journey-cat-badge.cat-opensource {
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #38bdf8;
 }
 
 .journey-card-title {
@@ -11644,9 +11655,20 @@ textarea:focus-visible,
   border-color: rgba(180, 83, 9, 0.25);
 }
 
-[data-theme="light"] .journey-cat-badge.cat-certifications {
+[data-theme="light"] .journey-cat-badge.cat-certifications,
+[data-theme="light"] .journey-cat-badge.cat-achievements {
   color: #6d28d9;
   border-color: rgba(109, 40, 217, 0.25);
+}
+
+[data-theme="light"] .journey-cat-badge.cat-experience {
+  color: #3f6212;
+  border-color: rgba(63, 98, 18, 0.28);
+}
+
+[data-theme="light"] .journey-cat-badge.cat-opensource {
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.28);
 }
 
 /* Tablet & Mobile Vertical Timeline */

@@ -5,6 +5,7 @@ import {
   BadgeCheck,
   BookMarked,
   BookOpen,
+  Briefcase,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -14,6 +15,7 @@ import {
   Compass,
   Cpu,
   ExternalLink,
+  GitPullRequest,
   GraduationCap,
   MapPin,
   RotateCcw,
@@ -49,6 +51,16 @@ function CategoryIcon({ category, projectIcon, milestoneIcon, size = 14 }) {
         return <BadgeCheck size={size} aria-hidden="true" />;
       case "university":
         return <GraduationCap size={size} aria-hidden="true" />;
+      case "experience":
+        return <Briefcase size={size} aria-hidden="true" />;
+      case "opensource":
+        return <GitPullRequest size={size} aria-hidden="true" />;
+      case "sih":
+        return <Trophy size={size} aria-hidden="true" />;
+      case "sprints":
+        return <Sparkles size={size} aria-hidden="true" />;
+      case "cert":
+        return <Award size={size} aria-hidden="true" />;
       default:
         break;
     }
@@ -58,10 +70,14 @@ function CategoryIcon({ category, projectIcon, milestoneIcon, size = 14 }) {
       return <GraduationCap size={size} aria-hidden="true" />;
     case "projects":
       return <Code2 size={size} aria-hidden="true" />;
+    case "experience":
+      return <Briefcase size={size} aria-hidden="true" />;
     case "hackathons":
       return <Trophy size={size} aria-hidden="true" />;
-    case "certifications":
+    case "achievements":
       return <Award size={size} aria-hidden="true" />;
+    case "opensource":
+      return <GitPullRequest size={size} aria-hidden="true" />;
     default:
       return <Compass size={size} aria-hidden="true" />;
   }
@@ -221,6 +237,30 @@ function MilestoneSchematic({ variant }) {
           <rect x="234" y="24" width="68" height="62" rx="6" className="sch-box" />
           <text x="268" y="51" textAnchor="middle" className="sch-label">GEMINI</text>
           <text x="268" y="67" textAnchor="middle" className="sch-sub">1.5 Flash</text>
+        </svg>
+      );
+    case "experience":
+      return (
+        <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
+          <rect x="18" y="22" width="132" height="64" rx="6" className="sch-box" />
+          <text x="84" y="50" textAnchor="middle" className="sch-label">DEVNEST</text>
+          <text x="84" y="68" textAnchor="middle" className="sch-sub">Remote Internship</text>
+          <line x1="150" y1="54" x2="176" y2="54" className="sch-line-accent" />
+          <rect x="176" y="22" width="126" height="64" rx="6" className="sch-box-accent" />
+          <text x="239" y="50" textAnchor="middle" className="sch-label-accent">OFFER</text>
+          <text x="239" y="68" textAnchor="middle" className="sch-sub">12 Dec 2026</text>
+        </svg>
+      );
+    case "opensource":
+      return (
+        <svg viewBox="0 0 320 110" className="journey-schematic-svg" aria-hidden="true">
+          <rect x="18" y="22" width="132" height="64" rx="6" className="sch-box-accent" />
+          <text x="84" y="50" textAnchor="middle" className="sch-label-accent">ECWoC 2027</text>
+          <text x="84" y="68" textAnchor="middle" className="sch-sub">Elite Coders</text>
+          <line x1="150" y1="54" x2="176" y2="54" className="sch-line-accent" />
+          <rect x="176" y="22" width="126" height="64" rx="6" className="sch-box" />
+          <text x="239" y="50" textAnchor="middle" className="sch-label">OPEN SOURCE</text>
+          <text x="239" y="68" textAnchor="middle" className="sch-sub">Contributor</text>
         </svg>
       );
     default:

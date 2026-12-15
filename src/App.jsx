@@ -18,7 +18,6 @@ import LoadingScreen from "./components/LoadingScreen";
 import NotFound from "./components/NotFound";
 
 import CustomCursor from "./components/CustomCursor";
-import GlobalLamp from "./components/GlobalLamp";
 
 const InteractiveBackground = lazy(() => import("./components/InteractiveBackground"));
 const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
@@ -171,8 +170,6 @@ function AppContent() {
     return (
       <div className="portfolio-app-root notfound-root">
         <CustomCursor />
-        {/* UNIVERSAL HANGING LAMP CONTROLLER */}
-        <GlobalLamp />
         <NotFound onNavigate={navigateTo} />
       </div>
     );
@@ -186,9 +183,6 @@ function AppContent() {
     <div className="portfolio-app-root">
       {/* HARDWARE-ACCELERATED CUSTOM CURSOR (DESKTOP) */}
       <CustomCursor />
-
-      {/* UNIVERSAL HANGING LAMP CONTROLLER */}
-      <GlobalLamp />
 
       {/* REACTIVE 3D PARTICLE WAVE BACKGROUND (LAZY-LOADED) */}
       <Suspense fallback={null}>

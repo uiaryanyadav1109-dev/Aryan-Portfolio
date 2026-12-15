@@ -1,3 +1,12 @@
+export const PROFILE_LINKS = {
+  github: "https://github.com/uiaryanyadav1109-dev",
+  linkedin: "https://www.linkedin.com/in/aryan-yadav-7598363a1/",
+  leetcode: "https://leetcode.com/u/aryanyadav_11/",
+  email: "uiaryanyadav1109@gmail.com",
+  portfolio: "https://codebyaryan.vercel.app/",
+  resume: "/Aryan_Yadav_Resume.pdf",
+};
+
 export const NAV_ITEMS = [
   {
     id: "home",
@@ -40,6 +49,14 @@ export const NAV_ITEMS = [
     showInFooter: true,
   },
   {
+    id: "people",
+    label: "People",
+    iconKey: "people",
+    external: false,
+    trackActive: true,
+    showInFooter: true,
+  },
+  {
     id: "journey",
     label: "Journey",
     iconKey: "journey",
@@ -61,7 +78,7 @@ export const NAV_ITEMS = [
     iconKey: "github",
     external: true,
     trackActive: false,
-    href: "https://github.com/uiaryanyadav1109-dev",
+    href: PROFILE_LINKS.github,
     showInFooter: false,
   },
   {
@@ -70,7 +87,7 @@ export const NAV_ITEMS = [
     iconKey: "leetcode",
     external: true,
     trackActive: false,
-    href: "https://leetcode.com/u/aryanyadav_11/",
+    href: PROFILE_LINKS.leetcode,
     showInFooter: false,
   },
   {

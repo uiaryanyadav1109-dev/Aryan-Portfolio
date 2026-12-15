@@ -183,7 +183,7 @@ export default function GitHubActivity() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">05</span>
+            <span className="mono-num">09</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">GITHUB ACTIVITY</span>
           </div>
@@ -420,7 +420,7 @@ export default function GitHubActivity() {
                   @{USERNAME}
                 </a>
                 {langStats.status === "ok" && langStats.repoCount > 0
-                  ? ` (${langStats.repoCount} repositories)`
+                  ? ` (${langStats.repoCount} repositories · ${langStats.source === "cached" ? "cached" : "live"})`
                   : ""}
               </p>
             </div>

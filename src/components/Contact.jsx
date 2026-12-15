@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { PROFILE_LINKS } from "../data/navigation";
 import { submitContactForm } from "../services/contact";
 import SplitRevealText from "./SplitRevealText";
 
@@ -26,7 +27,7 @@ function Contact() {
   const [sending, setSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const directEmail = "uiaryanyadav1109@gmail.com";
+  const directEmail = PROFILE_LINKS.email;
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
@@ -76,7 +77,7 @@ function Contact() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">09</span>
+            <span className="mono-num">11</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">LET'S CONNECT</span>
           </div>
@@ -152,7 +153,7 @@ function Contact() {
             {/* SOCIAL REACH */}
             <div className="contact-social-links-grid">
               <a
-                href="https://github.com/uiaryanyadav1109-dev"
+                href={PROFILE_LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-reach-card"
@@ -168,7 +169,7 @@ function Contact() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/aryan-yadav-dev01/"
+                href={PROFILE_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-reach-card"
@@ -184,7 +185,7 @@ function Contact() {
               </a>
 
               <a
-                href="https://leetcode.com/u/aryanyadav_11/"
+                href={PROFILE_LINKS.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-reach-card"

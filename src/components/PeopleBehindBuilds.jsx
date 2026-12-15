@@ -90,7 +90,7 @@ export default function PeopleBehindBuilds() {
         {/* SECTION HEADER */}
         <div className="editorial-section-header">
           <div className="header-meta-tag">
-            <span className="mono-num">CH.04</span>
+            <span className="mono-num">06</span>
             <span className="meta-divider">—</span>
             <span className="meta-label">
               CHAPTER 04 · PEOPLE BEHIND THE BUILDS

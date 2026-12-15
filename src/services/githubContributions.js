@@ -325,7 +325,7 @@ export async function fetchGitHubLanguageStats() {
           Date.now() - parsed.timestamp < LANG_CACHE_DURATION_MS &&
           parsed.data
         ) {
-          return parsed.data;
+          return { ...parsed.data, source: "cached" };
         }
       }
     } catch {
@@ -414,6 +414,7 @@ export async function fetchGitHubLanguageStats() {
 
     const result = {
       status: "ok",
+      source: "live",
       languages,
       repoCount: slice.length,
     };
@@ -437,7 +438,7 @@ export async function fetchGitHubLanguageStats() {
         const cached = localStorage.getItem(LANGS_CACHE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (parsed.data) return parsed.data;
+          if (parsed.data) return { ...parsed.data, source: "cached" };
         }
       } catch {
         // Ignore

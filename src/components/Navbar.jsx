@@ -21,14 +21,26 @@ import { AYMonogram, BrandLockup } from "./BrandLogo";
 const NAV_LINKS = [
   { id: "home", label: "Home", Icon: Home },
   { id: "about", label: "About", Icon: User },
-  { id: "journey", label: "Journey", Icon: Compass },
-  { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "projects", label: "Projects", Icon: FolderGit2 },
   { id: "toolkit", label: "Expertise", Icon: Layers },
-  { id: "github-activity", label: "GitHub", Icon: GitBranch },
-  { id: "leetcode-activity", label: "LeetCode", Icon: Code2 },
+  { id: "projects", label: "Projects", Icon: FolderGit2 },
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "journey", label: "Journey", Icon: Compass },
   { id: "achievements", label: "Achievements", Icon: Trophy },
-  { id: "contact", label: "Contact", Icon: Mail },
+  {
+    id: "github",
+    label: "GitHub",
+    Icon: GitBranch,
+    href: "https://github.com/uiaryanyadav1109-dev",
+    external: true,
+  },
+  {
+    id: "leetcode",
+    label: "LeetCode",
+    Icon: Code2,
+    href: "https://leetcode.com/u/aryanyadav_11/",
+    external: true,
+  },
+  { id: "contact", label: "Contact", Icon: Mail, isCta: true },
 ];
 
 const SCROLL_HIDE_THRESHOLD = 96;
@@ -68,7 +80,7 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
     return () => window.removeEventListener("popstate", handlePopState);
   }, [isCaseStudy]);
 
-  // Throttled scroll detection, smart auto-hide & active-section tracking
+  // Throttled scroll detection, smart auto-hide & DOM-position active-section tracking
   useEffect(() => {
     let rafId = null;
 
@@ -103,18 +115,23 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
         return;
       }
 
-      const anchorOffset = 140;
-      let current = "home";
+      const anchorOffset = 148;
+      let bestId = "home";
+      let bestTop = -Infinity;
+
       for (let i = 0; i < NAV_LINKS.length; i++) {
-        const el = document.getElementById(NAV_LINKS[i].id);
+        const link = NAV_LINKS[i];
+        if (link.external) continue;
+        const el = document.getElementById(link.id);
         if (el) {
           const top = el.getBoundingClientRect().top;
-          if (top <= anchorOffset) {
-            current = NAV_LINKS[i].id;
+          if (top <= anchorOffset && top > bestTop) {
+            bestTop = top;
+            bestId = link.id;
           }
         }
       }
-      setActiveSection(current);
+      setActiveSection(bestId);
     };
 
     const handleScroll = () => {
@@ -215,21 +232,36 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           <ul className="nav-list">
             {NAV_LINKS.map((link, idx) => {
               const Icon = link.Icon;
-              const isActive = activeSection === link.id;
+              const isActive = !link.external && activeSection === link.id;
               return (
                 <li key={link.id} style={{ "--nav-idx": idx }}>
-                  <a
-                    href={`#${link.id}`}
-                    className={`nav-link ${isActive ? "is-active" : ""}`}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleLinkClick(link.id);
-                    }}
-                  >
-                    <Icon size={14} className="nav-link-icon" aria-hidden="true" />
-                    <span>{link.label}</span>
-                  </a>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nav-link"
+                      aria-label={`${link.label} profile (opens in new tab)`}
+                    >
+                      <Icon size={14} className="nav-link-icon" aria-hidden="true" />
+                      <span>{link.label}</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`#${link.id}`}
+                      className={`nav-link ${isActive ? "is-active" : ""} ${
+                        link.isCta ? "is-contact-cta" : ""
+                      }`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(link.id);
+                      }}
+                    >
+                      <Icon size={14} className="nav-link-icon" aria-hidden="true" />
+                      <span>{link.label}</span>
+                    </a>
+                  )}
                 </li>
               );
             })}
@@ -275,22 +307,39 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           <ul className="mobile-nav-list">
             {NAV_LINKS.map((link, idx) => {
               const Icon = link.Icon;
-              const isActive = activeSection === link.id;
+              const isActive = !link.external && activeSection === link.id;
+              const numLabel = String(idx + 1).padStart(2, "0");
               return (
-                <li key={link.id} style={{ animationDelay: `${idx * 35}ms` }}>
-                  <a
-                    href={`#${link.id}`}
-                    className={`mobile-nav-link ${isActive ? "is-active" : ""}`}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleLinkClick(link.id);
-                    }}
-                  >
-                    <span className="mobile-nav-index">0{idx + 1}</span>
-                    <Icon size={16} className="mobile-nav-icon" aria-hidden="true" />
-                    <span className="mobile-nav-title">{link.label}</span>
-                  </a>
+                <li key={link.id} style={{ animationDelay: `${idx * 30}ms` }}>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mobile-nav-link"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <span className="mobile-nav-index">{numLabel}</span>
+                      <Icon size={16} className="mobile-nav-icon" aria-hidden="true" />
+                      <span className="mobile-nav-title">{link.label}</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`#${link.id}`}
+                      className={`mobile-nav-link ${isActive ? "is-active" : ""} ${
+                        link.isCta ? "is-contact-cta" : ""
+                      }`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(link.id);
+                      }}
+                    >
+                      <span className="mobile-nav-index">{numLabel}</span>
+                      <Icon size={16} className="mobile-nav-icon" aria-hidden="true" />
+                      <span className="mobile-nav-title">{link.label}</span>
+                    </a>
+                  )}
                 </li>
               );
             })}

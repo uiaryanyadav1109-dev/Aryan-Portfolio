@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Briefcase,
   Code2,
@@ -43,19 +43,15 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact", Icon: Mail, isCta: true },
 ];
 
-const SCROLL_HIDE_THRESHOLD = 96;
-const SCROLL_DELTA_THRESHOLD = 8;
+const INTERNAL_SECTION_IDS = NAV_LINKS.filter((link) => !link.external).map(
+  (link) => link.id
+);
 
 function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
-  const [hasFocusWithin, setHasFocusWithin] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { isLight, toggleTheme } = useTheme();
-
-  const lastScrollYRef = useRef(0);
-  const programmaticScrollUntilRef = useRef(0);
 
   const hideBrandMonogram = introPhase === "loading" || introPhase === "traveling";
   const headerIntroClass =
@@ -65,90 +61,78 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
       ? "intro-revealing"
       : "intro-settled";
 
-  // Reset scroll hide state on route changes & browser back/forward navigation
+  // Subtle scrolled appearance toggle (no auto-hide)
   useEffect(() => {
-    setIsHidden(false);
-    lastScrollYRef.current = typeof window !== "undefined" ? window.scrollY : 0;
-
-    const handlePopState = () => {
-      setIsHidden(false);
-      setIsOpen(false);
-      lastScrollYRef.current = window.scrollY;
+    const updateScrolled = () => {
+      const next = window.scrollY > 18;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
 
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    updateScrolled();
+
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
+
+  // Close mobile drawer on route changes or browser back/forward navigation
+  useEffect(() => {
+    setIsOpen(false);
+    const handlePopState = () => setIsOpen(false);
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, [isCaseStudy]);
 
-  // Throttled scroll detection, smart auto-hide & DOM-position active-section tracking
+  // Active section tracking via IntersectionObserver
   useEffect(() => {
-    let rafId = null;
+    if (isCaseStudy) {
+      setActiveSection("");
+      return undefined;
+    }
 
-    const updateNavState = () => {
-      rafId = null;
-      const scrollY = Math.max(0, window.scrollY);
-      setIsScrolled(scrollY > 18);
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      return undefined;
+    }
 
-      const now = performance.now();
-      const delta = scrollY - lastScrollYRef.current;
+    const visibleMap = new Map();
 
-      if (scrollY <= SCROLL_HIDE_THRESHOLD) {
-        setIsHidden(false);
-        lastScrollYRef.current = scrollY;
-      } else if (now < programmaticScrollUntilRef.current) {
-        setIsHidden(false);
-        lastScrollYRef.current = scrollY;
-      } else if (Math.abs(delta) >= SCROLL_DELTA_THRESHOLD) {
-        setIsHidden(delta > 0);
-        lastScrollYRef.current = scrollY;
-      }
-
-      if (isCaseStudy) {
-        setActiveSection("");
-        return;
-      }
-
-      const nearBottom =
-        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
-      if (nearBottom) {
-        setActiveSection("contact");
-        return;
-      }
-
-      const anchorOffset = 148;
-      let bestId = "home";
-      let bestTop = -Infinity;
-
-      for (let i = 0; i < NAV_LINKS.length; i++) {
-        const link = NAV_LINKS[i];
-        if (link.external) continue;
-        const el = document.getElementById(link.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top;
-          if (top <= anchorOffset && top > bestTop) {
-            bestTop = top;
-            bestId = link.id;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleMap.set(id, entry.intersectionRatio);
+          } else {
+            visibleMap.delete(id);
           }
+        });
+
+        if (visibleMap.size === 0) return;
+
+        let bestId = null;
+        let bestScore = -1;
+        visibleMap.forEach((ratio, id) => {
+          if (ratio > bestScore) {
+            bestScore = ratio;
+            bestId = id;
+          }
+        });
+
+        if (bestId) {
+          setActiveSection(bestId);
         }
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0, 0.15, 0.4, 0.7],
       }
-      setActiveSection(bestId);
-    };
+    );
 
-    const handleScroll = () => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateNavState);
-      }
-    };
+    INTERNAL_SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    updateNavState();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
+    return () => observer.disconnect();
   }, [isCaseStudy]);
 
   // Prevent background scroll & support Escape-to-close when mobile menu is open
@@ -174,8 +158,6 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
 
   const handleLinkClick = (targetId) => {
     setIsOpen(false);
-    setIsHidden(false);
-    programmaticScrollUntilRef.current = performance.now() + 850;
     if (isCaseStudy && onNavigate) {
       onNavigate(`/#${targetId}`);
       return;
@@ -190,19 +172,9 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
     }
   };
 
-  const effectiveHidden = isHidden && !isOpen && !hasFocusWithin;
-
   return (
     <header
-      className={`site-header ${isScrolled ? "is-scrolled" : ""} ${
-        effectiveHidden ? "is-hidden" : ""
-      } ${headerIntroClass}`}
-      onFocusCapture={() => setHasFocusWithin(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
-          setHasFocusWithin(false);
-        }
-      }}
+      className={`site-header ${isScrolled ? "is-scrolled" : ""} ${headerIntroClass}`}
     >
       <div className="header-container">
         {/* LEFT: AY MONOGRAM + BRAND WORDMARK */}

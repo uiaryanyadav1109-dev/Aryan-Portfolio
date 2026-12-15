@@ -10574,14 +10574,9 @@ textarea:focus-visible,
   object-fit: cover;
   object-position: 50% 60%;
   opacity: 0.24;
-  transform: perspective(1200px)
-    rotateY(calc(var(--ptr-nx, 0) * 2.5deg))
-    rotateX(calc(var(--ptr-ny, 0) * -2deg))
-    translate3d(
-      calc(var(--ptr-nx, 0) * -12px),
+  transform: perspective(1200px) rotateY(calc(var(--ptr-nx, 0) * 2.5deg)) rotateX(calc(var(--ptr-ny, 0) * -2deg)) translate3d(calc(var(--ptr-nx, 0) * -12px),
       calc(var(--ptr-ny, 0) * -8px + var(--scroll-y, 0) * -0.02px),
-      0
-    );
+      0);
   will-change: transform;
   pointer-events: none;
 }
@@ -10703,13 +10698,11 @@ textarea:focus-visible,
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.08) 46%,
-    rgba(182, 243, 106, 0.08) 52%,
-    transparent 68%
-  );
+  background: linear-gradient(115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.08) 46%,
+      rgba(182, 243, 106, 0.08) 52%,
+      transparent 68%);
   transform: translateX(-120%);
   transition: transform 720ms var(--ease-out-expo);
   pointer-events: none;
@@ -10756,12 +10749,10 @@ textarea:focus-visible,
 .footer-bg-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    var(--bg-primary) 0%,
-    rgba(10, 10, 10, 0.72) 45%,
-    var(--bg-primary) 100%
-  );
+  background: linear-gradient(180deg,
+      var(--bg-primary) 0%,
+      rgba(10, 10, 10, 0.72) 45%,
+      var(--bg-primary) 100%);
 }
 
 .footer-ambient-glow {
@@ -10770,11 +10761,9 @@ textarea:focus-visible,
   left: 10%;
   width: 520px;
   height: 320px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(182, 243, 106, 0.08) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(182, 243, 106, 0.08) 0%,
+      transparent 70%);
 }
 
 .footer-watermark-monogram {
@@ -10791,20 +10780,16 @@ textarea:focus-visible,
 }
 
 [data-theme="light"] .footer-bg-scrim {
-  background: linear-gradient(
-    180deg,
-    var(--bg-primary) 0%,
-    rgba(247, 246, 242, 0.78) 45%,
-    var(--bg-primary) 100%
-  );
+  background: linear-gradient(180deg,
+      var(--bg-primary) 0%,
+      rgba(247, 246, 242, 0.78) 45%,
+      var(--bg-primary) 100%);
 }
 
 [data-theme="light"] .footer-ambient-glow {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(75, 124, 16, 0.08) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(75, 124, 16, 0.08) 0%,
+      transparent 70%);
 }
 
 .footer-inner-container {
@@ -11235,11 +11220,9 @@ textarea:focus-visible,
 .journey-spine-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    var(--accent-lime) 0%,
-    rgba(182, 243, 106, 0.65) 100%
-  );
+  background: linear-gradient(to bottom,
+      var(--accent-lime) 0%,
+      rgba(182, 243, 106, 0.65) 100%);
   transform-origin: top center;
   transition: transform 140ms linear;
 }
@@ -11432,11 +11415,9 @@ textarea:focus-visible,
 
 .journey-visual-schematic-wrap {
   padding: 0.65rem 0.75rem 0.35rem;
-  background: radial-gradient(
-    circle at 75% 25%,
-    rgba(182, 243, 106, 0.08),
-    transparent 65%
-  );
+  background: radial-gradient(circle at 75% 25%,
+      rgba(182, 243, 106, 0.08),
+      transparent 65%);
 }
 
 .journey-schematic-svg {
@@ -11659,6 +11640,7 @@ textarea:focus-visible,
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -11964,21 +11946,17 @@ textarea:focus-visible,
   height: 92px;
   transform: translateX(-50%);
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 55% 75% at 50% 0%,
-    rgba(182, 243, 106, 0.05) 0%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse 55% 75% at 50% 0%,
+      rgba(182, 243, 106, 0.05) 0%,
+      transparent 72%);
   transition: background 260ms ease;
   z-index: 0;
 }
 
 .global-lamp-ambient-cone.is-illuminated {
-  background: radial-gradient(
-    ellipse 60% 78% at 50% 0%,
-    rgba(255, 249, 230, 0.42) 0%,
-    transparent 74%
-  );
+  background: radial-gradient(ellipse 60% 78% at 50% 0%,
+      rgba(255, 249, 230, 0.42) 0%,
+      transparent 74%);
 }
 
 /* Pull Switch Hit Target & Tooltip */

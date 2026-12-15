@@ -287,6 +287,13 @@ pre {
   z-index: 900;
   pointer-events: none;
   background: transparent;
+  transform: translateY(0);
+  will-change: transform;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
 }
 
 .header-container {

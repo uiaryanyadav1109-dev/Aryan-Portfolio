@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Code2,
   Compass,
@@ -29,11 +29,19 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact", Icon: Mail },
 ];
 
+const SCROLL_HIDE_THRESHOLD = 96;
+const SCROLL_DELTA_THRESHOLD = 8;
+
 function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [hasFocusWithin, setHasFocusWithin] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { isLight, toggleTheme } = useTheme();
+
+  const lastScrollYRef = useRef(0);
+  const programmaticScrollUntilRef = useRef(0);
 
   const hideBrandMonogram = introPhase === "loading" || introPhase === "traveling";
   const headerIntroClass =
@@ -43,14 +51,43 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
       ? "intro-revealing"
       : "intro-settled";
 
-  // Throttled scroll detection & stable active-section tracking
+  // Reset scroll hide state on route changes & browser back/forward navigation
+  useEffect(() => {
+    setIsHidden(false);
+    lastScrollYRef.current = typeof window !== "undefined" ? window.scrollY : 0;
+
+    const handlePopState = () => {
+      setIsHidden(false);
+      setIsOpen(false);
+      lastScrollYRef.current = window.scrollY;
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isCaseStudy]);
+
+  // Throttled scroll detection, smart auto-hide & active-section tracking
   useEffect(() => {
     let rafId = null;
 
     const updateNavState = () => {
       rafId = null;
-      const scrollY = window.scrollY;
+      const scrollY = Math.max(0, window.scrollY);
       setIsScrolled(scrollY > 18);
+
+      const now = performance.now();
+      const delta = scrollY - lastScrollYRef.current;
+
+      if (scrollY <= SCROLL_HIDE_THRESHOLD) {
+        setIsHidden(false);
+        lastScrollYRef.current = scrollY;
+      } else if (now < programmaticScrollUntilRef.current) {
+        setIsHidden(false);
+        lastScrollYRef.current = scrollY;
+      } else if (Math.abs(delta) >= SCROLL_DELTA_THRESHOLD) {
+        setIsHidden(delta > 0);
+        lastScrollYRef.current = scrollY;
+      }
 
       if (isCaseStudy) {
         setActiveSection("");
@@ -118,6 +155,8 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
 
   const handleLinkClick = (targetId) => {
     setIsOpen(false);
+    setIsHidden(false);
+    programmaticScrollUntilRef.current = performance.now() + 850;
     if (isCaseStudy && onNavigate) {
       onNavigate(`/#${targetId}`);
       return;
@@ -132,8 +171,20 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
     }
   };
 
+  const effectiveHidden = isHidden && !isOpen && !hasFocusWithin;
+
   return (
-    <header className={`site-header ${isScrolled ? "is-scrolled" : ""} ${headerIntroClass}`}>
+    <header
+      className={`site-header ${isScrolled ? "is-scrolled" : ""} ${
+        effectiveHidden ? "is-hidden" : ""
+      } ${headerIntroClass}`}
+      onFocusCapture={() => setHasFocusWithin(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setHasFocusWithin(false);
+        }
+      }}
+    >
       <div className="header-container">
         {/* LEFT: AY MONOGRAM + BRAND WORDMARK */}
         <a

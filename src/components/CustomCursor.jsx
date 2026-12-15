@@ -78,10 +78,6 @@ function CustomCursor() {
     };
 
     const resolveTargetState = (target) => {
-      if (document.querySelector(".global-hanging-lamp.is-dragging")) {
-        return "grabbing";
-      }
-
       if (!(target instanceof Element)) {
         return "default";
       }
@@ -96,10 +92,6 @@ function CustomCursor() {
         )
       ) {
         return "native";
-      }
-
-      if (target.closest(".global-lamp-fixture, .global-lamp-pull-target")) {
-        return isPressedRef.current ? "grabbing" : "grab";
       }
 
       const projectEl = target.closest("[data-cursor='project']");

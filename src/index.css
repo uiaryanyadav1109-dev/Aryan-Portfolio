@@ -588,40 +588,36 @@ pre {
   display: none;
 }
 
-@media (max-width: 1280px) {
-  @media (max-width: 1380px) {
+@media (max-width: 1380px) {
     .nav-link-icon {
       display: none;
     }
 
     .nav-link {
-      padding: 7px 8px;
-      font-size: 0.72rem;
       padding: 6px 7px;
       font-size: 0.71rem;
     }
   }
 
-  @media (max-width: 1080px) {
-    @media (max-width: 1120px) {
-      .site-header {
-        padding: 8px 14px;
-      }
-
-      .desktop-nav {
-        display: none;
-      }
-
-      .mobile-nav-toggle {
-        display: inline-flex;
-      }
-
-      .mobile-nav-drawer {
-        display: flex;
-      }
+  @media (max-width: 1120px) {
+    .site-header {
+      padding: 8px 14px;
     }
 
-    /* Mobile Drawer */
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-nav-toggle {
+      display: inline-flex;
+    }
+
+    .mobile-nav-drawer {
+      display: flex;
+    }
+  }
+
+  /* Mobile Drawer */
     .mobile-nav-drawer {
       position: fixed;
       top: var(--header-height);
@@ -4453,254 +4449,6 @@ pre {
     [data-theme="light"] .notfound-portrait-orb:hover .portrait-mask-container {
       border-color: var(--accent-lime);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 28px rgba(95, 142, 28, 0.28);
-    }
-
-    /* ===================================================================
-   GLOBAL INTERACTIVE HANGING LAMP
-   Universal Dark / Light Theme Controller across the Entire Website
-   =================================================================== */
-
-    .global-hanging-lamp {
-      position: fixed;
-      top: 0;
-      right: clamp(20px, 4.5vw, 64px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 1000;
-      pointer-events: none;
-      user-select: none;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
-    }
-
-    /* Dynamic SVG Ceiling Cable & Movable Assembly */
-    .global-lamp-cable-svg {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .global-lamp-cable-path {
-      stroke: rgba(255, 255, 255, 0.45);
-      transition: stroke 0.35s ease;
-    }
-
-    [data-theme="light"] .global-lamp-cable-path {
-      stroke: rgba(0, 0, 0, 0.42);
-    }
-
-    .global-lamp-movable-assembly {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      will-change: transform;
-      transform-origin: top center;
-    }
-
-    /* Lamp Fixture Group */
-    .global-lamp-fixture {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: auto;
-      cursor: grab;
-      touch-action: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .global-hanging-lamp.is-dragging .global-lamp-fixture {
-      cursor: grabbing;
-    }
-
-    /* Restrained Warm Cone of Light when Lamp is ON */
-    .global-lamp-ambient-cone {
-      position: absolute;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: clamp(240px, 32vw, 380px);
-      height: clamp(320px, 48vh, 480px);
-      clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%);
-      background: radial-gradient(ellipse at 50% 0%,
-          rgba(255, 238, 185, 0.22) 0%,
-          rgba(255, 230, 160, 0.08) 45%,
-          transparent 80%);
-      pointer-events: none;
-      opacity: 0;
-      transform-origin: top center;
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
-    }
-
-    .global-lamp-ambient-cone.is-illuminated {
-      opacity: 1;
-    }
-
-    /* Minimal Architectural Shade Group */
-    .global-lamp-shade-group {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s ease;
-    }
-
-    .global-lamp-fixture:hover .global-lamp-shade-group {
-      transform: translateY(1px);
-    }
-
-    .global-lamp-socket {
-      width: 9px;
-      height: 9px;
-      background: #3A3A3A;
-      border-radius: 2px 2px 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-bottom: none;
-      transition: background 0.35s ease, border-color 0.35s ease;
-    }
-
-    [data-theme="light"] .global-lamp-socket {
-      background: #C4BFB2;
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-
-    .global-lamp-shade-body {
-      width: 46px;
-      height: 23px;
-      clip-path: polygon(24% 0%, 76% 0%, 100% 100%, 0% 100%);
-      background: #1B1B1B;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08);
-      transition: background 0.35s ease, border-color 0.35s ease;
-    }
-
-    [data-theme="light"] .global-lamp-shade-body {
-      background: #DDD9CD;
-      border-color: rgba(0, 0, 0, 0.12);
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.6);
-    }
-
-    .global-lamp-bulb {
-      width: 14px;
-      height: 9px;
-      border-radius: 0 0 8px 8px;
-      background: #2C2C2C;
-      margin-top: -2px;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .lamp-on .global-lamp-bulb {
-      background: #FFF6D6;
-      box-shadow: 0 0 14px rgba(255, 235, 160, 0.95), 0 0 28px rgba(255, 220, 120, 0.5);
-    }
-
-    /* Pull-Wire Interactive Target */
-    .global-lamp-pull-target {
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 0 18px 24px;
-      margin: 0;
-      outline: none;
-      cursor: grab;
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: none;
-    }
-
-    .global-lamp-pull-target:active,
-    .global-hanging-lamp.is-dragging .global-lamp-pull-target {
-      cursor: grabbing;
-    }
-
-    .global-lamp-pull-target:focus-visible {
-      outline: 2px dashed var(--accent-lime);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    /* Spring Physics Stem */
-    .global-pull-wire-stem {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: top center;
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      will-change: transform;
-    }
-
-    /* Bead-Chain Wire */
-    .global-pull-wire-chain {
-      width: 1.5px;
-      height: 48px;
-      background: repeating-linear-gradient(180deg,
-          rgba(255, 255, 255, 0.55) 0px,
-          rgba(255, 255, 255, 0.55) 2.5px,
-          transparent 2.5px,
-          transparent 5px);
-      transition: background 0.35s ease;
-    }
-
-    [data-theme="light"] .global-pull-wire-chain {
-      background: repeating-linear-gradient(180deg,
-          rgba(0, 0, 0, 0.5) 0px,
-          rgba(0, 0, 0, 0.5) 2.5px,
-          transparent 2.5px,
-          transparent 5px);
-    }
-
-    /* Metallic Knob */
-    .global-pull-knob {
-      width: 11px;
-      height: 16px;
-      border-radius: 4px;
-      background: linear-gradient(135deg, #C5FFAA 0%, #B6F36A 60%, #8DC93E 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 8px rgba(182, 243, 106, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .global-lamp-pull-target:hover .global-pull-knob,
-    .global-lamp-pull-target:focus-visible .global-pull-knob {
-      transform: scale(1.18);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 14px rgba(182, 243, 106, 0.65);
-    }
-
-    .global-knob-bead {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    /* Responsive Mobile Adjustments */
-    @media (max-width: 768px) {
-      .global-hanging-lamp {
-        right: 14px;
-      }
-
-      .global-lamp-ceiling-cable {
-        height: 30px;
-      }
-
-      .global-pull-wire-chain {
-        height: 38px;
-      }
-
-      .global-lamp-ambient-cone {
-        width: 200px;
-        height: 280px;
-      }
     }
 
     /* ===================================================================
@@ -8928,39 +8676,6 @@ pre {
       }
     }
 
-    /* Layered Physical Surface Illumination Following the Lamp */
-    .global-lamp-surface-glow {
-      position: absolute;
-      top: -40px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 35%,
-          rgba(182, 243, 106, 0.045) 0%,
-          rgba(255, 255, 255, 0.02) 38%,
-          transparent 72%);
-      opacity: 0.7;
-      transition: opacity 0.35s ease, background 0.35s ease;
-    }
-
-    .global-lamp-surface-glow.is-illuminated {
-      background: radial-gradient(circle at 50% 35%,
-          rgba(255, 232, 165, 0.24) 0%,
-          rgba(255, 224, 140, 0.09) 42%,
-          transparent 74%);
-      opacity: 1;
-    }
-
-    @media (max-width: 768px) {
-      .global-lamp-surface-glow {
-        width: 210px;
-        height: 210px;
-      }
-    }
-
     /* Custom Geometric AY Monogram */
     .ay-monogram {
       display: block;
@@ -11778,203 +11493,6 @@ pre {
     }
 
     /* ===================================================================
-   GLOBAL HANGING LAMP — MINIMAL GEOMETRIC CONTROLLER
-   =================================================================== */
-
-    .global-hanging-lamp {
-      position: fixed;
-      top: 0;
-      right: clamp(14px, 2.4vw, 32px);
-      z-index: 910;
-      pointer-events: none;
-    }
-
-    .global-lamp-movable-assembly {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .global-lamp-fixture {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: auto;
-      cursor: grab;
-      touch-action: none;
-    }
-
-    .global-lamp-fixture:active {
-      cursor: grabbing;
-    }
-
-    .global-lamp-shade-group {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .global-lamp-arch-shade {
-      display: block;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
-      z-index: 2;
-    }
-
-    [data-theme="light"] .global-lamp-arch-shade {
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.12));
-    }
-
-    .lamp-shade-shell {
-      fill: #1f1f22;
-      stroke: rgba(255, 255, 255, 0.12);
-      stroke-width: 1;
-      transition: fill 240ms ease, stroke 240ms ease;
-    }
-
-    [data-theme="light"] .lamp-shade-shell {
-      fill: #f3f0e6;
-      stroke: rgba(20, 20, 20, 0.12);
-    }
-
-    /* Soft Recessed Bulb */
-    .global-lamp-bulb {
-      width: 14px;
-      height: 5px;
-      margin-top: -2px;
-      border-radius: 0 0 8px 8px;
-      background: rgba(182, 243, 106, 0.45);
-      box-shadow: 0 2px 8px rgba(182, 243, 106, 0.18);
-      transition: background 240ms ease, box-shadow 240ms ease;
-      z-index: 1;
-    }
-
-    [data-theme="light"] .global-lamp-bulb {
-      background: #fef3c7;
-      box-shadow: 0 3px 12px rgba(251, 191, 36, 0.32);
-    }
-
-    /* Very Light Ambient Illumination */
-    .global-lamp-ambient-cone {
-      position: absolute;
-      top: 26px;
-      left: 50%;
-      width: 100px;
-      height: 92px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      background: radial-gradient(ellipse 55% 75% at 50% 0%,
-          rgba(182, 243, 106, 0.05) 0%,
-          transparent 72%);
-      transition: background 260ms ease;
-      z-index: 0;
-    }
-
-    .global-lamp-ambient-cone.is-illuminated {
-      background: radial-gradient(ellipse 60% 78% at 50% 0%,
-          rgba(255, 249, 230, 0.42) 0%,
-          transparent 74%);
-    }
-
-    /* Pull Switch Hit Target & Tooltip */
-    .global-lamp-pull-target {
-      position: relative;
-      pointer-events: auto;
-      display: flex;
-      justify-content: center;
-      min-width: 40px;
-      min-height: 48px;
-      padding: 2px 10px 8px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    .global-lamp-pull-target:focus-visible {
-      outline: 2px solid var(--accent-lime);
-      outline-offset: 2px;
-      border-radius: var(--radius-sm);
-    }
-
-    .global-lamp-tooltip {
-      position: absolute;
-      right: calc(100% + 8px);
-      top: 50%;
-      transform: translateY(-50%) translateX(4px);
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-      background: rgba(18, 18, 20, 0.9);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    [data-theme="light"] .global-lamp-tooltip {
-      background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-
-    .global-lamp-pull-target:hover .global-lamp-tooltip,
-    .global-lamp-pull-target:focus-visible .global-lamp-tooltip {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .global-pull-wire-stem {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .global-pull-wire-chain {
-      width: 1.5px;
-      height: 22px;
-      background: rgba(255, 255, 255, 0.3);
-      transform-origin: top center;
-      transition: transform 300ms cubic-bezier(0.22, 1.3, 0.36, 1);
-    }
-
-    [data-theme="light"] .global-pull-wire-chain {
-      background: rgba(20, 20, 20, 0.28);
-    }
-
-    .global-pull-knob {
-      width: 8px;
-      height: 12px;
-      border-radius: 999px;
-      background: var(--accent-lime);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 2px 6px rgba(182, 243, 106, 0.28);
-      display: grid;
-      place-items: center;
-      transition: transform 300ms cubic-bezier(0.22, 1.3, 0.36, 1);
-    }
-
-    .global-knob-bead {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .global-hanging-lamp {
-        right: 8px;
-        transform: scale(0.88);
-        transform-origin: top right;
-      }
-
-      .global-lamp-tooltip {
-        display: none;
-      }
-    }
-
-    /* ===================================================================
    DEDICATED EXPERIENCE SECTION
    =================================================================== */
 
@@ -12308,43 +11826,6 @@ pre {
       .experience-facts-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    /* 3D Ceiling Mount & Bending Cable */
-    .global-lamp-ceiling-mount {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 4px;
-      border-radius: 0 0 4px 4px;
-      background: linear-gradient(90deg, #27272a, #52525b, #27272a);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      z-index: 2;
-    }
-
-    [data-theme="light"] .global-lamp-ceiling-mount {
-      background: linear-gradient(90deg, #9f9b90, #d6d3c9, #9f9b90);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
-    }
-
-    .global-lamp-cable-svg {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      overflow: visible;
-      z-index: 1;
-    }
-
-    .global-lamp-cable-path {
-      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.55));
-    }
-
-    [data-theme="light"] .global-lamp-cable-path {
-      filter: drop-shadow(1px 2px 2px rgba(15, 23, 42, 0.18));
     }
 
     /* ===================================================================

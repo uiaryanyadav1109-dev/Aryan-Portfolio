@@ -13,7 +13,6 @@ import {
   Sun,
   Trophy,
   User,
-  Users,
   X,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
@@ -26,7 +25,6 @@ const NAV_ICONS = {
   expertise: Layers,
   projects: FolderGit2,
   experience: Briefcase,
-  people: Users,
   journey: Compass,
   achievements: Trophy,
   github: GitBranch,

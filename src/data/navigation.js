@@ -49,14 +49,6 @@ export const NAV_ITEMS = [
     showInFooter: true,
   },
   {
-    id: "people",
-    label: "People",
-    iconKey: "people",
-    external: false,
-    trackActive: true,
-    showInFooter: true,
-  },
-  {
     id: "journey",
     label: "Journey",
     iconKey: "journey",

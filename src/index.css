@@ -11559,6 +11559,10 @@ pre {
       gap: 1.5rem;
     }
 
+    .experience-editorial-grid.is-single {
+      grid-template-columns: minmax(0, 760px);
+    }
+
     .experience-card {
       display: flex;
       flex-direction: column;
@@ -11607,12 +11611,6 @@ pre {
       letter-spacing: 0.06em;
       color: var(--text-primary);
       flex-shrink: 0;
-    }
-
-    .experience-org-mark.tone-scheduled {
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.08);
     }
 
     .experience-org-mark.tone-participating {
@@ -11671,12 +11669,6 @@ pre {
       height: 6px;
       border-radius: 50%;
       background: currentColor;
-    }
-
-    .experience-status-badge.tone-scheduled {
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.1);
-      color: #38bdf8;
     }
 
     .experience-status-badge.tone-participating {
@@ -11850,13 +11842,6 @@ pre {
 
     [data-theme="light"] .experience-card:hover {
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    [data-theme="light"] .experience-org-mark.tone-scheduled,
-    [data-theme="light"] .experience-status-badge.tone-scheduled {
-      color: #0369a1;
-      border-color: rgba(3, 105, 161, 0.3);
-      background: rgba(3, 105, 161, 0.08);
     }
 
     [data-theme="light"] .experience-org-mark.tone-participating,
@@ -12128,14 +12113,6 @@ pre {
     .featured-project-block.layout-focusflow:hover { border-color: var(--accent-coral-border); }
     .featured-project-block.layout-civic .project-order,
     .featured-project-block.layout-focusflow .project-order { color: var(--accent-coral); }
-
-    /* Experience: Scheduled Internship (Teal) */
-    .experience-org-mark.tone-scheduled,
-    .experience-status-badge.tone-scheduled {
-      border-color: var(--accent-teal-border);
-      background: var(--accent-teal-muted);
-      color: var(--accent-teal);
-    }
 
     /* Journey: Education (Indigo), In-Development (Amber) */
     .journey-cat-badge.cat-education {

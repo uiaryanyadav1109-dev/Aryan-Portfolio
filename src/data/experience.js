@@ -1,31 +1,5 @@
 export const experienceEntries = [
   {
-    id: "devnest-internship",
-    organization: "Devnest",
-    monogram: "DN",
-    role: "Full Stack Development Intern",
-    program: null,
-    workType: "Remote Internship",
-    category: "Internship",
-    offerDate: "12 December 2026",
-    joiningDate: "16 December 2026",
-    periodLabel: "Joining 16 Dec 2026",
-    status: "Joining Scheduled",
-    statusTone: "scheduled",
-    description:
-      "Selected for a remote Full Stack Development Internship at Devnest.",
-    details: [
-      { label: "Organization", value: "Devnest" },
-      { label: "Role", value: "Full Stack Development Intern" },
-      { label: "Work Type", value: "Remote Internship" },
-      { label: "Offer Letter Received", value: "12 December 2026" },
-      { label: "Joining Date", value: "16 December 2026" },
-      { label: "Status", value: "Joining Scheduled" },
-    ],
-    acknowledgements: [],
-    links: [],
-  },
-  {
     id: "ecwoc-2027",
     organization: "Elite Coders",
     monogram: "EC",

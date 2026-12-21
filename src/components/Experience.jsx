@@ -45,14 +45,17 @@ export default function Experience() {
           </h2>
 
           <p className="editorial-lead">
-            Professional internship selection and open-source program
-            participation focused on full-stack engineering and collaborative
-            software development.
+            Open-source program participation focused on collaborative software
+            engineering and community-driven development.
           </p>
         </div>
 
-        {/* TWO EDITORIAL EXPERIENCE CARDS */}
-        <div className="experience-editorial-grid">
+        {/* EXPERIENCE CARDS */}
+        <div
+          className={`experience-editorial-grid${
+            experienceEntries.length === 1 ? " is-single" : ""
+          }`}
+        >
           {experienceEntries.map((item, idx) => {
             const isExpanded = Boolean(expandedIds[item.id]);
             const panelId = `experience-details-${item.id}`;

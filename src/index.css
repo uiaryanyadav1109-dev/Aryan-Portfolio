@@ -12146,6 +12146,12 @@ pre {
       color: var(--accent-teal);
     }
 
+    .outcome-tag.outcome-organizer {
+      border-color: var(--accent-indigo-border);
+      background: var(--accent-indigo-muted);
+      color: var(--accent-indigo);
+    }
+
     /* LeetCode Difficulty Accents */
     .lc-stat-card.diff-easy .lc-stat-value,
     .lc-diff-easy { color: var(--accent-teal); }

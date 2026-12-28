@@ -9,7 +9,6 @@ import LeetCodeActivity from "./components/LeetCodeActivity";
 import About from "./components/About";
 import JourneyTimeline from "./components/JourneyTimeline";
 import Experience from "./components/Experience";
-import PeopleBehindBuilds from "./components/PeopleBehindBuilds";
 import Achievements from "./components/Achievements";
 import Toolkit from "./components/Toolkit";
 import Contact from "./components/Contact";
@@ -281,7 +280,6 @@ function AppContent() {
               <Toolkit />
               <Projects onOpenProject={(id) => navigateTo(`/projects/${id}`)} />
               <Experience />
-              <PeopleBehindBuilds />
               <JourneyTimeline
                 onOpenProject={(id) => navigateTo(`/projects/${id}`)}
                 onNavigate={navigateTo}

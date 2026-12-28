@@ -12293,6 +12293,287 @@ pre {
       cursor: not-allowed;
     }
 
+    /* ===================================================================
+       DAILY INSPIRATION — EDITORIAL QUOTE SECTION
+       =================================================================== */
+
+    .inspiration-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .inspiration-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: pageViewEnter 240ms var(--ease-out-expo) both;
+    }
+
+    [data-theme="light"] .inspiration-card {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .inspiration-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .inspiration-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .inspiration-category-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-lime-border);
+      background: var(--accent-lime-muted);
+    }
+
+    [data-theme="light"] .inspiration-category-tag {
+      color: #386B0B;
+      border-color: rgba(56, 107, 11, 0.3);
+    }
+
+    .inspiration-theme-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+    }
+
+    .inspiration-daily-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .inspiration-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-lime);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    [data-theme="light"] .inspiration-return-btn {
+      color: #386B0B;
+    }
+
+    .inspiration-blockquote {
+      position: relative;
+      margin: 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--accent-lime);
+    }
+
+    .inspiration-quote-mark {
+      font-family: var(--font-heading);
+      font-size: 2.6rem;
+      line-height: 0.8;
+      color: var(--accent-lime);
+      opacity: 0.45;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .inspiration-quote-text {
+      font-family: var(--font-heading);
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      line-height: 1.48;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .inspiration-attribution {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .inspiration-author {
+      font-style: normal;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .inspiration-author-bio {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .inspiration-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .inspiration-source-link:hover {
+      border-color: var(--accent-lime-border);
+      color: var(--accent-lime);
+    }
+
+    .inspiration-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .inspiration-nav-group,
+    .inspiration-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .inspiration-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.45rem 0.8rem;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .inspiration-ctrl-btn:hover,
+    .inspiration-ctrl-btn.is-saved {
+      border-color: var(--accent-lime-border);
+      color: var(--accent-lime);
+    }
+
+    [data-theme="light"] .inspiration-ctrl-btn:hover,
+    [data-theme="light"] .inspiration-ctrl-btn.is-saved {
+      color: #386B0B;
+      border-color: rgba(56, 107, 11, 0.35);
+    }
+
+    .inspiration-history-drawer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .inspiration-history-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .inspiration-history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .inspiration-history-item {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inspiration-history-item:hover {
+      border-color: var(--accent-lime-border);
+    }
+
+    .history-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-lime);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .history-date {
+      color: #386B0B;
+    }
+
+    .history-quote-preview {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inspiration-empty-msg {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .inspiration-card {
+        padding: 1.35rem 1.15rem;
+      }
+
+      .inspiration-blockquote {
+        padding-left: 1rem;
+      }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       .snowfall-canvas {

@@ -12163,16 +12163,8 @@ pre {
     .lc-diff-hard { color: var(--accent-rose); }
 
     /* ===================================================================
-       SUBTLE ATMOSPHERIC SNOWFALL LAYER & NAVBAR TOGGLE
+       CANVAS 2D SNOWFALL LAYER & NAVBAR SETTINGS POPOVER
        =================================================================== */
-
-    :root {
-      --snow-color: rgba(235, 240, 245, 0.85);
-    }
-
-    [data-theme="light"] {
-      --snow-color: rgba(100, 116, 139, 0.55);
-    }
 
     .portfolio-app-root > main,
     .portfolio-app-root > footer {
@@ -12180,54 +12172,17 @@ pre {
       z-index: 2;
     }
 
-    .snowfall-layer {
+    .snowfall-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
-      overflow: hidden;
     }
 
-    .snowflake-particle {
-      position: absolute;
-      top: -12px;
-      border-radius: 50%;
-      background-color: var(--snow-color);
-      will-change: transform;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    .snowflake-particle.drift-left {
-      animation-name: snowFallLeft;
-    }
-
-    .snowflake-particle.drift-right {
-      animation-name: snowFallRight;
-    }
-
-    @keyframes snowFallLeft {
-      0% {
-        transform: translate3d(0, -10px, 0);
-      }
-      50% {
-        transform: translate3d(-24px, 52vh, 0);
-      }
-      100% {
-        transform: translate3d(-10px, 105vh, 0);
-      }
-    }
-
-    @keyframes snowFallRight {
-      0% {
-        transform: translate3d(0, -10px, 0);
-      }
-      50% {
-        transform: translate3d(24px, 52vh, 0);
-      }
-      100% {
-        transform: translate3d(10px, 105vh, 0);
-      }
+    .navbar-snow-wrap {
+      position: relative;
     }
 
     .navbar-snow-btn.is-active {
@@ -12240,9 +12195,107 @@ pre {
       border-color: rgba(56, 107, 11, 0.35);
     }
 
+    .navbar-snow-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 224px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    [data-theme="light"] .navbar-snow-popover {
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    .snow-pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .snow-pop-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .snow-pop-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .snow-pop-toggle {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .snow-pop-toggle.is-on {
+      border-color: var(--accent-lime-border);
+      background: var(--accent-lime-muted);
+      color: var(--accent-lime);
+    }
+
+    [data-theme="light"] .snow-pop-toggle.is-on {
+      color: #386B0B;
+      border-color: rgba(56, 107, 11, 0.35);
+    }
+
+    .snow-pop-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .snow-pop-pill {
+      padding: 4px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+
+    .snow-pop-pill.is-selected {
+      border-color: var(--accent-lime-border);
+      background: var(--accent-lime-muted);
+      color: var(--accent-lime);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .snow-pop-pill.is-selected {
+      color: #386B0B;
+    }
+
+    .snow-pop-toggle:disabled,
+    .snow-pop-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-      .snowfall-layer {
+      .snowfall-canvas {
         display: none !important;
       }
 

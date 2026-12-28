@@ -32,20 +32,33 @@ function AppContent() {
     return isInitialHome ? "loading" : "done";
   });
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [snowEnabled, setSnowEnabled] = useState(() => {
-    if (typeof window === "undefined") return true;
+  const [snowSettings, setSnowSettings] = useState(() => {
+    const defaults = { enabled: true, intensity: "medium", windEnabled: true };
+    if (typeof window === "undefined") return defaults;
     try {
-      return localStorage.getItem("snowfall_enabled") !== "false";
+      const enabled = localStorage.getItem("snowfall_enabled") !== "false";
+      const intensity = localStorage.getItem("snowfall_intensity");
+      const windEnabled = localStorage.getItem("snowfall_wind") !== "false";
+      return {
+        enabled,
+        intensity:
+          intensity === "low" || intensity === "medium" || intensity === "high"
+            ? intensity
+            : "medium",
+        windEnabled,
+      };
     } catch {
-      return true;
+      return defaults;
     }
   });
 
-  const toggleSnow = () => {
-    setSnowEnabled((prev) => {
-      const next = !prev;
+  const updateSnowSettings = (patch) => {
+    setSnowSettings((prev) => {
+      const next = { ...prev, ...patch };
       try {
-        localStorage.setItem("snowfall_enabled", String(next));
+        localStorage.setItem("snowfall_enabled", String(next.enabled));
+        localStorage.setItem("snowfall_intensity", next.intensity);
+        localStorage.setItem("snowfall_wind", String(next.windEnabled));
       } catch {
         /* noop */
       }
@@ -190,7 +203,11 @@ function AppContent() {
   if (isNotFound) {
     return (
       <div className="portfolio-app-root notfound-root">
-        <Snowfall enabled={snowEnabled} />
+        <Snowfall
+          enabled={snowSettings.enabled}
+          intensity={snowSettings.intensity}
+          windEnabled={snowSettings.windEnabled}
+        />
         <CustomCursor />
         <NotFound onNavigate={navigateTo} />
       </div>
@@ -204,7 +221,11 @@ function AppContent() {
   return (
     <div className="portfolio-app-root">
       {/* SUBTLE ATMOSPHERIC SNOWFALL OVER BACKGROUND */}
-      <Snowfall enabled={snowEnabled} />
+      <Snowfall
+        enabled={snowSettings.enabled}
+        intensity={snowSettings.intensity}
+        windEnabled={snowSettings.windEnabled}
+      />
 
       {/* HARDWARE-ACCELERATED CUSTOM CURSOR (DESKTOP) */}
       <CustomCursor />
@@ -237,8 +258,8 @@ function AppContent() {
         isCaseStudy={Boolean(activeProjectId || isAchievementsPage)}
         onNavigate={navigateTo}
         introPhase={introPhase}
-        snowEnabled={snowEnabled}
-        onToggleSnow={toggleSnow}
+        snowSettings={snowSettings}
+        onUpdateSnowSettings={updateSnowSettings}
       />
 
       {/* MAIN CONTENT STACK */}

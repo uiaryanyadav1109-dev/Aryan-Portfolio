@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   Code2,
@@ -39,13 +39,33 @@ function Navbar({
   isCaseStudy = false,
   onNavigate,
   introPhase = "done",
-  snowEnabled = true,
-  onToggleSnow,
+  snowSettings,
+  onUpdateSnowSettings,
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [snowOpen, setSnowOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const snowRef = useRef(null);
   const { isLight, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    if (!snowOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setSnowOpen(false);
+    };
+    const onDown = (e) => {
+      if (snowRef.current && !snowRef.current.contains(e.target)) {
+        setSnowOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onDown);
+    };
+  }, [snowOpen]);
 
   const hideBrandMonogram = introPhase === "loading" || introPhase === "traveling";
   const headerIntroClass =
@@ -234,19 +254,78 @@ function Navbar({
           </ul>
         </nav>
 
-        {/* RIGHT: SNOWFALL TOGGLE, THEME TOGGLE & MOBILE DRAWER TRIGGER */}
+        {/* RIGHT: SNOWFALL SETTINGS POPOVER, THEME TOGGLE & MOBILE DRAWER TRIGGER */}
         <div className="header-actions">
-          {onToggleSnow && (
-            <button
-              type="button"
-              className={`navbar-theme-btn navbar-snow-btn ${snowEnabled ? "is-active" : ""}`}
-              onClick={onToggleSnow}
-              aria-pressed={snowEnabled}
-              aria-label={snowEnabled ? "Disable snowfall effect" : "Enable snowfall effect"}
-              title={snowEnabled ? "Disable snowfall" : "Enable snowfall"}
-            >
-              <Snowflake size={15} aria-hidden="true" />
-            </button>
+          {snowSettings && onUpdateSnowSettings && (
+            <div ref={snowRef} className="navbar-snow-wrap">
+              <button
+                type="button"
+                className={`navbar-theme-btn navbar-snow-btn ${snowSettings.enabled ? "is-active" : ""}`}
+                onClick={() => setSnowOpen((v) => !v)}
+                aria-expanded={snowOpen}
+                aria-haspopup="dialog"
+                aria-label="Snowfall settings"
+                title="Snowfall settings"
+              >
+                <Snowflake size={15} aria-hidden="true" />
+              </button>
+
+              {snowOpen && (
+                <div
+                  role="dialog"
+                  aria-label="Snowfall controls"
+                  className="navbar-snow-popover"
+                >
+                  <div className="snow-pop-row">
+                    <span className="snow-pop-label">Snowfall</span>
+                    <button
+                      type="button"
+                      className={`snow-pop-toggle ${snowSettings.enabled ? "is-on" : ""}`}
+                      onClick={() =>
+                        onUpdateSnowSettings({ enabled: !snowSettings.enabled })
+                      }
+                      aria-pressed={snowSettings.enabled}
+                    >
+                      {snowSettings.enabled ? "ON" : "OFF"}
+                    </button>
+                  </div>
+
+                  <div className="snow-pop-group">
+                    <span className="snow-pop-label">Intensity</span>
+                    <div className="snow-pop-pills" role="group" aria-label="Snowfall intensity">
+                      {["low", "medium", "high"].map((lvl) => (
+                        <button
+                          key={lvl}
+                          type="button"
+                          disabled={!snowSettings.enabled}
+                          onClick={() => onUpdateSnowSettings({ intensity: lvl })}
+                          className={`snow-pop-pill ${
+                            snowSettings.intensity === lvl ? "is-selected" : ""
+                          }`}
+                        >
+                          {lvl[0].toUpperCase() + lvl.slice(1)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="snow-pop-row">
+                    <span className="snow-pop-label">Wind Gusts</span>
+                    <button
+                      type="button"
+                      disabled={!snowSettings.enabled}
+                      className={`snow-pop-toggle ${snowSettings.windEnabled ? "is-on" : ""}`}
+                      onClick={() =>
+                        onUpdateSnowSettings({ windEnabled: !snowSettings.windEnabled })
+                      }
+                      aria-pressed={snowSettings.windEnabled}
+                    >
+                      {snowSettings.windEnabled ? "ON" : "OFF"}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
 
           <button

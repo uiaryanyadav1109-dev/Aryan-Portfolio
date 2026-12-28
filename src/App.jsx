@@ -17,6 +17,7 @@ import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
 import NotFound from "./components/NotFound";
 import Snowfall from "./components/Snowfall";
+import DailyInspiration from "./components/DailyInspiration";
 
 import CustomCursor from "./components/CustomCursor";
 
@@ -288,6 +289,7 @@ function AppContent() {
               <Achievements onOpenAll={() => navigateTo("/achievements")} />
               <GitHubActivity />
               <LeetCodeActivity />
+              <DailyInspiration />
               <Contact />
             </>
           )}

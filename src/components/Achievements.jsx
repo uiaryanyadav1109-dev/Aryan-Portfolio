@@ -8,7 +8,7 @@ import {
 /**
  * ARYAN YADAV — ACHIEVEMENTS & TECHNICAL EXPERIENCE
  * Curated minimal lists on the homepage distinguishing Shortlisted,
- * Participant, and Certificate completion outcomes without gallery clutter.
+ * Participant, Organizer, and Certificate completion outcomes.
  */
 export default function Achievements({ onOpenAll }) {
   const featuredHackathons = hackathonExperiences.filter((h) => h.featured);
@@ -38,8 +38,8 @@ export default function Achievements({ onOpenAll }) {
                 <SplitRevealText text="Competitions & Credentials." highlight="Credentials" />
               </h2>
               <p className="editorial-lead">
-                Verified hackathon participation, national shortlist results, and
-                selected technical training.
+                Verified hackathon recognition, competitions, open-source
+                participation, and selected certifications.
               </p>
             </div>
 
@@ -52,7 +52,7 @@ export default function Achievements({ onOpenAll }) {
                 }}
                 className="achievements-all-link"
               >
-                <span>Full Experience &amp; Credentials</span>
+                <span>All Categories &amp; Credentials</span>
                 <ArrowRight size={14} />
               </a>
             )}
@@ -61,9 +61,9 @@ export default function Achievements({ onOpenAll }) {
 
         {/* TWO-COLUMN CURATED LISTS */}
         <div className="achievements-columns">
-          {/* LEFT: HACKATHONS & COMPETITIONS */}
+          {/* LEFT: HACKATHON RECOGNITION & COMPETITIONS */}
           <div className="achievements-col">
-            <h3 className="achievements-subhead">Hackathons &amp; Competitions</h3>
+            <h3 className="achievements-subhead">Hackathons &amp; Recognition</h3>
             <div className="curated-list">
               {featuredHackathons.map((item) => (
                 <div key={item.id} className="curated-row">

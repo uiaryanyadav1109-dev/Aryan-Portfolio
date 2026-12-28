@@ -1,20 +1,30 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, GraduationCap } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowUpRight, GraduationCap, Search } from "lucide-react";
 import {
   educationRecord,
   hackathonExperiences,
   selectedCertifications,
 } from "../data/achievements";
+import { experienceEntries } from "../data/experience";
 
-const ARCHIVE_FILTERS = ["All", "Hackathons", "Certifications", "Shortlisted"];
+const ARCHIVE_FILTERS = [
+  "All",
+  "Hackathon Recognition",
+  "Hackathons",
+  "Open Source",
+  "Technical Events",
+  "Certifications",
+];
 
 /**
  * Dedicated Achievements & Credentials Archive (/achievements).
- * Separates Hackathons & Competitions from Certifications & Learning Tracks
- * with interactive filtering and verified links.
+ * Organized into Hackathon Recognition, Hackathons & Competitions,
+ * Open-Source Contributions, Technical Events & Community, and Certifications.
  */
 export default function AchievementsPage({ onNavigate }) {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [query, setQuery] = useState("");
+
   const basePrefix =
     typeof window !== "undefined" &&
     window.location.pathname.startsWith("/aryan-portfolio")
@@ -32,18 +42,73 @@ export default function AchievementsPage({ onNavigate }) {
     };
   }, []);
 
+  const q = query.trim().toLowerCase();
+  const matchesQuery = (fields) =>
+    !q || fields.some((f) => f && String(f).toLowerCase().includes(q));
+
+  const recognitionItems = useMemo(
+    () =>
+      hackathonExperiences.filter(
+        (h) =>
+          h.category === "Hackathon Recognition" &&
+          matchesQuery([h.title, h.organization, h.role, h.summary, h.project])
+      ),
+    [q]
+  );
+
+  const hackathonItems = useMemo(
+    () =>
+      hackathonExperiences.filter(
+        (h) =>
+          h.category === "Hackathons & Competitions" &&
+          matchesQuery([h.title, h.organization, h.role, h.summary, h.project])
+      ),
+    [q]
+  );
+
+  const communityEvents = useMemo(
+    () =>
+      hackathonExperiences.filter(
+        (h) =>
+          h.category === "Technical Events & Community" &&
+          matchesQuery([h.title, h.organization, h.role, h.summary])
+      ),
+    [q]
+  );
+
+  const openSourceItems = useMemo(
+    () =>
+      experienceEntries.filter(
+        (e) =>
+          e.category === "Open Source" &&
+          matchesQuery([e.organization, e.program, e.role, e.description])
+      ),
+    [q]
+  );
+
+  const filteredCerts = useMemo(
+    () =>
+      selectedCertifications.filter((c) =>
+        matchesQuery([c.title, c.organization, c.detail, c.date])
+      ),
+    [q]
+  );
+
+  const showRecognition =
+    (activeFilter === "All" || activeFilter === "Hackathon Recognition") &&
+    recognitionItems.length > 0;
   const showHackathons =
-    activeFilter === "All" ||
-    activeFilter === "Hackathons" ||
-    activeFilter === "Shortlisted";
-
+    (activeFilter === "All" || activeFilter === "Hackathons") &&
+    hackathonItems.length > 0;
+  const showOpenSource =
+    (activeFilter === "All" || activeFilter === "Open Source") &&
+    openSourceItems.length > 0;
+  const showCommunity =
+    (activeFilter === "All" || activeFilter === "Technical Events") &&
+    communityEvents.length > 0;
   const showCertifications =
-    activeFilter === "All" || activeFilter === "Certifications";
-
-  const visibleHackathons =
-    activeFilter === "Shortlisted"
-      ? hackathonExperiences.filter((h) => h.outcome === "Shortlisted")
-      : hackathonExperiences;
+    (activeFilter === "All" || activeFilter === "Certifications") &&
+    filteredCerts.length > 0;
 
   return (
     <article className="project-case-page">
@@ -69,8 +134,8 @@ export default function AchievementsPage({ onNavigate }) {
           </div>
           <h1 className="case-main-title">Achievements &amp; Credentials</h1>
           <p className="case-tagline">
-            Complete record of university education, competitive hackathons, and
-            verified certifications.
+            Verified hackathon recognition, competitions, open-source participation,
+            technical events, and certifications.
           </p>
 
           <div className="archive-filter-bar" role="tablist" aria-label="Filter credentials">
@@ -87,12 +152,42 @@ export default function AchievementsPage({ onNavigate }) {
               </button>
             ))}
           </div>
+
+          <div style={{ marginTop: "14px", maxWidth: "360px", position: "relative" }}>
+            <Search
+              size={14}
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "12px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                opacity: 0.6,
+              }}
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search events, roles, or issuers..."
+              aria-label="Search achievements and certifications"
+              style={{
+                width: "100%",
+                padding: "8px 12px 8px 34px",
+                borderRadius: "var(--radius-sm)",
+                border: "1px solid var(--border-subtle)",
+                background: "var(--bg-surface)",
+                color: "var(--text-primary)",
+                fontSize: "0.84rem",
+              }}
+            />
+          </div>
         </header>
 
         {/* EDUCATION */}
         <section className="case-doc-section">
           <div className="case-section-label">
-            <span>01</span> Education
+            <span>00</span> Education
           </div>
           <div className="case-highlight-panel">
             <div className="edu-header-row">
@@ -113,14 +208,14 @@ export default function AchievementsPage({ onNavigate }) {
           </div>
         </section>
 
-        {/* HACKATHONS & COMPETITIONS */}
-        {showHackathons && (
+        {/* 1. HACKATHON RECOGNITION */}
+        {showRecognition && (
           <section className="case-doc-section">
             <div className="case-section-label">
-              <span>02</span> Hackathons &amp; Competitions ({visibleHackathons.length})
+              <span>01</span> Hackathon Recognition ({recognitionItems.length})
             </div>
             <div className="curated-list">
-              {visibleHackathons.map((item) => (
+              {recognitionItems.map((item) => (
                 <div key={item.id} className="curated-row">
                   <div className="curated-row-top">
                     <span className="curated-org">{item.organization}</span>
@@ -128,9 +223,7 @@ export default function AchievementsPage({ onNavigate }) {
                   </div>
                   <div className="curated-title-line">
                     <h3 className="curated-title">{item.title}</h3>
-                    <span
-                      className={`outcome-tag outcome-${item.outcome.toLowerCase()}`}
-                    >
+                    <span className={`outcome-tag outcome-${item.outcome.toLowerCase()}`}>
                       {item.outcome}
                     </span>
                   </div>
@@ -155,14 +248,125 @@ export default function AchievementsPage({ onNavigate }) {
           </section>
         )}
 
-        {/* CERTIFICATIONS & LEARNING TRACKS */}
+        {/* 2. HACKATHONS & COMPETITIONS */}
+        {showHackathons && (
+          <section className="case-doc-section">
+            <div className="case-section-label">
+              <span>02</span> Hackathons &amp; Competitions ({hackathonItems.length})
+            </div>
+            <div className="curated-list">
+              {hackathonItems.map((item) => (
+                <div key={item.id} className="curated-row">
+                  <div className="curated-row-top">
+                    <span className="curated-org">{item.organization}</span>
+                    <span className="curated-date">{item.date}</span>
+                  </div>
+                  <div className="curated-title-line">
+                    <h3 className="curated-title">{item.title}</h3>
+                    <span className={`outcome-tag outcome-${item.outcome.toLowerCase()}`}>
+                      {item.outcome}
+                    </span>
+                  </div>
+                  <div className="curated-role">
+                    {item.role} · {item.outcomeDetail}
+                  </div>
+                  <p className="curated-summary">{item.summary}</p>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="curated-verify-link"
+                    >
+                      <span>{item.linkLabel || "View Repository"}</span>
+                      <ArrowUpRight size={12} />
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 3. OPEN-SOURCE CONTRIBUTIONS */}
+        {showOpenSource && (
+          <section className="case-doc-section">
+            <div className="case-section-label">
+              <span>03</span> Open-Source Contributions ({openSourceItems.length})
+            </div>
+            <div className="curated-list">
+              {openSourceItems.map((entry) => (
+                <div key={entry.id} className="curated-row">
+                  <div className="curated-row-top">
+                    <span className="curated-org">{entry.organization}</span>
+                    <span className="curated-date">{entry.periodLabel}</span>
+                  </div>
+                  <div className="curated-title-line">
+                    <h3 className="curated-title">{entry.program || entry.role}</h3>
+                    <span className="outcome-tag outcome-participant">
+                      {entry.status}
+                    </span>
+                  </div>
+                  <div className="curated-role">{entry.role}</div>
+                  <p className="curated-summary">{entry.description}</p>
+                  {entry.acknowledgements?.length > 0 && (
+                    <div className="curated-role" style={{ marginTop: "6px" }}>
+                      Acknowledgements:{" "}
+                      {entry.acknowledgements.map((a) => `${a.name} (${a.role})`).join(" · ")}
+                    </div>
+                  )}
+                  <a
+                    href="https://github.com/uiaryanyadav1109-dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="curated-verify-link"
+                  >
+                    <span>GitHub Profile</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 4. TECHNICAL EVENTS & COMMUNITY */}
+        {showCommunity && (
+          <section className="case-doc-section">
+            <div className="case-section-label">
+              <span>04</span> Technical Events &amp; Community ({communityEvents.length})
+            </div>
+            <div className="curated-list">
+              {communityEvents.map((item) => (
+                <div key={item.id} className="curated-row">
+                  <div className="curated-row-top">
+                    <span className="curated-org">{item.organization}</span>
+                    <span className="curated-date">{item.date}</span>
+                  </div>
+                  <div className="curated-title-line">
+                    <h3 className="curated-title">{item.title}</h3>
+                    <span className={`outcome-tag outcome-${item.outcome.toLowerCase()}`}>
+                      {item.outcome}
+                    </span>
+                  </div>
+                  <div className="curated-role">
+                    {item.role} · {item.outcomeDetail}
+                  </div>
+                  <p className="curated-summary">{item.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 5. CERTIFICATIONS */}
         {showCertifications && (
           <section className="case-doc-section">
             <div className="case-section-label">
-              <span>03</span> Certifications &amp; Learning Tracks ({selectedCertifications.length})
+              <span>05</span> Certifications ({filteredCerts.length})
             </div>
             <div className="curated-list">
-              {selectedCertifications.map((cert) => (
+              {filteredCerts.map((cert) => (
                 <div key={cert.id} className="curated-row">
                   <div className="curated-row-top">
                     <span className="curated-org">{cert.organization}</span>

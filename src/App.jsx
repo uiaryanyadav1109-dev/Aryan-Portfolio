@@ -16,6 +16,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
 import NotFound from "./components/NotFound";
+import Snowfall from "./components/Snowfall";
 
 import CustomCursor from "./components/CustomCursor";
 
@@ -31,6 +32,26 @@ function AppContent() {
     return isInitialHome ? "loading" : "done";
   });
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [snowEnabled, setSnowEnabled] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return localStorage.getItem("snowfall_enabled") !== "false";
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSnow = () => {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("snowfall_enabled", String(next));
+      } catch {
+        /* noop */
+      }
+      return next;
+    });
+  };
 
   // Safety fallback so loading screen can never get stuck
   useEffect(() => {
@@ -169,6 +190,7 @@ function AppContent() {
   if (isNotFound) {
     return (
       <div className="portfolio-app-root notfound-root">
+        <Snowfall enabled={snowEnabled} />
         <CustomCursor />
         <NotFound onNavigate={navigateTo} />
       </div>
@@ -181,6 +203,9 @@ function AppContent() {
 
   return (
     <div className="portfolio-app-root">
+      {/* SUBTLE ATMOSPHERIC SNOWFALL OVER BACKGROUND */}
+      <Snowfall enabled={snowEnabled} />
+
       {/* HARDWARE-ACCELERATED CUSTOM CURSOR (DESKTOP) */}
       <CustomCursor />
 
@@ -212,6 +237,8 @@ function AppContent() {
         isCaseStudy={Boolean(activeProjectId || isAchievementsPage)}
         onNavigate={navigateTo}
         introPhase={introPhase}
+        snowEnabled={snowEnabled}
+        onToggleSnow={toggleSnow}
       />
 
       {/* MAIN CONTENT STACK */}

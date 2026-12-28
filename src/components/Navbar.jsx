@@ -10,6 +10,7 @@ import {
   Mail,
   Menu,
   Moon,
+  Snowflake,
   Sun,
   Trophy,
   User,
@@ -34,7 +35,13 @@ const NAV_ICONS = {
   contact: Mail,
 };
 
-function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
+function Navbar({
+  isCaseStudy = false,
+  onNavigate,
+  introPhase = "done",
+  snowEnabled = true,
+  onToggleSnow,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -227,8 +234,21 @@ function Navbar({ isCaseStudy = false, onNavigate, introPhase = "done" }) {
           </ul>
         </nav>
 
-        {/* RIGHT: THEME TOGGLE & MOBILE DRAWER TRIGGER */}
+        {/* RIGHT: SNOWFALL TOGGLE, THEME TOGGLE & MOBILE DRAWER TRIGGER */}
         <div className="header-actions">
+          {onToggleSnow && (
+            <button
+              type="button"
+              className={`navbar-theme-btn navbar-snow-btn ${snowEnabled ? "is-active" : ""}`}
+              onClick={onToggleSnow}
+              aria-pressed={snowEnabled}
+              aria-label={snowEnabled ? "Disable snowfall effect" : "Enable snowfall effect"}
+              title={snowEnabled ? "Disable snowfall" : "Enable snowfall"}
+            >
+              <Snowflake size={15} aria-hidden="true" />
+            </button>
+          )}
+
           <button
             type="button"
             className="navbar-theme-btn"

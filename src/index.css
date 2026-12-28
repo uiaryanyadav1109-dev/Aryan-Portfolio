@@ -12162,8 +12162,89 @@ pre {
     .lc-stat-card.diff-hard .lc-stat-value,
     .lc-diff-hard { color: var(--accent-rose); }
 
+    /* ===================================================================
+       SUBTLE ATMOSPHERIC SNOWFALL LAYER & NAVBAR TOGGLE
+       =================================================================== */
+
+    :root {
+      --snow-color: rgba(235, 240, 245, 0.85);
+    }
+
+    [data-theme="light"] {
+      --snow-color: rgba(100, 116, 139, 0.55);
+    }
+
+    .portfolio-app-root > main,
+    .portfolio-app-root > footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .snowfall-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake-particle {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background-color: var(--snow-color);
+      will-change: transform;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .snowflake-particle.drift-left {
+      animation-name: snowFallLeft;
+    }
+
+    .snowflake-particle.drift-right {
+      animation-name: snowFallRight;
+    }
+
+    @keyframes snowFallLeft {
+      0% {
+        transform: translate3d(0, -10px, 0);
+      }
+      50% {
+        transform: translate3d(-24px, 52vh, 0);
+      }
+      100% {
+        transform: translate3d(-10px, 105vh, 0);
+      }
+    }
+
+    @keyframes snowFallRight {
+      0% {
+        transform: translate3d(0, -10px, 0);
+      }
+      50% {
+        transform: translate3d(24px, 52vh, 0);
+      }
+      100% {
+        transform: translate3d(10px, 105vh, 0);
+      }
+    }
+
+    .navbar-snow-btn.is-active {
+      border-color: var(--accent-lime-border);
+      color: var(--accent-lime);
+    }
+
+    [data-theme="light"] .navbar-snow-btn.is-active {
+      color: #386B0B;
+      border-color: rgba(56, 107, 11, 0.35);
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
+      .snowfall-layer {
+        display: none !important;
+      }
 
       *,
       *::before,

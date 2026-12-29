@@ -229,6 +229,9 @@ function Navbar({
                     >
                       <Icon size={14} className="nav-link-icon" aria-hidden="true" />
                       <span>{link.label}</span>
+                      {isActive && (
+                        <Snowflake size={11} className="nav-active-flake" aria-hidden="true" />
+                      )}
                     </a>
                   ) : (
                     <a
@@ -244,6 +247,9 @@ function Navbar({
                     >
                       <Icon size={14} className="nav-link-icon" aria-hidden="true" />
                       <span>{link.label}</span>
+                      {isActive && (
+                        <Snowflake size={11} className="nav-active-flake" aria-hidden="true" />
+                      )}
                     </a>
                   )}
                 </li>

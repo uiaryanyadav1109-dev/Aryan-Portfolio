@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Award, Download, FileText, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Award, Download, FileText, Mail, Snowflake } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { FOOTER_NAV_ITEMS } from "../data/navigation";
@@ -68,7 +68,10 @@ export default function Footer({ onNavigate, isSubPage = false }) {
         {/* A. RESUME & CREDENTIALS QUICK-ACCESS BAND */}
         <div className="footer-closing-band">
           <div className="footer-closing-copy">
-            <span className="footer-closing-eyebrow">RESUME &amp; CREDENTIALS</span>
+            <span className="footer-closing-eyebrow" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <Snowflake size={12} aria-hidden="true" style={{ color: "var(--accent-lime)" }} />
+              <span>RESUME &amp; CREDENTIALS</span>
+            </span>
             <h2 className="footer-closing-title">
               <SplitRevealText
                 text="Ready for the full overview?"

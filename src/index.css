@@ -7,21 +7,22 @@
 :root {
   /* Dark Winter Palette */
   --bg-primary: #101C2C;
-  --bg-secondary: #132235;
-  --bg-surface: #172B40;
-  --bg-surface-hover: #1E354E;
-  --bg-subtle: #142538;
+  --bg-secondary: #172B40;
+  --bg-surface: #192B40;
+  --bg-surface-hover: #20364D;
+  --bg-elevated: #20364D;
+  --bg-subtle: #152639;
 
   /* Typography Colors */
   --text-primary: #F3F8FC;
   --text-secondary: #C8D4DF;
-  --text-muted: #AAB8C7;
+  --text-muted: #9FB0C2;
   --text-dim: #6C8096;
 
   /* Glacier & Arctic Accents */
-  --accent-lime: #8DBDD3;
-  --accent-lime-muted: rgba(141, 189, 211, 0.14);
-  --accent-lime-border: rgba(141, 189, 211, 0.34);
+  --accent-lime: #79D7E8;
+  --accent-lime-muted: rgba(121, 215, 232, 0.14);
+  --accent-lime-border: rgba(121, 215, 232, 0.34);
   --accent-lime-glow: rgba(121, 215, 232, 0.22);
 
   /* Coordinated Winter Multi-Accent System */
@@ -12579,25 +12580,30 @@ pre {
        =================================================================== */
 
     [data-theme="light"] {
-      --bg-primary: #F3F8FC;
-      --bg-secondary: #E7EFF6;
+      --bg-primary: #F4F8FC;
+      --bg-secondary: #EAF1F7;
       --bg-surface: #FFFFFF;
-      --bg-surface-hover: #EDF4FA;
-      --bg-subtle: #EBF2F8;
+      --bg-surface-hover: #F8FBFE;
+      --bg-elevated: #F8FBFE;
+      --bg-subtle: #EDF4FA;
 
-      --text-primary: #101C2C;
-      --text-secondary: #33485E;
-      --text-muted: #5C7288;
+      --text-primary: #172B40;
+      --text-secondary: #40566B;
+      --text-muted: #5A7085;
       --text-dim: #8A9BAE;
 
-      --accent-lime: #2B6E90;
-      --accent-lime-muted: rgba(43, 110, 144, 0.10);
-      --accent-lime-border: rgba(43, 110, 144, 0.32);
-      --accent-lime-glow: rgba(43, 110, 144, 0.18);
+      --accent-lime: #287D98;
+      --accent-lime-muted: rgba(40, 125, 152, 0.11);
+      --accent-lime-border: rgba(40, 125, 152, 0.34);
+      --accent-lime-glow: rgba(40, 125, 152, 0.18);
 
-      --border-subtle: rgba(16, 28, 44, 0.10);
-      --border-medium: rgba(16, 28, 44, 0.18);
-      --border-active: rgba(43, 110, 144, 0.45);
+      --accent-indigo: #526FAD;
+      --accent-indigo-muted: rgba(82, 111, 173, 0.11);
+      --accent-indigo-border: rgba(82, 111, 173, 0.32);
+
+      --border-subtle: #D2DEE8;
+      --border-medium: #BCCCD9;
+      --border-active: rgba(40, 125, 152, 0.48);
     }
 
     .winter-atmosphere-bg {
@@ -12929,13 +12935,19 @@ pre {
       box-shadow: 0 8px 24px rgba(16, 28, 44, 0.08);
     }
 
-    /* Frosted Cards & Selective Glass Surfaces */
+    /* Frosted Cards & Selective Glass Surfaces (All Sections) */
     .featured-project-block,
     .experience-card,
     .toolkit-category-card,
     .inspiration-card,
-    .lang-stats-panel {
-      background: rgba(23, 43, 64, 0.76);
+    .lang-stats-panel,
+    .passions-card,
+    .journey-card,
+    .curated-row,
+    .case-highlight-panel,
+    .contact-form-panel,
+    .lc-stat-card {
+      background: rgba(25, 43, 64, 0.80);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-color: var(--border-subtle);
@@ -12946,9 +12958,54 @@ pre {
     [data-theme="light"] .experience-card,
     [data-theme="light"] .toolkit-category-card,
     [data-theme="light"] .inspiration-card,
-    [data-theme="light"] .lang-stats-panel {
-      background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 6px 24px rgba(16, 28, 44, 0.06);
+    [data-theme="light"] .lang-stats-panel,
+    [data-theme="light"] .passions-card,
+    [data-theme="light"] .journey-card,
+    [data-theme="light"] .curated-row,
+    [data-theme="light"] .case-highlight-panel,
+    [data-theme="light"] .contact-form-panel,
+    [data-theme="light"] .lc-stat-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--border-subtle);
+      box-shadow: 0 6px 22px rgba(23, 43, 64, 0.06);
+    }
+
+    /* Frosted Mobile Navigation Drawer & Active Flake */
+    .mobile-nav-drawer {
+      background: rgba(16, 28, 44, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    [data-theme="light"] .mobile-nav-drawer {
+      background: rgba(244, 248, 252, 0.96);
+    }
+
+    .nav-active-flake {
+      color: var(--accent-lime);
+      flex-shrink: 0;
+    }
+
+    /* Winter Footer Surface & Icy Top Separator */
+    .site-editorial-footer {
+      border-top: 1px solid var(--border-medium);
+      background: linear-gradient(180deg, rgba(16, 28, 44, 0.85) 0%, #0B1522 100%);
+    }
+
+    [data-theme="light"] .site-editorial-footer {
+      background: linear-gradient(180deg, #EAF1F7 0%, #DCE7F1 100%);
+    }
+
+    /* Winter Forms & Accessible Focus States */
+    .contact-input:focus,
+    .contact-textarea:focus,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: none;
+      border-color: var(--accent-lime);
+      box-shadow: 0 0 0 3px var(--accent-lime-muted);
     }
 
     /* Winter Primary & Secondary Buttons */

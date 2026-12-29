@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ChevronDown,
   ChevronUp,
+  Minus,
   Music,
   Pause,
   Play,
@@ -14,6 +15,7 @@ import { WINTER_TRACKS, winterAudio } from "../services/winterAudio";
 
 export default function WinterMusicPlayer() {
   const [state, setState] = useState(() => winterAudio.getState());
+  const [minimized, setMinimized] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -36,7 +38,9 @@ export default function WinterMusicPlayer() {
 
   return (
     <aside
-      className={`winter-music-player ${expanded ? "is-expanded" : ""}`}
+      className={`winter-music-player ${minimized ? "is-minimized" : ""} ${
+        !minimized && expanded ? "is-expanded" : ""
+      }`}
       aria-label="Winter ambient music player"
     >
       {/* Compact Always-Available Bar */}
@@ -49,56 +53,85 @@ export default function WinterMusicPlayer() {
           title={state.isPlaying ? "Pause" : "Play"}
         >
           {state.isPlaying ? (
-            <Pause size={14} aria-hidden="true" />
+            <Pause size={13} aria-hidden="true" />
           ) : (
-            <Play size={14} aria-hidden="true" style={{ marginLeft: "1px" }} />
+            <Play size={13} aria-hidden="true" style={{ marginLeft: "1px" }} />
           )}
         </button>
 
-        <div className="winter-track-meta">
-          <div className="winter-track-title">
-            <Snowflake size={11} aria-hidden="true" className="winter-track-flake" />
-            <span>{state.track.title}</span>
-          </div>
-          <div className="winter-track-status">
-            {state.isPlaying ? (state.muted ? "Muted" : "Playing") : "Paused"}
-          </div>
-        </div>
-
-        <div className="winter-bar-actions">
+        {minimized ? (
           <button
             type="button"
-            className="winter-icon-btn"
-            onClick={() => winterAudio.toggleMute()}
-            aria-label={state.muted ? "Unmute music" : "Mute music"}
-            title={state.muted ? "Unmute" : "Mute"}
+            className="winter-mini-trigger"
+            onClick={() => setMinimized(false)}
+            aria-label="Open winter music player"
+            title="Open music player"
           >
-            {state.muted || state.volume === 0 ? (
-              <VolumeX size={14} aria-hidden="true" />
-            ) : (
-              <Volume2 size={14} aria-hidden="true" />
-            )}
+            <Snowflake size={12} aria-hidden="true" className="winter-track-flake" />
+            <span>{state.isPlaying ? state.track.title : "Ambience"}</span>
+            <ChevronUp size={13} aria-hidden="true" />
           </button>
+        ) : (
+          <>
+            <div className="winter-track-meta">
+              <div className="winter-track-title">
+                <Snowflake size={11} aria-hidden="true" className="winter-track-flake" />
+                <span>{state.track.title}</span>
+              </div>
+              <div className="winter-track-status">
+                {state.isPlaying ? (state.muted ? "Muted" : "Playing") : "Paused"}
+              </div>
+            </div>
 
-          <button
-            type="button"
-            className="winter-icon-btn"
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-            aria-label={expanded ? "Collapse music controls" : "Expand music controls"}
-            title={expanded ? "Collapse" : "Tracks & Volume"}
-          >
-            {expanded ? (
-              <ChevronDown size={14} aria-hidden="true" />
-            ) : (
-              <ChevronUp size={14} aria-hidden="true" />
-            )}
-          </button>
-        </div>
+            <div className="winter-bar-actions">
+              <button
+                type="button"
+                className="winter-icon-btn"
+                onClick={() => winterAudio.toggleMute()}
+                aria-label={state.muted ? "Unmute music" : "Mute music"}
+                title={state.muted ? "Unmute" : "Mute"}
+              >
+                {state.muted || state.volume === 0 ? (
+                  <VolumeX size={14} aria-hidden="true" />
+                ) : (
+                  <Volume2 size={14} aria-hidden="true" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                className="winter-icon-btn"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={expanded}
+                aria-label={expanded ? "Collapse tracks" : "Expand tracks & volume"}
+                title={expanded ? "Hide tracks" : "Tracks & Volume"}
+              >
+                {expanded ? (
+                  <ChevronDown size={14} aria-hidden="true" />
+                ) : (
+                  <ChevronUp size={14} aria-hidden="true" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                className="winter-icon-btn"
+                onClick={() => {
+                  setExpanded(false);
+                  setMinimized(true);
+                }}
+                aria-label="Minimize music player"
+                title="Minimize"
+              >
+                <Minus size={14} aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Expanded Track & Volume Drawer */}
-      {expanded && (
+      {!minimized && expanded && (
         <div className="winter-player-drawer">
           <div className="winter-drawer-sub">
             <Music size={12} aria-hidden="true" />

@@ -12906,21 +12906,44 @@ pre {
       background: #5B9EC4;
     }
 
-    /* Floating Winter Ambient Music Player */
+    /* Floating Winter Ambient Music Player (Bottom-Left, Minimizable) */
     .winter-music-player {
       position: fixed;
-      right: 18px;
+      left: 18px;
+      right: auto;
       bottom: 18px;
       z-index: 45;
       width: 248px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-medium);
       background: var(--grad-arctic-night);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(6, 12, 22, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 32px rgba(6, 12, 22, 0.32);
       padding: 8px 10px;
       transition: width 220ms var(--ease-out-expo), border-color var(--transition-fast);
+    }
+
+    .winter-music-player.is-minimized {
+      width: auto;
+      border-radius: var(--radius-pill);
+      padding: 5px 10px 5px 6px;
+    }
+
+    .winter-mini-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 2px 2px;
+      white-space: nowrap;
+    }
+
+    .winter-mini-trigger:hover {
+      color: var(--accent-lime);
     }
 
     .winter-music-player.is-expanded {
@@ -13084,9 +13107,13 @@ pre {
 
     @media (max-width: 640px) {
       .winter-music-player {
-        right: 12px;
+        left: 12px;
+        right: auto;
         bottom: 12px;
         width: 224px;
+      }
+      .winter-music-player.is-minimized {
+        width: auto;
       }
       .winter-music-player.is-expanded {
         width: calc(100vw - 24px);

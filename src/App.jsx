@@ -17,6 +17,7 @@ import LoadingScreen from "./components/LoadingScreen";
 import NotFound from "./components/NotFound";
 import Snowfall from "./components/Snowfall";
 import DailyInspiration from "./components/DailyInspiration";
+import WinterMusicPlayer from "./components/WinterMusicPlayer";
 
 import CustomCursor from "./components/CustomCursor";
 
@@ -330,6 +331,9 @@ function AppContent() {
         onNavigate={navigateTo}
         isSubPage={Boolean(activeProjectId || isAchievementsPage)}
       />
+
+      {/* FLOATING WINTER AMBIENT MUSIC PLAYER (NO AUTOPLAY) */}
+      <WinterMusicPlayer />
     </div>
   );
 }

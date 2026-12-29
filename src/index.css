@@ -12948,6 +12948,194 @@ pre {
       background: #5B9EC4;
     }
 
+    /* Floating Winter Ambient Music Player */
+    .winter-music-player {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      width: 248px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: var(--grad-arctic-night);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(6, 12, 22, 0.36);
+      padding: 8px 10px;
+      transition: width 220ms var(--ease-out-expo), border-color var(--transition-fast);
+    }
+
+    .winter-music-player.is-expanded {
+      width: 276px;
+      padding: 10px 12px;
+    }
+
+    [data-theme="light"] .winter-music-player {
+      background: var(--grad-snowfall);
+      box-shadow: 0 10px 28px rgba(23, 43, 64, 0.12);
+    }
+
+    .winter-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .winter-play-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #8DBDD3 0%, #79D7E8 100%);
+      color: #101C2C;
+      transition: transform var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .winter-play-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.08);
+    }
+
+    [data-theme="light"] .winter-play-btn {
+      background: linear-gradient(135deg, #287D98 0%, #315C78 100%);
+      color: #FFFFFF;
+    }
+
+    .winter-track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .winter-track-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .winter-track-flake {
+      color: var(--accent-lime);
+      flex-shrink: 0;
+    }
+
+    .winter-track-status {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .winter-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .winter-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-xs);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .winter-icon-btn:hover {
+      color: var(--accent-lime);
+      border-color: var(--border-subtle);
+      background: var(--accent-lime-muted);
+    }
+
+    .winter-player-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .winter-drawer-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .winter-volume-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .winter-vol-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .winter-vol-slider {
+      flex: 1;
+      accent-color: var(--accent-lime);
+      cursor: pointer;
+    }
+
+    .winter-track-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .winter-track-chip {
+      padding: 5px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .winter-track-chip:hover,
+    .winter-track-chip.is-selected {
+      border-color: var(--accent-lime-border);
+      background: var(--accent-lime-muted);
+      color: var(--accent-lime);
+      font-weight: 600;
+    }
+
+    .winter-player-error {
+      font-size: 0.7rem;
+      color: var(--accent-rose);
+    }
+
+    @media (max-width: 640px) {
+      .winter-music-player {
+        right: 12px;
+        bottom: 12px;
+        width: 224px;
+      }
+      .winter-music-player.is-expanded {
+        width: calc(100vw - 24px);
+        max-width: 300px;
+      }
+    }
+
     /* Static Fallbacks on Mobile / Reduced Motion */
     @media (max-width: 768px), (prefers-reduced-motion: reduce) {
       .winter-fog-band,

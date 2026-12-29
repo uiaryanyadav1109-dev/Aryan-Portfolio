@@ -69,19 +69,19 @@ const FRAGMENT_SHADER = `
     float alpha = smoothstep(0.5, 0.08, d);
     float crest = smoothstep(-0.6, 2.1, vElevation);
 
-    // Dark theme: Obsidian valley -> muted olive -> #B6F36A lime crest
-    vec3 darkLow = vec3(0.16, 0.21, 0.11);
-    vec3 darkMid = vec3(0.52, 0.72, 0.24);
-    vec3 darkHigh = vec3(0.714, 0.953, 0.416); // #B6F36A
-    vec3 darkCore = vec3(0.90, 1.0, 0.72);
+    // Dark theme: Midnight Arctic -> Glacier Blue -> #79D7E8 Frozen Cyan crest
+    vec3 darkLow = vec3(0.09, 0.17, 0.25);
+    vec3 darkMid = vec3(0.19, 0.36, 0.47);
+    vec3 darkHigh = vec3(0.475, 0.843, 0.910); // #79D7E8
+    vec3 darkCore = vec3(0.953, 0.973, 0.988); // #F3F8FC
 
     vec3 darkColor = mix(darkLow, darkMid, smoothstep(0.0, 0.58, crest));
     darkColor = mix(darkColor, darkHigh, smoothstep(0.48, 0.95, crest));
     darkColor = mix(darkColor, darkCore, vPointerGlow * 0.55);
 
-    // Light theme: Warm graphite particles + restrained olive-lime crests
-    vec3 lightLow = vec3(0.24, 0.26, 0.23);
-    vec3 lightHigh = vec3(0.294, 0.486, 0.063); // #4B7C10
+    // Light theme: Silver Mist particles + Arctic Blue crests
+    vec3 lightLow = vec3(0.42, 0.52, 0.62);
+    vec3 lightHigh = vec3(0.192, 0.361, 0.471); // #315C78
     vec3 lightColor = mix(lightLow, lightHigh, smoothstep(0.35, 0.95, crest + vPointerGlow * 0.45));
 
     vec3 finalColor = mix(darkColor, lightColor, uIsLight);

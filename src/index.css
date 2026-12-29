@@ -11041,9 +11041,7 @@ pre {
     .journey-spine-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(to bottom,
-          var(--accent-lime) 0%,
-          rgba(182, 243, 106, 0.65) 100%);
+      background: var(--grad-divider-aurora);
       transform-origin: top center;
       transition: transform 140ms linear;
     }
@@ -11125,7 +11123,7 @@ pre {
 
     .journey-marker-node.is-active {
       border-color: var(--accent-lime);
-      box-shadow: 0 0 0 5px rgba(182, 243, 106, 0.14);
+      box-shadow: 0 0 0 5px var(--accent-lime-muted);
     }
 
     .journey-marker-node.is-active .journey-marker-core {
@@ -11527,8 +11525,8 @@ pre {
     }
 
     [data-theme="light"] .journey-cat-badge.cat-projects {
-      color: #386B0B;
-      border-color: rgba(56, 107, 11, 0.28);
+      color: var(--accent-lime);
+      border-color: var(--accent-lime-border);
     }
 
     /* Tablet & Mobile Vertical Timeline */
@@ -11878,7 +11876,7 @@ pre {
     [data-theme="light"] .experience-org-mark.tone-participating,
     [data-theme="light"] .experience-status-badge.tone-participating,
     [data-theme="light"] .experience-expand-btn:hover {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     @media (max-width: 900px) {
@@ -11942,7 +11940,7 @@ pre {
     }
 
     [data-theme="light"] .lang-profile-inline-link {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .lang-ext-link {
@@ -11964,7 +11962,7 @@ pre {
     }
 
     [data-theme="light"] .lang-ext-link:hover {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .lang-stacked-bar {
@@ -12021,7 +12019,7 @@ pre {
     }
 
     [data-theme="light"] .lang-item-pct {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .lang-unavailable-note {
@@ -12037,7 +12035,7 @@ pre {
     }
 
     [data-theme="light"] .lang-unavailable-note a {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     /* ===================================================================
@@ -12659,16 +12657,61 @@ pre {
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(121, 215, 232, 0.11) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 45% at 85% 25%, rgba(183, 188, 235, 0.08) 0%, transparent 60%),
-        linear-gradient(180deg, #101C2C 0%, #132336 52%, #0E1826 100%);
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(169, 209, 227, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 85% 25%, rgba(225, 227, 245, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #101C2C 0%, #172B40 55%, #0E1826 100%);
     }
 
     [data-theme="light"] .winter-atmosphere-bg {
       background:
-        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(141, 189, 211, 0.24) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 45% at 15% 30%, rgba(183, 188, 235, 0.14) 0%, transparent 60%),
-        linear-gradient(180deg, #F3F8FC 0%, #ECF3F9 55%, #E6EEF6 100%);
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(200, 223, 236, 0.45) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 15% 30%, rgba(225, 227, 245, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 48%, #EAF1F7 100%);
+    }
+
+    /* Snow-Covered Pine Forest Photograph Layer */
+    .winter-forest-photo {
+      position: absolute;
+      inset: 0;
+      background-image: url("/images/winter-forest.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      opacity: 0.22;
+      filter: brightness(0.42) contrast(1.08) saturate(0.75);
+      transform: translateZ(0);
+    }
+
+    [data-theme="light"] .winter-forest-photo {
+      opacity: 0.38;
+      filter: brightness(1.04) contrast(0.94) saturate(0.88);
+    }
+
+    .winter-forest-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(49, 92, 120, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(16, 28, 44, 0.72) 0%, rgba(16, 28, 44, 0.56) 45%, rgba(16, 28, 44, 0.78) 100%);
+    }
+
+    [data-theme="light"] .winter-forest-scrim {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(169, 209, 227, 0.28) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 248, 252, 0.62) 48%, rgba(234, 241, 247, 0.82) 100%);
+    }
+
+    .winter-snow-drift {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.45) 100%);
+    }
+
+    [data-theme="light"] .winter-snow-drift {
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.75) 100%);
     }
 
     .winter-crystal-lattice {
@@ -13367,18 +13410,38 @@ pre {
       background: rgba(255, 255, 255, 0.78);
     }
 
-    /* GitHub Arctic Contribution Intensity Scale */
-    .contrib-cell.level-0 { background: rgba(200, 212, 223, 0.08); }
-    .contrib-cell.level-1 { background: #1E3E5C; }
-    .contrib-cell.level-2 { background: #33678F; }
-    .contrib-cell.level-3 { background: #5B9EC4; }
-    .contrib-cell.level-4 { background: #79D7E8; }
+    /* GitHub & LeetCode Arctic Contribution Intensity Scale */
+    .matrix-cell.level-0,
+    .legend-dot.level-0,
+    .contrib-cell.level-0 { fill: rgba(200, 212, 223, 0.09); background: rgba(200, 212, 223, 0.09); }
+    .matrix-cell.level-1,
+    .legend-dot.level-1,
+    .contrib-cell.level-1 { fill: #1E3E5C; background: #1E3E5C; }
+    .matrix-cell.level-2,
+    .legend-dot.level-2,
+    .contrib-cell.level-2 { fill: #33678F; background: #33678F; }
+    .matrix-cell.level-3,
+    .legend-dot.level-3,
+    .contrib-cell.level-3 { fill: #5B9EC4; background: #5B9EC4; }
+    .matrix-cell.level-4,
+    .legend-dot.level-4,
+    .contrib-cell.level-4 { fill: #79D7E8; background: #79D7E8; }
 
-    [data-theme="light"] .contrib-cell.level-0 { background: rgba(16, 28, 44, 0.07); }
-    [data-theme="light"] .contrib-cell.level-1 { background: #CDE3EF; }
-    [data-theme="light"] .contrib-cell.level-2 { background: #8DBDD3; }
-    [data-theme="light"] .contrib-cell.level-3 { background: #4A8BAC; }
-    [data-theme="light"] .contrib-cell.level-4 { background: #2B6E90; }
+    [data-theme="light"] .matrix-cell.level-0,
+    [data-theme="light"] .legend-dot.level-0,
+    [data-theme="light"] .contrib-cell.level-0 { fill: rgba(23, 43, 64, 0.08); background: rgba(23, 43, 64, 0.08); }
+    [data-theme="light"] .matrix-cell.level-1,
+    [data-theme="light"] .legend-dot.level-1,
+    [data-theme="light"] .contrib-cell.level-1 { fill: #CDE3EF; background: #CDE3EF; }
+    [data-theme="light"] .matrix-cell.level-2,
+    [data-theme="light"] .legend-dot.level-2,
+    [data-theme="light"] .contrib-cell.level-2 { fill: #8DBDD3; background: #8DBDD3; }
+    [data-theme="light"] .matrix-cell.level-3,
+    [data-theme="light"] .legend-dot.level-3,
+    [data-theme="light"] .contrib-cell.level-3 { fill: #4A8BAC; background: #4A8BAC; }
+    [data-theme="light"] .matrix-cell.level-4,
+    [data-theme="light"] .legend-dot.level-4,
+    [data-theme="light"] .contrib-cell.level-4 { fill: #287D98; background: #287D98; }
 
     /* Minimal Winter Scrollbar */
     ::-webkit-scrollbar {

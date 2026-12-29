@@ -33,17 +33,25 @@
   --text-muted: var(--winter-silver-mist);
   --text-dim: #6C8096;
 
-  /* Centralized 10-Gradient Winter Library (Dark Winter) */
-  --grad-midnight-aurora: linear-gradient(135deg, #101C2C 0%, #172B40 42%, rgba(49, 92, 120, 0.55) 76%, rgba(183, 188, 235, 0.16) 100%);
+  /* Centralized 10-Gradient Winter Library (Dark Winter — Translucent Frost) */
+  --grad-midnight-aurora: linear-gradient(135deg, rgba(16, 28, 44, 0.62) 0%, rgba(23, 43, 64, 0.58) 42%, rgba(49, 92, 120, 0.44) 76%, rgba(183, 188, 235, 0.16) 100%);
   --grad-frozen-glacier: linear-gradient(135deg, rgba(49, 92, 120, 0.45) 0%, rgba(141, 189, 211, 0.22) 50%, rgba(121, 215, 232, 0.16) 100%);
-  --grad-arctic-night: linear-gradient(135deg, rgba(16, 28, 44, 0.92) 0%, rgba(23, 43, 64, 0.88) 55%, rgba(155, 173, 235, 0.14) 100%);
+  --grad-arctic-night: linear-gradient(135deg, rgba(16, 28, 44, 0.60) 0%, rgba(23, 43, 64, 0.56) 55%, rgba(155, 173, 235, 0.14) 100%);
   --grad-snowfall: linear-gradient(135deg, rgba(243, 248, 252, 0.10) 0%, rgba(200, 212, 223, 0.08) 50%, rgba(141, 189, 211, 0.12) 100%);
-  --grad-polar-aurora: linear-gradient(125deg, rgba(16, 28, 44, 0.9) 0%, rgba(117, 201, 194, 0.18) 38%, rgba(121, 215, 232, 0.16) 68%, rgba(183, 188, 235, 0.18) 100%);
-  --grad-icy-crystal: linear-gradient(135deg, rgba(141, 189, 211, 0.20) 0%, rgba(155, 173, 235, 0.16) 52%, rgba(121, 215, 232, 0.18) 100%);
-  --grad-winter-twilight: linear-gradient(135deg, rgba(23, 43, 64, 0.92) 0%, rgba(49, 92, 120, 0.55) 48%, rgba(183, 188, 235, 0.20) 100%);
-  --grad-frozen-ocean: linear-gradient(135deg, rgba(16, 28, 44, 0.94) 0%, rgba(49, 92, 120, 0.55) 45%, rgba(117, 201, 194, 0.20) 78%, rgba(121, 215, 232, 0.16) 100%);
-  --grad-frosted-lavender: linear-gradient(135deg, rgba(183, 188, 235, 0.16) 0%, rgba(155, 173, 235, 0.14) 50%, rgba(200, 212, 223, 0.08) 100%);
-  --grad-alpine-sunrise: linear-gradient(135deg, rgba(183, 188, 235, 0.15) 0%, rgba(141, 189, 211, 0.15) 52%, rgba(217, 184, 200, 0.14) 100%);
+  --grad-polar-aurora: linear-gradient(125deg, rgba(16, 28, 44, 0.62) 0%, rgba(117, 201, 194, 0.18) 38%, rgba(121, 215, 232, 0.16) 68%, rgba(183, 188, 235, 0.18) 100%);
+  --grad-icy-crystal: linear-gradient(135deg, rgba(23, 43, 64, 0.56) 0%, rgba(141, 189, 211, 0.20) 52%, rgba(121, 215, 232, 0.18) 100%);
+  --grad-winter-twilight: linear-gradient(135deg, rgba(23, 43, 64, 0.60) 0%, rgba(49, 92, 120, 0.46) 48%, rgba(183, 188, 235, 0.18) 100%);
+  --grad-frozen-ocean: linear-gradient(135deg, rgba(16, 28, 44, 0.62) 0%, rgba(49, 92, 120, 0.46) 45%, rgba(117, 201, 194, 0.18) 78%, rgba(121, 215, 232, 0.14) 100%);
+  --grad-frosted-lavender: linear-gradient(135deg, rgba(23, 43, 64, 0.56) 0%, rgba(155, 173, 235, 0.16) 50%, rgba(200, 212, 223, 0.10) 100%);
+  --grad-alpine-sunrise: linear-gradient(135deg, rgba(23, 43, 64, 0.56) 0%, rgba(141, 189, 211, 0.16) 52%, rgba(217, 184, 200, 0.14) 100%);
+
+  /* Unified Frosted Glass Surface Hierarchy (Dark Winter) */
+  --surface-glass-bg: rgba(23, 43, 64, 0.56);
+  --surface-glass-bg-hover: rgba(25, 43, 64, 0.70);
+  --surface-glass-elevated: rgba(32, 54, 77, 0.64);
+  --surface-glass-border: rgba(141, 189, 211, 0.22);
+  --surface-glass-border-hover: rgba(121, 215, 232, 0.42);
+  --surface-glass-shadow: 0 8px 26px rgba(6, 12, 22, 0.26);
 
   --grad-text-glacier: linear-gradient(110deg, #F3F8FC 0%, #8DBDD3 48%, #79D7E8 100%);
   --grad-text-aurora: linear-gradient(110deg, #75C9C2 0%, #79D7E8 50%, #B7BCEB 100%);

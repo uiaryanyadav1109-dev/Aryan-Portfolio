@@ -13363,3 +13363,73 @@ pre {
         scroll-behavior: auto !important;
       }
     }
+
+    /* ===================================================================
+   WINTER EVENT CARDS & CODING CONTESTS (DARK & LIGHT WINTER)
+   =================================================================== */
+
+    .achievements-contests-strip {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .curated-event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .curated-event-card {
+      background: linear-gradient(
+        155deg,
+        rgba(25, 43, 64, 0.72) 0%,
+        rgba(16, 28, 44, 0.88) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(141, 189, 211, 0.18);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition:
+        transform 220ms var(--ease-out-expo),
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .curated-event-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(121, 215, 232, 0.42);
+      box-shadow: 0 10px 26px rgba(10, 18, 30, 0.35);
+    }
+
+    .outcome-tag.outcome-participated {
+      background: rgba(121, 215, 232, 0.12);
+      border-color: rgba(121, 215, 232, 0.3);
+      color: #79D7E8;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .curated-event-card {
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(244, 248, 252, 0.9) 100%
+      );
+      border-color: #D2DEE8;
+      box-shadow: 0 4px 16px rgba(23, 43, 64, 0.05);
+    }
+
+    [data-theme="light"] .curated-event-card:hover {
+      border-color: #8DBDD3;
+      box-shadow: 0 10px 24px rgba(23, 43, 64, 0.09);
+    }
+
+    [data-theme="light"] .outcome-tag.outcome-participated {
+      background: rgba(40, 125, 152, 0.1);
+      border-color: rgba(40, 125, 152, 0.28);
+      color: #287D98;
+    }

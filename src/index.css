@@ -9324,7 +9324,7 @@ pre {
     }
 
     [data-theme="light"] .note-toc-link:hover {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .note-toc-num {
@@ -9373,7 +9373,7 @@ pre {
     }
 
     [data-theme="light"] .hero-portrait-card::before {
-      background: #4B7C10;
+      background: var(--accent-lime);
     }
 
     .hero-portrait-card:hover {
@@ -9507,7 +9507,7 @@ pre {
     [data-theme="light"] input:focus-visible,
     [data-theme="light"] textarea:focus-visible,
     [data-theme="light"] [tabindex]:focus-visible {
-      outline-color: #386B0B;
+      outline-color: var(--accent-lime);
     }
 
     /* Consistent section spacing & breathing room */
@@ -9518,13 +9518,13 @@ pre {
     /* Light theme high-contrast refinements */
     [data-theme="light"] .highlight-text,
     [data-theme="light"] .accent-lime {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .project-status-pill.is-live {
-      color: #2F5E06;
-      background: rgba(75, 124, 16, 0.12);
-      border-color: rgba(75, 124, 16, 0.3);
+      color: var(--accent-lime);
+      background: var(--accent-lime-muted);
+      border-color: var(--accent-lime-border);
     }
 
     [data-theme="light"] .code-preview-window,
@@ -9589,8 +9589,8 @@ pre {
       max-height: 820px;
       border-radius: 50%;
       background: radial-gradient(circle at center,
-          rgba(182, 243, 106, 0.055) 0%,
-          rgba(182, 243, 106, 0.015) 45%,
+          rgba(121, 215, 232, 0.065) 0%,
+          rgba(141, 189, 211, 0.02) 45%,
           transparent 72%);
       will-change: transform;
       animation: ambientDriftPrimary var(--motion-ambient) ease-in-out infinite alternate;
@@ -9606,8 +9606,8 @@ pre {
       max-height: 760px;
       border-radius: 50%;
       background: radial-gradient(circle at center,
-          rgba(255, 255, 255, 0.03) 0%,
-          rgba(182, 243, 106, 0.012) 42%,
+          rgba(183, 188, 235, 0.04) 0%,
+          rgba(121, 215, 232, 0.015) 42%,
           transparent 70%);
       will-change: transform;
       animation: ambientDriftSecondary calc(var(--motion-ambient) * 1.15) ease-in-out infinite alternate;
@@ -9617,7 +9617,7 @@ pre {
       position: absolute;
       inset: 0;
       background: radial-gradient(520px circle at var(--ptr-x) var(--ptr-y),
-          rgba(182, 243, 106, 0.042),
+          rgba(121, 215, 232, 0.055),
           transparent 65%);
       transition: opacity var(--motion-standard) var(--ease-out-expo);
     }
@@ -9632,21 +9632,21 @@ pre {
 
     [data-theme="light"] .bg-ambient-glow-primary {
       background: radial-gradient(circle at center,
-          rgba(75, 124, 16, 0.055) 0%,
-          rgba(75, 124, 16, 0.015) 45%,
+          rgba(141, 189, 211, 0.12) 0%,
+          rgba(121, 215, 232, 0.04) 45%,
           transparent 72%);
     }
 
     [data-theme="light"] .bg-ambient-glow-secondary {
       background: radial-gradient(circle at center,
-          rgba(20, 20, 20, 0.03) 0%,
-          rgba(75, 124, 16, 0.012) 45%,
+          rgba(155, 173, 235, 0.08) 0%,
+          rgba(40, 125, 152, 0.03) 45%,
           transparent 70%);
     }
 
     [data-theme="light"] .bg-pointer-spotlight {
       background: radial-gradient(520px circle at var(--ptr-x) var(--ptr-y),
-          rgba(75, 124, 16, 0.045),
+          rgba(40, 125, 152, 0.055),
           transparent 65%);
     }
 
@@ -9684,8 +9684,8 @@ pre {
       inset: -18px;
       border-radius: 28px;
       background: radial-gradient(circle at 50% 45%,
-          rgba(182, 243, 106, 0.12) 0%,
-          rgba(182, 243, 106, 0.03) 48%,
+          rgba(121, 215, 232, 0.14) 0%,
+          rgba(141, 189, 211, 0.04) 48%,
           transparent 72%);
       pointer-events: none;
       z-index: 0;
@@ -9693,8 +9693,8 @@ pre {
 
     [data-theme="light"] .hero-portrait-ambient {
       background: radial-gradient(circle at 50% 45%,
-          rgba(75, 124, 16, 0.1) 0%,
-          rgba(75, 124, 16, 0.025) 48%,
+          rgba(40, 125, 152, 0.11) 0%,
+          rgba(141, 189, 211, 0.04) 48%,
           transparent 72%);
     }
 
@@ -9963,7 +9963,7 @@ pre {
     }
 
     [data-theme="light"] .nav-link::after {
-      background: #386B0B;
+      background: var(--accent-lime);
     }
 
     .nav-link:hover::after,
@@ -10060,8 +10060,8 @@ pre {
     [data-theme="light"] .section-bg-scrim {
       background: linear-gradient(180deg,
           var(--bg-primary) 0%,
-          rgba(247, 246, 242, 0.55) 25%,
-          rgba(247, 246, 242, 0.6) 75%,
+          rgba(244, 248, 252, 0.58) 25%,
+          rgba(244, 248, 252, 0.65) 75%,
           var(--bg-primary) 100%);
     }
 
@@ -10099,18 +10099,18 @@ pre {
       animation: sectionBgDriftA 30s ease-in-out infinite alternate;
     }
 
-    /* Achievements: Minimal ambient lime lighting */
+    /* Achievements: Minimal ambient winter lighting */
     .achievements-editorial-section {
       position: relative;
       overflow: hidden;
       background-image: radial-gradient(ellipse 60% 45% at 85% 20%,
-          rgba(182, 243, 106, 0.05),
+          rgba(121, 215, 232, 0.06),
           transparent 70%);
     }
 
     [data-theme="light"] .achievements-editorial-section {
       background-image: radial-gradient(ellipse 60% 45% at 85% 20%,
-          rgba(75, 124, 16, 0.05),
+          rgba(141, 189, 211, 0.12),
           transparent 70%);
     }
 
@@ -10265,8 +10265,8 @@ pre {
 
     [data-theme="light"] .bg-base-tonal {
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
-        linear-gradient(180deg, #F7F6F2 0%, #F1EFE8 52%, #F7F6F2 100%);
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.72), transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 52%, #EAF1F7 100%);
     }
 
     .bg-page-wave {
@@ -10297,7 +10297,7 @@ pre {
     }
 
     [data-theme="light"] .highlight-text {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .section {
@@ -10346,15 +10346,15 @@ pre {
     .toolkit-editorial-section {
       position: relative;
       background-image:
-        radial-gradient(rgba(182, 243, 106, 0.09) 1px, transparent 1px),
-        linear-gradient(180deg, transparent 0%, rgba(21, 21, 21, 0.35) 50%, transparent 100%);
+        radial-gradient(rgba(121, 215, 232, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, transparent 0%, rgba(23, 43, 64, 0.35) 50%, transparent 100%);
       background-size: 32px 32px, 100% 100%;
     }
 
     [data-theme="light"] .toolkit-editorial-section {
       background-image:
-        radial-gradient(rgba(75, 124, 16, 0.12) 1px, transparent 1px),
-        linear-gradient(180deg, transparent 0%, rgba(235, 232, 224, 0.45) 50%, transparent 100%);
+        radial-gradient(rgba(40, 125, 152, 0.1) 1px, transparent 1px),
+        linear-gradient(180deg, transparent 0%, rgba(234, 241, 247, 0.55) 50%, transparent 100%);
     }
 
     .github-editorial-section {
@@ -10403,8 +10403,8 @@ pre {
       inset: 0;
       background: linear-gradient(115deg,
           transparent 30%,
-          rgba(255, 255, 255, 0.08) 46%,
-          rgba(182, 243, 106, 0.08) 52%,
+          rgba(255, 255, 255, 0.1) 46%,
+          rgba(121, 215, 232, 0.1) 52%,
           transparent 68%);
       transform: translateX(-120%);
       transition: transform 720ms var(--ease-out-expo);
@@ -10465,7 +10465,7 @@ pre {
       width: 520px;
       height: 320px;
       background: radial-gradient(ellipse at center,
-          rgba(182, 243, 106, 0.08) 0%,
+          rgba(121, 215, 232, 0.08) 0%,
           transparent 70%);
     }
 
@@ -10485,13 +10485,13 @@ pre {
     [data-theme="light"] .footer-bg-scrim {
       background: linear-gradient(180deg,
           var(--bg-primary) 0%,
-          rgba(247, 246, 242, 0.78) 45%,
+          rgba(244, 248, 252, 0.82) 45%,
           var(--bg-primary) 100%);
     }
 
     [data-theme="light"] .footer-ambient-glow {
       background: radial-gradient(ellipse at center,
-          rgba(75, 124, 16, 0.08) 0%,
+          rgba(141, 189, 211, 0.14) 0%,
           transparent 70%);
     }
 
@@ -10524,7 +10524,7 @@ pre {
     }
 
     [data-theme="light"] .footer-closing-eyebrow {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .footer-closing-title {
@@ -10606,7 +10606,7 @@ pre {
     }
 
     [data-theme="light"] .footer-nav-link::after {
-      background: #386B0B;
+      background: var(--accent-lime);
     }
 
     .footer-nav-link:hover {
@@ -10639,7 +10639,7 @@ pre {
     }
 
     [data-theme="light"] .footer-connect-link:hover {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .footer-connect-link:hover .connect-arrow {
@@ -10697,7 +10697,7 @@ pre {
     }
 
     [data-theme="light"] .footer-backtop-btn:hover {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     @media (max-width: 900px) {
@@ -10737,7 +10737,7 @@ pre {
 
     /* Mobile Drawer Light Theme & Icon Polish */
     [data-theme="light"] .mobile-nav-drawer {
-      background: rgba(247, 246, 242, 0.98);
+      background: rgba(244, 248, 252, 0.98);
     }
 
     .mobile-nav-icon {

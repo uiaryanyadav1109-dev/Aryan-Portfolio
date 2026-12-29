@@ -46,9 +46,19 @@ export default function Footer({ onNavigate, isSubPage = false }) {
 
   return (
     <footer className="site-editorial-footer">
-      {/* Subtle ambient lighting + watermark */}
+      {/* Subtle ambient lighting + snowy forest horizon + watermark */}
       <div className="footer-bg-layer" aria-hidden="true">
         <div className="footer-ambient-glow" />
+        <svg
+          className="footer-forest-horizon"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="currentColor"
+            d="M0,160 L0,132 L24,114 L48,134 L72,102 L96,132 L124,112 L152,135 L180,98 L208,133 L236,116 L264,136 L294,104 L324,133 L354,115 L384,136 L414,96 L444,132 L474,116 L504,137 L536,105 L568,134 L600,114 L632,136 L664,100 L696,133 L728,116 L760,137 L792,106 L824,134 L856,115 L888,136 L920,99 L952,133 L984,117 L1016,136 L1048,104 L1080,134 L1112,115 L1144,136 L1176,101 L1208,134 L1240,116 L1272,136 L1304,106 L1336,135 L1368,118 L1404,135 L1440,112 L1440,160 Z"
+          />
+        </svg>
         <div className="footer-watermark-monogram">
           <AYMonogram size={280} monochrome />
         </div>

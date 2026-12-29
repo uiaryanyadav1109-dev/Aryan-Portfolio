@@ -67,6 +67,29 @@ function Hero({ introPhase = "done" }) {
 
   return (
     <section id="home" className={`hero-editorial-section ${heroIntroClass}`}>
+      {/* ARCTIC NIGHT SKY, NORTHERN LIGHTS & DISTANT MOUNTAINS */}
+      <div className="hero-arctic-backdrop" aria-hidden="true">
+        <div className="hero-aurora-ribbon aurora-primary" />
+        <div className="hero-aurora-ribbon aurora-secondary" />
+        <div className="hero-arctic-mist" />
+        <svg
+          className="hero-snow-mountains"
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="currentColor"
+            opacity="0.35"
+            d="M0,210 L160,120 L310,175 L490,78 L660,162 L850,64 L1030,154 L1210,92 L1360,158 L1440,124 L1440,240 L0,240 Z"
+          />
+          <path
+            fill="currentColor"
+            opacity="0.65"
+            d="M0,240 L0,188 L190,136 L360,192 L560,116 L750,186 L950,108 L1160,184 L1320,134 L1440,172 L1440,240 Z"
+          />
+        </svg>
+      </div>
+
       <div className="container hero-editorial-grid">
         {/* LEFT COLUMN: EDITORIAL IDENTITY & ACTIONS */}
         <div className="hero-editorial-left">

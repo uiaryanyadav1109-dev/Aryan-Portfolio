@@ -12648,6 +12648,185 @@ pre {
       opacity: 0.4;
     }
 
+    /* Atmospheric Fog Drift */
+    .winter-fog-band {
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: 6%;
+      height: 220px;
+      background: radial-gradient(
+        ellipse 60% 50% at 50% 50%,
+        rgba(141, 189, 211, 0.09) 0%,
+        rgba(121, 215, 232, 0.03) 50%,
+        transparent 75%
+      );
+      will-change: transform;
+      animation: winterFogDrift 28s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] .winter-fog-band {
+      background: radial-gradient(
+        ellipse 60% 50% at 50% 50%,
+        rgba(141, 189, 211, 0.16) 0%,
+        transparent 75%
+      );
+    }
+
+    @keyframes winterFogDrift {
+      0% { transform: translate3d(-4%, 0, 0); }
+      100% { transform: translate3d(4%, -10px, 0); }
+    }
+
+    /* Hero Arctic Night Sky, Aurora & Mountains */
+    .hero-editorial-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-editorial-grid {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-arctic-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-aurora-ribbon {
+      position: absolute;
+      top: -18%;
+      left: -10%;
+      width: 78%;
+      height: 62%;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.22;
+      will-change: transform;
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+    }
+
+    .hero-aurora-ribbon.aurora-primary {
+      background: linear-gradient(115deg, rgba(117, 201, 194, 0.45), rgba(121, 215, 232, 0.28), transparent 75%);
+    }
+
+    .hero-aurora-ribbon.aurora-secondary {
+      top: -10%;
+      left: auto;
+      right: -12%;
+      width: 65%;
+      height: 55%;
+      opacity: 0.16;
+      background: linear-gradient(245deg, rgba(183, 188, 235, 0.42), rgba(141, 189, 211, 0.25), transparent 75%);
+      animation-duration: 28s;
+      animation-direction: alternate-reverse;
+    }
+
+    [data-theme="light"] .hero-aurora-ribbon {
+      opacity: 0.18;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-3%, 0, 0) scale(1); }
+      100% { transform: translate3d(5%, 3%, 0) scale(1.06); }
+    }
+
+    .hero-arctic-mist {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 150px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.55) 100%);
+    }
+
+    [data-theme="light"] .hero-arctic-mist {
+      background: linear-gradient(180deg, transparent 0%, rgba(243, 248, 252, 0.72) 100%);
+    }
+
+    .hero-snow-mountains {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 190px;
+      color: #172B40;
+      opacity: 0.5;
+    }
+
+    [data-theme="light"] .hero-snow-mountains {
+      color: #C8D4DF;
+      opacity: 0.45;
+    }
+
+    /* Section Mist & Crystalline Card Sheen */
+    .section + .section {
+      position: relative;
+    }
+
+    .section + .section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(88%, 1080px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+      pointer-events: none;
+    }
+
+    .featured-project-block {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-project-block::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(243, 248, 252, 0.04) 0%, transparent 40%, rgba(121, 215, 232, 0.03) 100%);
+    }
+
+    /* Journey & Achievements Restrained Arctic Lighting */
+    .journey-editorial-section,
+    .achievements-editorial-section {
+      background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(141, 189, 211, 0.05) 0%, transparent 70%);
+    }
+
+    /* Footer Cinematic Forest Horizon */
+    .footer-forest-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 130px;
+      color: #0B1522;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .footer-forest-horizon {
+      color: #CBD7E3;
+      opacity: 0.55;
+    }
+
+    /* Static Fallbacks on Mobile / Reduced Motion */
+    @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+      .winter-fog-band,
+      .hero-aurora-ribbon {
+        animation: none !important;
+      }
+      .hero-aurora-ribbon {
+        filter: blur(48px);
+      }
+    }
+
     /* Frosted Navbar & Mobile Drawer */
     .site-editorial-header {
       background: rgba(16, 28, 44, 0.72);

@@ -232,6 +232,7 @@ function AppContent() {
       {/* WINTER ATMOSPHERIC BACKGROUND LAYERS */}
       <div className="winter-atmosphere-bg" aria-hidden="true">
         <div className="winter-crystal-lattice" />
+        <div className="winter-fog-band" />
         <svg
           className="winter-horizon-silhouette"
           viewBox="0 0 1440 220"
@@ -239,7 +240,12 @@ function AppContent() {
         >
           <path
             fill="currentColor"
+            opacity="0.55"
             d="M0,185 L140,130 L270,165 L430,95 L590,152 L760,82 L940,148 L1110,104 L1280,158 L1440,118 L1440,220 L0,220 Z"
+          />
+          <path
+            fill="currentColor"
+            d="M0,220 L0,192 L28,176 L56,194 L84,168 L112,192 L145,174 L178,195 L210,166 L242,194 L276,178 L308,196 L342,165 L376,193 L410,175 L444,195 L480,162 L516,193 L552,177 L588,196 L622,168 L658,194 L694,174 L730,195 L766,164 L802,193 L838,176 L874,195 L910,167 L946,194 L982,175 L1018,196 L1054,163 L1090,193 L1126,177 L1162,195 L1198,169 L1234,194 L1270,176 L1306,195 L1342,166 L1378,194 L1412,178 L1440,192 L1440,220 Z"
           />
         </svg>
       </div>

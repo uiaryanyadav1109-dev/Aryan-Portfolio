@@ -282,14 +282,14 @@ pre {
 }
 
 .btn-lime {
-  background: var(--accent-lime);
-  color: #0A0A0A;
-  border: 1px solid var(--accent-lime);
+  background: linear-gradient(135deg, #8DBDD3 0%, #79D7E8 100%);
+  color: #101C2C;
+  border: 1px solid rgba(243, 248, 252, 0.35);
 }
 
 .btn-lime:hover {
-  background: #C4FA7E;
-  border-color: #C4FA7E;
+  background: linear-gradient(135deg, #A3CDE0 0%, #92E0EE 100%);
+  border-color: var(--accent-lime);
   transform: translateY(-1px);
 }
 
@@ -4839,12 +4839,21 @@ pre {
     }
 
     .project-action-link.primary {
-      background: var(--accent-lime);
-      color: #000000;
+      background: linear-gradient(135deg, #8DBDD3 0%, #79D7E8 100%);
+      color: #101C2C;
     }
 
     .project-action-link.primary:hover {
-      background: #C4FA7E;
+      background: linear-gradient(135deg, #A3CDE0 0%, #92E0EE 100%);
+    }
+
+    [data-theme="light"] .project-action-link.primary {
+      background: linear-gradient(135deg, #287D98 0%, #315C78 100%);
+      color: #FFFFFF;
+    }
+
+    [data-theme="light"] .project-action-link.primary:hover {
+      background: linear-gradient(135deg, #216980 0%, #264960 100%);
     }
 
     .project-action-link.secondary {
@@ -5037,7 +5046,7 @@ pre {
     }
 
     .dialogue-bubble.ai {
-      background: rgba(182, 243, 106, 0.06);
+      background: var(--accent-lime-muted);
       border: 1px solid var(--accent-lime-border);
       color: var(--text-secondary);
       align-self: flex-end;
@@ -5098,86 +5107,86 @@ pre {
       color: var(--accent-lime);
     }
 
-    /* Light Theme Adaptations for Authentic Elements */
+    /* Light Theme Adaptations for Authentic Elements (Winter Palette) */
     [data-theme="light"] .hero-location-tag {
-      background: #FFFFFF;
-      border-color: #E2DED4;
-      color: #386B0B;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .hero-location-dot {
-      background: #386B0B;
-      box-shadow: 0 0 6px #386B0B;
+      background: var(--accent-lime);
+      box-shadow: 0 0 6px var(--accent-lime);
     }
 
     [data-theme="light"] .hero-social-btn {
-      background: #FFFFFF;
-      border-color: #E2DED4;
-      color: #444444;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     [data-theme="light"] .hero-social-btn:hover {
-      color: #386B0B;
-      border-color: #C8C2B3;
+      color: var(--accent-lime);
+      border-color: var(--accent-lime-border);
     }
 
     [data-theme="light"] .hero-portrait-card {
-      background: #FFFFFF;
-      border-color: #E0DDD2;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: 0 12px 30px rgba(23, 43, 64, 0.08);
     }
 
     [data-theme="light"] .hero-portrait-frame {
-      background: #EDEAE1;
-      border-color: #DFDAD0;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .hero-portrait-badge {
       background: rgba(255, 255, 255, 0.94);
-      border-color: #DFDAD0;
-      color: #121212;
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
     }
 
     [data-theme="light"] .project-detail-card {
-      background: #FFFFFF;
-      border-color: #E4E0D6;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .project-challenge-box {
-      background: #FAF8F5;
-      border-color: #E8E4DA;
-      border-left-color: #386B0B;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
+      border-left-color: var(--accent-lime);
     }
 
     [data-theme="light"] .preview-container {
-      background: #F8F7F3;
-      border-color: #E2DED4;
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .preview-top-bar,
     [data-theme="light"] .preview-status-strip {
-      background: #F0EDE5;
-      border-color: #E2DED4;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .ticket-card-mockup {
-      background: #FFFFFF;
-      border-color: #E2DED4;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .dialogue-bubble.user {
-      background: #FFFFFF;
-      border-color: #E2DED4;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .dialogue-bubble.ai {
-      background: #F3F9EA;
-      border-color: #D3EBC0;
+      background: var(--accent-lime-muted);
+      border-color: var(--accent-lime-border);
     }
 
     [data-theme="light"] .qr-matrix-svg {
-      background: #FFFFFF;
-      border-color: #E0DDD2;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     /* ===================================================================
@@ -5491,90 +5500,50 @@ pre {
     }
 
     /* ===================================================================
-   LIGHT THEME ADAPTATIONS FOR GITHUB ACTIVITY
+   LIGHT THEME ADAPTATIONS FOR GITHUB ACTIVITY (WINTER PALETTE)
    =================================================================== */
 
     [data-theme="light"] .github-activity-card {
-      background: #FFFFFF;
-      border-color: #E4E0D6;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(23, 43, 64, 0.06);
     }
 
     [data-theme="light"] .stat-pill {
-      background: #FAF8F5;
-      border-color: #E4E0D6;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .stat-icon {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .year-tab-btn {
-      background: #FAF8F5;
-      border-color: #E4E0D6;
-      color: #444444;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     [data-theme="light"] .year-tab-btn:hover {
-      color: #121212;
-      border-color: #C8C2B3;
+      color: var(--text-primary);
+      border-color: var(--border-medium);
     }
 
     [data-theme="light"] .year-tab-btn.active {
-      background: #EAF4DC;
-      border-color: #C5E6A3;
-      color: #2F5909;
-    }
-
-    [data-theme="light"] .matrix-cell.level-0 {
-      fill: #EAE6DC;
-    }
-
-    [data-theme="light"] .matrix-cell.level-1 {
-      fill: rgba(56, 107, 11, 0.24);
-    }
-
-    [data-theme="light"] .matrix-cell.level-2 {
-      fill: rgba(56, 107, 11, 0.48);
-    }
-
-    [data-theme="light"] .matrix-cell.level-3 {
-      fill: rgba(56, 107, 11, 0.72);
-    }
-
-    [data-theme="light"] .matrix-cell.level-4 {
-      fill: #386B0B;
-    }
-
-    [data-theme="light"] .legend-dot.level-0 {
-      background: #EAE6DC;
-    }
-
-    [data-theme="light"] .legend-dot.level-1 {
-      background: rgba(56, 107, 11, 0.24);
-    }
-
-    [data-theme="light"] .legend-dot.level-2 {
-      background: rgba(56, 107, 11, 0.48);
-    }
-
-    [data-theme="light"] .legend-dot.level-3 {
-      background: rgba(56, 107, 11, 0.72);
-    }
-
-    [data-theme="light"] .legend-dot.level-4 {
-      background: #386B0B;
+      background: var(--accent-lime-muted);
+      border-color: var(--accent-lime-border);
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .heatmap-hover-tooltip {
       background: rgba(255, 255, 255, 0.96);
-      border-color: #C8C2B3;
-      color: #121212;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+      box-shadow: 0 4px 16px rgba(23, 43, 64, 0.12);
     }
 
     [data-theme="light"] .heatmap-hover-tooltip strong {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     /* Responsive adjustments */
@@ -5890,12 +5859,21 @@ pre {
     }
 
     .project-action-link.primary {
-      background: var(--accent-lime);
-      color: #000000;
+      background: linear-gradient(135deg, #8DBDD3 0%, #79D7E8 100%);
+      color: #101C2C;
     }
 
     .project-action-link.primary:hover {
-      background: #C4FA7E;
+      background: linear-gradient(135deg, #A3CDE0 0%, #92E0EE 100%);
+    }
+
+    [data-theme="light"] .project-action-link.primary {
+      background: linear-gradient(135deg, #287D98 0%, #315C78 100%);
+      color: #FFFFFF;
+    }
+
+    [data-theme="light"] .project-action-link.primary:hover {
+      background: linear-gradient(135deg, #216980 0%, #264960 100%);
     }
 
     .project-action-link.secondary {
@@ -6088,7 +6066,7 @@ pre {
     }
 
     .dialogue-bubble.ai {
-      background: rgba(182, 243, 106, 0.06);
+      background: var(--accent-lime-muted);
       border: 1px solid var(--accent-lime-border);
       color: var(--text-secondary);
       align-self: flex-end;
@@ -6149,86 +6127,86 @@ pre {
       color: var(--accent-lime);
     }
 
-    /* Light Theme Adaptations for Authentic Elements */
+    /* Light Theme Adaptations for Authentic Elements (Winter Palette) */
     [data-theme="light"] .hero-location-tag {
-      background: #FFFFFF;
-      border-color: #E2DED4;
-      color: #386B0B;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .hero-location-dot {
-      background: #386B0B;
-      box-shadow: 0 0 6px #386B0B;
+      background: var(--accent-lime);
+      box-shadow: 0 0 6px var(--accent-lime);
     }
 
     [data-theme="light"] .hero-social-btn {
-      background: #FFFFFF;
-      border-color: #E2DED4;
-      color: #444444;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     [data-theme="light"] .hero-social-btn:hover {
-      color: #386B0B;
-      border-color: #C8C2B3;
+      color: var(--accent-lime);
+      border-color: var(--accent-lime-border);
     }
 
     [data-theme="light"] .hero-portrait-card {
-      background: #FFFFFF;
-      border-color: #E0DDD2;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: 0 12px 30px rgba(23, 43, 64, 0.08);
     }
 
     [data-theme="light"] .hero-portrait-frame {
-      background: #EDEAE1;
-      border-color: #DFDAD0;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .hero-portrait-badge {
       background: rgba(255, 255, 255, 0.94);
-      border-color: #DFDAD0;
-      color: #121212;
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
     }
 
     [data-theme="light"] .project-detail-card {
-      background: #FFFFFF;
-      border-color: #E4E0D6;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .project-challenge-box {
-      background: #FAF8F5;
-      border-color: #E8E4DA;
-      border-left-color: #386B0B;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
+      border-left-color: var(--accent-lime);
     }
 
     [data-theme="light"] .preview-container {
-      background: #F8F7F3;
-      border-color: #E2DED4;
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .preview-top-bar,
     [data-theme="light"] .preview-status-strip {
-      background: #F0EDE5;
-      border-color: #E2DED4;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .ticket-card-mockup {
-      background: #FFFFFF;
-      border-color: #E2DED4;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .dialogue-bubble.user {
-      background: #FFFFFF;
-      border-color: #E2DED4;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .dialogue-bubble.ai {
-      background: #F3F9EA;
-      border-color: #D3EBC0;
+      background: var(--accent-lime-muted);
+      border-color: var(--accent-lime-border);
     }
 
     [data-theme="light"] .qr-matrix-svg {
-      background: #FFFFFF;
-      border-color: #E0DDD2;
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
     }
 
     /* ===================================================================
@@ -6542,90 +6520,50 @@ pre {
     }
 
     /* ===================================================================
-   LIGHT THEME ADAPTATIONS FOR GITHUB ACTIVITY
+   LIGHT THEME ADAPTATIONS FOR GITHUB ACTIVITY (WINTER PALETTE)
    =================================================================== */
 
     [data-theme="light"] .github-activity-card {
-      background: #FFFFFF;
-      border-color: #E4E0D6;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(23, 43, 64, 0.06);
     }
 
     [data-theme="light"] .stat-pill {
-      background: #FAF8F5;
-      border-color: #E4E0D6;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
     }
 
     [data-theme="light"] .stat-icon {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .year-tab-btn {
-      background: #FAF8F5;
-      border-color: #E4E0D6;
-      color: #444444;
+      background: var(--bg-secondary);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     [data-theme="light"] .year-tab-btn:hover {
-      color: #121212;
-      border-color: #C8C2B3;
+      color: var(--text-primary);
+      border-color: var(--border-medium);
     }
 
     [data-theme="light"] .year-tab-btn.active {
-      background: #EAF4DC;
-      border-color: #C5E6A3;
-      color: #2F5909;
-    }
-
-    [data-theme="light"] .matrix-cell.level-0 {
-      fill: #EAE6DC;
-    }
-
-    [data-theme="light"] .matrix-cell.level-1 {
-      fill: rgba(56, 107, 11, 0.24);
-    }
-
-    [data-theme="light"] .matrix-cell.level-2 {
-      fill: rgba(56, 107, 11, 0.48);
-    }
-
-    [data-theme="light"] .matrix-cell.level-3 {
-      fill: rgba(56, 107, 11, 0.72);
-    }
-
-    [data-theme="light"] .matrix-cell.level-4 {
-      fill: #386B0B;
-    }
-
-    [data-theme="light"] .legend-dot.level-0 {
-      background: #EAE6DC;
-    }
-
-    [data-theme="light"] .legend-dot.level-1 {
-      background: rgba(56, 107, 11, 0.24);
-    }
-
-    [data-theme="light"] .legend-dot.level-2 {
-      background: rgba(56, 107, 11, 0.48);
-    }
-
-    [data-theme="light"] .legend-dot.level-3 {
-      background: rgba(56, 107, 11, 0.72);
-    }
-
-    [data-theme="light"] .legend-dot.level-4 {
-      background: #386B0B;
+      background: var(--accent-lime-muted);
+      border-color: var(--accent-lime-border);
+      color: var(--accent-lime);
     }
 
     [data-theme="light"] .heatmap-hover-tooltip {
       background: rgba(255, 255, 255, 0.96);
-      border-color: #C8C2B3;
-      color: #121212;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+      box-shadow: 0 4px 16px rgba(23, 43, 64, 0.12);
     }
 
     [data-theme="light"] .heatmap-hover-tooltip strong {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     /* Responsive adjustments */

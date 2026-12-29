@@ -12473,7 +12473,7 @@ pre {
     }
 
     [data-theme="light"] .history-date {
-      color: #386B0B;
+      color: var(--accent-lime);
     }
 
     .history-quote-preview {
@@ -12530,17 +12530,25 @@ pre {
       --border-medium: #BCCCD9;
       --border-active: rgba(40, 125, 152, 0.48);
 
-      /* Light Winter Gradient Variants */
-      --grad-midnight-aurora: linear-gradient(135deg, #EAF1F7 0%, #F4F8FC 50%, rgba(155, 173, 235, 0.18) 100%);
-      --grad-frozen-glacier: linear-gradient(135deg, #FFFFFF 0%, #EAF1F7 55%, rgba(141, 189, 211, 0.24) 100%);
-      --grad-arctic-night: linear-gradient(135deg, #F8FBFE 0%, #EAF1F7 65%, rgba(82, 111, 173, 0.10) 100%);
-      --grad-snowfall: linear-gradient(135deg, #FFFFFF 0%, #F4F8FC 48%, #EAF1F7 100%);
-      --grad-polar-aurora: linear-gradient(125deg, #F4F8FC 0%, rgba(117, 201, 194, 0.16) 40%, rgba(141, 189, 211, 0.20) 70%, rgba(183, 188, 235, 0.18) 100%);
-      --grad-icy-crystal: linear-gradient(135deg, #FFFFFF 0%, rgba(141, 189, 211, 0.18) 55%, rgba(155, 173, 235, 0.14) 100%);
-      --grad-winter-twilight: linear-gradient(135deg, #FFFFFF 0%, #EDF3FA 50%, rgba(183, 188, 235, 0.20) 100%);
-      --grad-frozen-ocean: linear-gradient(135deg, #FFFFFF 0%, #EAF4F7 55%, rgba(117, 201, 194, 0.18) 100%);
-      --grad-frosted-lavender: linear-gradient(135deg, #FFFFFF 0%, rgba(183, 188, 235, 0.16) 55%, #EAF1F7 100%);
-      --grad-alpine-sunrise: linear-gradient(135deg, #FFFFFF 0%, rgba(141, 189, 211, 0.15) 50%, rgba(217, 184, 200, 0.18) 100%);
+      /* Light Winter Gradient Variants (Translucent Frost) */
+      --grad-midnight-aurora: linear-gradient(135deg, rgba(234, 241, 247, 0.52) 0%, rgba(244, 248, 252, 0.48) 50%, rgba(155, 173, 235, 0.22) 100%);
+      --grad-frozen-glacier: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(234, 241, 247, 0.48) 55%, rgba(141, 189, 211, 0.26) 100%);
+      --grad-arctic-night: linear-gradient(135deg, rgba(248, 251, 254, 0.54) 0%, rgba(234, 241, 247, 0.48) 65%, rgba(82, 111, 173, 0.14) 100%);
+      --grad-snowfall: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(244, 248, 252, 0.48) 48%, rgba(234, 241, 247, 0.50) 100%);
+      --grad-polar-aurora: linear-gradient(125deg, rgba(244, 248, 252, 0.50) 0%, rgba(117, 201, 194, 0.18) 40%, rgba(141, 189, 211, 0.22) 70%, rgba(183, 188, 235, 0.20) 100%);
+      --grad-icy-crystal: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(141, 189, 211, 0.22) 55%, rgba(155, 173, 235, 0.18) 100%);
+      --grad-winter-twilight: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(237, 243, 250, 0.48) 50%, rgba(183, 188, 235, 0.22) 100%);
+      --grad-frozen-ocean: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(234, 244, 247, 0.48) 55%, rgba(117, 201, 194, 0.20) 100%);
+      --grad-frosted-lavender: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(183, 188, 235, 0.20) 55%, rgba(234, 241, 247, 0.48) 100%);
+      --grad-alpine-sunrise: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(141, 189, 211, 0.18) 50%, rgba(217, 184, 200, 0.20) 100%);
+
+      /* Unified Frosted Glass Surface Hierarchy (Light Winter) */
+      --surface-glass-bg: rgba(255, 255, 255, 0.48);
+      --surface-glass-bg-hover: rgba(255, 255, 255, 0.62);
+      --surface-glass-elevated: rgba(248, 251, 254, 0.56);
+      --surface-glass-border: rgba(255, 255, 255, 0.65);
+      --surface-glass-border-hover: rgba(141, 189, 211, 0.72);
+      --surface-glass-shadow: 0 6px 24px rgba(40, 65, 85, 0.07);
 
       --grad-text-glacier: linear-gradient(110deg, #172B40 0%, #287D98 55%, #315C78 100%);
       --grad-text-aurora: linear-gradient(110deg, #287D98 0%, #315C78 52%, #526FAD 100%);
@@ -13205,39 +13213,90 @@ pre {
       background: var(--grad-divider-aurora);
     }
 
-    /* Frosted Cards & Selective Glass Surfaces (All Sections) */
+    /* Frosted Cards & Unified Winter Glass Surface Hierarchy (All Sections & Routes) */
+    .winter-glass,
+    .hero-portrait-card,
+    .hero-spec-strip,
+    .about-bio-card,
+    .about-stat-card,
+    .currently-exploring-card,
     .featured-project-block,
+    .secondary-project-row,
+    .project-detail-card,
+    .case-doc-block,
+    .case-arch-diagram,
+    .decision-row,
+    .challenge-panel,
+    .case-feature-item,
+    .case-next-btn,
+    .note-toc-box,
+    .note-code-block,
     .experience-card,
     .toolkit-category-card,
     .inspiration-card,
+    .github-activity-card,
+    .github-repo-card,
     .lang-stats-panel,
     .passions-card,
+    .journey-toolbar,
     .journey-card,
-    .curated-row,
-    .case-highlight-panel,
+    .journey-entry-block,
+    .direct-email-card,
+    .contact-specs-card,
+    .social-reach-card,
     .contact-form-panel,
+    .leetcode-stat-card,
     .lc-stat-card {
-      background: rgba(25, 43, 64, 0.80);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-color: var(--border-subtle);
-      box-shadow: 0 8px 28px rgba(6, 12, 22, 0.24);
+      background: var(--surface-glass-bg);
+      backdrop-filter: blur(6px) saturate(115%);
+      -webkit-backdrop-filter: blur(6px) saturate(115%);
+      border: 1px solid var(--surface-glass-border);
+      box-shadow: var(--surface-glass-shadow);
     }
 
     [data-theme="light"] .featured-project-block,
+    [data-theme="light"] .secondary-project-row,
+    [data-theme="light"] .project-detail-card,
+    [data-theme="light"] .case-doc-block,
+    [data-theme="light"] .case-arch-diagram,
+    [data-theme="light"] .decision-row,
+    [data-theme="light"] .challenge-panel,
+    [data-theme="light"] .case-feature-item,
+    [data-theme="light"] .case-next-btn,
+    [data-theme="light"] .note-toc-box,
+    [data-theme="light"] .note-code-block,
     [data-theme="light"] .experience-card,
     [data-theme="light"] .toolkit-category-card,
     [data-theme="light"] .inspiration-card,
+    [data-theme="light"] .github-activity-card,
+    [data-theme="light"] .github-repo-card,
     [data-theme="light"] .lang-stats-panel,
     [data-theme="light"] .passions-card,
+    [data-theme="light"] .journey-toolbar,
     [data-theme="light"] .journey-card,
+    [data-theme="light"] .journey-entry-block,
+    [data-theme="light"] .direct-email-card,
+    [data-theme="light"] .contact-specs-card,
+    [data-theme="light"] .social-reach-card,
     [data-theme="light"] .contact-form-panel,
-    [data-theme="light"] .lc-stat-card {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(8px) saturate(115%);
-      -webkit-backdrop-filter: blur(8px) saturate(115%);
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 6px 22px rgba(23, 43, 64, 0.06);
+    [data-theme="light"] .leetcode-stat-card,
+    [data-theme="light"] .lc-stat-card,
+    [data-theme="light"] .hero-portrait-card,
+    [data-theme="light"] .about-bio-card,
+    [data-theme="light"] .about-stat-card,
+    [data-theme="light"] .currently-exploring-card {
+      background: var(--surface-glass-bg);
+      border-color: var(--surface-glass-border);
+      box-shadow: var(--surface-glass-shadow);
+    }
+
+    [data-theme="light"] .editorial-input,
+    [data-theme="light"] .editorial-textarea,
+    [data-theme="light"] .contact-input,
+    [data-theme="light"] .contact-textarea {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(23, 43, 64, 0.16);
+      color: var(--text-primary);
     }
 
     /* Translucent Frosted-Glass Achievement & Certification Cards */
@@ -13300,14 +13359,16 @@ pre {
       flex-shrink: 0;
     }
 
-    /* Winter Footer Surface & Icy Top Separator */
+    /* Winter Footer Surface & Icy Top Separator (Translucent Frost) */
     .site-editorial-footer {
       border-top: 1px solid var(--border-medium);
-      background: linear-gradient(180deg, rgba(16, 28, 44, 0.85) 0%, #0B1522 100%);
+      background: linear-gradient(180deg, rgba(16, 28, 44, 0.68) 0%, rgba(11, 21, 34, 0.82) 100%);
+      backdrop-filter: blur(8px) saturate(115%);
+      -webkit-backdrop-filter: blur(8px) saturate(115%);
     }
 
     [data-theme="light"] .site-editorial-footer {
-      background: linear-gradient(180deg, #EAF1F7 0%, #DCE7F1 100%);
+      background: linear-gradient(180deg, rgba(244, 248, 252, 0.56) 0%, rgba(220, 231, 241, 0.72) 100%);
     }
 
     /* Winter Forms & Accessible Focus States */

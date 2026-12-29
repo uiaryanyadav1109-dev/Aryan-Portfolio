@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SplitRevealText from "./SplitRevealText";
 import {
+  codingContests,
   hackathonExperiences,
   selectedCertifications,
 } from "../data/achievements";
@@ -61,9 +62,9 @@ export default function Achievements({ onOpenAll }) {
 
         {/* TWO-COLUMN CURATED LISTS */}
         <div className="achievements-columns">
-          {/* LEFT: HACKATHON RECOGNITION & COMPETITIONS */}
+          {/* LEFT: HACKATHONS & BUILDATHONS */}
           <div className="achievements-col">
-            <h3 className="achievements-subhead">Hackathons &amp; Recognition</h3>
+            <h3 className="achievements-subhead">Hackathons &amp; Buildathons</h3>
             <div className="curated-list">
               {featuredHackathons.map((item) => (
                 <div key={item.id} className="curated-row">
@@ -137,6 +138,30 @@ export default function Achievements({ onOpenAll }) {
             </div>
           </div>
         </div>
+
+        {/* CODING CONTESTS (SEPARATE FROM HACKATHONS) */}
+        {codingContests.length > 0 && (
+          <div className="achievements-contests-strip">
+            <h3 className="achievements-subhead">Coding Contests</h3>
+            <div className="curated-event-grid">
+              {codingContests.map((contest) => (
+                <div key={contest.id} className="curated-event-card">
+                  <div className="curated-row-top">
+                    <span className="curated-org">{contest.platform}</span>
+                    <span className="curated-date">{contest.date}</span>
+                  </div>
+                  <div className="curated-title-line">
+                    <h4 className="curated-title">{contest.title}</h4>
+                    <span className="outcome-tag outcome-participated">
+                      {contest.outcome}
+                    </span>
+                  </div>
+                  <div className="curated-role">{contest.category}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

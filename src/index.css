@@ -10353,8 +10353,8 @@ pre {
 
     [data-theme="light"] .toolkit-editorial-section {
       background-image:
-        radial-gradient(rgba(40, 125, 152, 0.1) 1px, transparent 1px),
-        linear-gradient(180deg, transparent 0%, rgba(234, 241, 247, 0.55) 50%, transparent 100%);
+        radial-gradient(rgba(40, 125, 152, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, transparent 0%, rgba(234, 241, 247, 0.22) 50%, transparent 100%);
     }
 
     .github-editorial-section {
@@ -12564,30 +12564,32 @@ pre {
       inset: 0;
       background-image: url("/images/winter-forest.jpg");
       background-size: cover;
-      background-position: center bottom;
+      background-position: center 62%;
       background-repeat: no-repeat;
-      opacity: 0.22;
-      filter: brightness(0.42) contrast(1.08) saturate(0.75);
+      opacity: 0.62;
+      filter: brightness(0.72) contrast(1.1) saturate(0.88);
       transform: translateZ(0);
     }
 
     [data-theme="light"] .winter-forest-photo {
-      opacity: 0.38;
-      filter: brightness(1.04) contrast(0.94) saturate(0.88);
+      opacity: 0.78;
+      filter: brightness(1.02) contrast(1.04) saturate(0.92);
     }
 
     .winter-forest-scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 25%, rgba(49, 92, 120, 0.22) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(16, 28, 44, 0.72) 0%, rgba(16, 28, 44, 0.56) 45%, rgba(16, 28, 44, 0.78) 100%);
+        radial-gradient(circle at 20% 20%, rgba(121, 215, 232, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(183, 188, 235, 0.10) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(16, 28, 44, 0.42) 0%, rgba(16, 28, 44, 0.28) 48%, rgba(16, 28, 44, 0.48) 100%);
     }
 
     [data-theme="light"] .winter-forest-scrim {
       background:
-        radial-gradient(circle at 75% 20%, rgba(169, 209, 227, 0.28) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 248, 252, 0.62) 48%, rgba(234, 241, 247, 0.82) 100%);
+        radial-gradient(circle at 75% 18%, rgba(141, 189, 211, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 20% 70%, rgba(183, 188, 235, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(244, 248, 252, 0.36) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(234, 241, 247, 0.38) 100%);
     }
 
     .winter-snow-drift {
@@ -12595,12 +12597,12 @@ pre {
       left: 0;
       right: 0;
       bottom: 0;
-      height: 110px;
-      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.45) 100%);
+      height: 64px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.32) 100%);
     }
 
     [data-theme="light"] .winter-snow-drift {
-      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.75) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.38) 100%);
     }
 
     .winter-crystal-lattice {
@@ -12722,12 +12724,12 @@ pre {
     .hero-arctic-mist {
       position: absolute;
       inset: auto 0 0 0;
-      height: 150px;
-      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.55) 100%);
+      height: 120px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.28) 100%);
     }
 
     [data-theme="light"] .hero-arctic-mist {
-      background: linear-gradient(180deg, transparent 0%, rgba(243, 248, 252, 0.72) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.3) 100%);
     }
 
     .hero-snow-mountains {
@@ -12736,14 +12738,14 @@ pre {
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 190px;
+      height: 170px;
       color: #172B40;
-      opacity: 0.5;
+      opacity: 0.28;
     }
 
     [data-theme="light"] .hero-snow-mountains {
       color: #C8D4DF;
-      opacity: 0.45;
+      opacity: 0.22;
     }
 
     /* Section Mist & Crystalline Card Sheen */

@@ -56,10 +56,11 @@ export default function Snowfall({
   enabled,
   intensity = "medium",
   windEnabled = true,
+  cursorInteraction = true,
 }) {
   const canvasRef = useRef(null);
-  const configRef = useRef({ intensity, windEnabled });
-  configRef.current = { intensity, windEnabled };
+  const configRef = useRef({ intensity, windEnabled, cursorInteraction });
+  configRef.current = { intensity, windEnabled, cursorInteraction };
 
   const [reducedMotion, setReducedMotion] = useState(() => {
     if (typeof window === "undefined" || !window.matchMedia) return false;
@@ -116,18 +117,22 @@ export default function Snowfall({
       attributeFilter: ["data-theme"],
     });
 
-    // Pointer & touch state
+    // Pointer & touch airflow state
     const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
     let lastPX = 0;
     let lastPY = 0;
     let lastPTime = performance.now();
 
     const updatePointer = (x, y) => {
+      if (!configRef.current.cursorInteraction) return;
       const now = performance.now();
       const pDt = Math.max(0.008, (now - lastPTime) / 1000);
       if (pointer.active) {
-        pointer.vx = Math.max(-500, Math.min(500, (x - lastPX) / pDt));
-        pointer.vy = Math.max(-500, Math.min(500, (y - lastPY) / pDt));
+        const instVx = Math.max(-900, Math.min(900, (x - lastPX) / pDt));
+        const instVy = Math.max(-900, Math.min(900, (y - lastPY) / pDt));
+        // Smooth velocity interpolation for natural airflow
+        pointer.vx = pointer.vx * 0.45 + instVx * 0.55;
+        pointer.vy = pointer.vy * 0.45 + instVy * 0.55;
       }
       pointer.x = x;
       pointer.y = y;
@@ -137,16 +142,19 @@ export default function Snowfall({
       lastPTime = now;
     };
 
-    const onPointerMove = (e) => updatePointer(e.clientX, e.clientY);
+    const onPointerMove = (e) => {
+      if (e.pointerType === "touch") return; // handled by touchmove to avoid duplicate events
+      updatePointer(e.clientX, e.clientY);
+    };
+
     const onTouchMove = (e) => {
       if (e.touches && e.touches[0]) {
         updatePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     };
-    const onPointerLeave = () => {
+
+    const onPointerClear = () => {
       pointer.active = false;
-      pointer.vx = 0;
-      pointer.vy = 0;
     };
 
     const onPointerDown = (e) => {
@@ -202,38 +210,53 @@ export default function Snowfall({
       }
       currentWind += (targetWind - currentWind) * Math.min(1, dt * 1.4);
 
-      // Decay pointer velocity
-      const damp = Math.pow(0.05, dt);
-      pointer.vx *= damp;
-      pointer.vy *= damp;
+      // Smoothly dissipate cursor-generated airflow when stationary
+      const pointerDamp = Math.pow(0.018, dt);
+      pointer.vx *= pointerDamp;
+      pointer.vy *= pointerDamp;
+
+      const pointerSpeed = Math.hypot(pointer.vx, pointer.vy);
+      const airflowActive =
+        configRef.current.cursorInteraction && pointer.active && pointerSpeed > 14;
+      const interactRadius = airflowActive
+        ? Math.min(195, 135 + pointerSpeed * 0.08)
+        : 0;
+      const interactSq = interactRadius * interactRadius;
 
       ctx.clearRect(0, 0, width, height);
 
       const activeCount = getTargetCount();
-      const interactRadius = 115;
-      const interactSq = interactRadius * interactRadius;
 
       for (let i = 0; i < activeCount; i++) {
         const f = pool[i];
 
-        // Cursor repulsion + fast-move swirl
-        if (pointer.active) {
+        // Localized directional airflow + subtle wake swirl
+        if (airflowActive) {
           const dx = f.x - pointer.x;
           const dy = f.y - pointer.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < interactSq && distSq > 1) {
+          if (distSq < interactSq) {
             const dist = Math.sqrt(distSq);
-            const force = (1 - dist / interactRadius) * 260;
-            f.vx += (dx / dist) * force * dt;
-            f.vy += (dy / dist) * force * dt;
-            // Subtle swirl from pointer momentum
-            f.vx += (pointer.vx * 0.14 - dy * 0.35) * (1 - dist / interactRadius) * dt;
-            f.vy += (pointer.vy * 0.12 + dx * 0.25) * (1 - dist / interactRadius) * dt;
+            const falloff = Math.pow(1 - dist / interactRadius, 1.5);
+            const layerFactor = 0.65 + f.layer * 0.28;
+
+            // Directional push matching cursor movement vector
+            const flowGain = falloff * layerFactor * Math.min(1, dt * 9);
+            f.vx += (pointer.vx * 0.45 - f.vx * 0.15) * flowGain;
+            f.vy += (pointer.vy * 0.35 - f.vy * 0.15) * flowGain;
+
+            // Subtle tangential swirl around cursor wake
+            if (dist > 4) {
+              const swirlSign = pointer.vx >= 0 ? 1 : -1;
+              const swirlMag = Math.min(90, pointerSpeed * 0.12) * falloff * layerFactor * dt * 4;
+              f.vx += (-dy / dist) * swirlMag * swirlSign;
+              f.vy += (dx / dist) * swirlMag * swirlSign;
+            }
           }
         }
 
-        // Smooth damping back to natural trajectory
-        const velDamp = Math.pow(0.12, dt);
+        // Smoothly damp velocity offsets back to natural falling trajectory
+        const velDamp = Math.pow(0.14, dt);
         f.vx *= velDamp;
         f.vy *= velDamp;
 
@@ -316,8 +339,10 @@ export default function Snowfall({
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onPointerClear, { passive: true });
+    window.addEventListener("touchcancel", onPointerClear, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    document.addEventListener("mouseleave", onPointerLeave);
+    document.addEventListener("mouseleave", onPointerClear);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     rafId = requestAnimationFrame(frame);
@@ -328,8 +353,10 @@ export default function Snowfall({
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onPointerClear);
+      window.removeEventListener("touchcancel", onPointerClear);
       window.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("mouseleave", onPointerLeave);
+      document.removeEventListener("mouseleave", onPointerClear);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [enabled, reducedMotion]);

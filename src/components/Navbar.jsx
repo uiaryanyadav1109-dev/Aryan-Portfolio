@@ -321,6 +321,23 @@ function Navbar({
                       {snowSettings.windEnabled ? "ON" : "OFF"}
                     </button>
                   </div>
+
+                  <div className="snow-pop-row">
+                    <span className="snow-pop-label">Cursor Flow</span>
+                    <button
+                      type="button"
+                      disabled={!snowSettings.enabled}
+                      className={`snow-pop-toggle ${snowSettings.cursorInteraction ? "is-on" : ""}`}
+                      onClick={() =>
+                        onUpdateSnowSettings({
+                          cursorInteraction: !snowSettings.cursorInteraction,
+                        })
+                      }
+                      aria-pressed={snowSettings.cursorInteraction}
+                    >
+                      {snowSettings.cursorInteraction ? "ON" : "OFF"}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

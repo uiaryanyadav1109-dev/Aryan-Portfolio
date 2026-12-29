@@ -33,12 +33,18 @@ function AppContent() {
   });
   const [scrollProgress, setScrollProgress] = useState(0);
   const [snowSettings, setSnowSettings] = useState(() => {
-    const defaults = { enabled: true, intensity: "medium", windEnabled: true };
+    const defaults = {
+      enabled: true,
+      intensity: "medium",
+      windEnabled: true,
+      cursorInteraction: true,
+    };
     if (typeof window === "undefined") return defaults;
     try {
       const enabled = localStorage.getItem("snowfall_enabled") !== "false";
       const intensity = localStorage.getItem("snowfall_intensity");
       const windEnabled = localStorage.getItem("snowfall_wind") !== "false";
+      const cursorInteraction = localStorage.getItem("snowfall_cursor") !== "false";
       return {
         enabled,
         intensity:
@@ -46,6 +52,7 @@ function AppContent() {
             ? intensity
             : "medium",
         windEnabled,
+        cursorInteraction,
       };
     } catch {
       return defaults;
@@ -59,6 +66,7 @@ function AppContent() {
         localStorage.setItem("snowfall_enabled", String(next.enabled));
         localStorage.setItem("snowfall_intensity", next.intensity);
         localStorage.setItem("snowfall_wind", String(next.windEnabled));
+        localStorage.setItem("snowfall_cursor", String(next.cursorInteraction));
       } catch {
         /* noop */
       }
@@ -207,6 +215,7 @@ function AppContent() {
           enabled={snowSettings.enabled}
           intensity={snowSettings.intensity}
           windEnabled={snowSettings.windEnabled}
+          cursorInteraction={snowSettings.cursorInteraction}
         />
         <CustomCursor />
         <NotFound onNavigate={navigateTo} />
@@ -225,6 +234,7 @@ function AppContent() {
         enabled={snowSettings.enabled}
         intensity={snowSettings.intensity}
         windEnabled={snowSettings.windEnabled}
+        cursorInteraction={snowSettings.cursorInteraction}
       />
 
       {/* HARDWARE-ACCELERATED CUSTOM CURSOR (DESKTOP) */}

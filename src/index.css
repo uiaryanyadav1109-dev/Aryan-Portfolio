@@ -12558,38 +12558,46 @@ pre {
         linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 48%, #EAF1F7 100%);
     }
 
+    /* Explicit Layer Hierarchy: Atmosphere (0) -> Snowfall (1) -> Content & Footer (2) */
+    #main-content,
+    .site-editorial-footer {
+      position: relative;
+      z-index: 2;
+      background-color: transparent;
+    }
+
     /* Snow-Covered Pine Forest Photograph Layer */
     .winter-forest-photo {
       position: absolute;
       inset: 0;
       background-image: url("/images/winter-forest.jpg");
       background-size: cover;
-      background-position: center 62%;
+      background-position: center center;
       background-repeat: no-repeat;
-      opacity: 0.62;
-      filter: brightness(0.72) contrast(1.1) saturate(0.88);
+      opacity: 0.78;
+      filter: brightness(0.76) contrast(1.1) saturate(0.9);
       transform: translateZ(0);
     }
 
     [data-theme="light"] .winter-forest-photo {
-      opacity: 0.78;
-      filter: brightness(1.02) contrast(1.04) saturate(0.92);
+      opacity: 0.9;
+      filter: brightness(1) contrast(1.04) saturate(0.94);
     }
 
     .winter-forest-scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 20%, rgba(121, 215, 232, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 80% 15%, rgba(183, 188, 235, 0.10) 0%, transparent 48%),
-        linear-gradient(180deg, rgba(16, 28, 44, 0.42) 0%, rgba(16, 28, 44, 0.28) 48%, rgba(16, 28, 44, 0.48) 100%);
+        radial-gradient(circle at 20% 20%, rgba(121, 215, 232, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(183, 188, 235, 0.08) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(16, 28, 44, 0.34) 0%, rgba(16, 28, 44, 0.22) 48%, rgba(16, 28, 44, 0.42) 100%);
     }
 
     [data-theme="light"] .winter-forest-scrim {
       background:
-        radial-gradient(circle at 75% 18%, rgba(141, 189, 211, 0.22) 0%, transparent 52%),
-        radial-gradient(circle at 20% 70%, rgba(183, 188, 235, 0.16) 0%, transparent 50%),
-        linear-gradient(180deg, rgba(244, 248, 252, 0.36) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(234, 241, 247, 0.38) 100%);
+        radial-gradient(circle at 75% 18%, rgba(141, 189, 211, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 20% 70%, rgba(183, 188, 235, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(244, 248, 252, 0.24) 0%, rgba(255, 255, 255, 0.14) 48%, rgba(234, 241, 247, 0.28) 100%);
     }
 
     .winter-snow-drift {
@@ -12597,12 +12605,12 @@ pre {
       left: 0;
       right: 0;
       bottom: 0;
-      height: 64px;
-      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.32) 100%);
+      height: 52px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.22) 100%);
     }
 
     [data-theme="light"] .winter-snow-drift {
-      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.38) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.18) 100%);
     }
 
     .winter-crystal-lattice {
@@ -12724,12 +12732,12 @@ pre {
     .hero-arctic-mist {
       position: absolute;
       inset: auto 0 0 0;
-      height: 120px;
-      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.28) 100%);
+      height: 96px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 28, 44, 0.18) 100%);
     }
 
     [data-theme="light"] .hero-arctic-mist {
-      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.3) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(244, 248, 252, 0.16) 100%);
     }
 
     .hero-snow-mountains {
@@ -12738,14 +12746,14 @@ pre {
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 170px;
+      height: 140px;
       color: #172B40;
-      opacity: 0.28;
+      opacity: 0.16;
     }
 
     [data-theme="light"] .hero-snow-mountains {
       color: #C8D4DF;
-      opacity: 0.22;
+      opacity: 0.14;
     }
 
     /* Section Mist & Crystalline Card Sheen */

@@ -1,5 +1,34 @@
 export const experienceEntries = [
   {
+    id: "swoc-2026",
+    organization: "Social Winter of Code (SWOC)",
+    monogram: "SW",
+    role: "Open Source Contributor",
+    program: "Social Winter of Code (SWOC)",
+    workType: "Open Source Contributions",
+    category: "Open Source",
+    offerDate: null,
+    joiningDate: null,
+    periodLabel: "Active Program",
+    status: "Active",
+    statusTone: "participating",
+    description:
+      "Contributing to open-source software as an active Open Source Contributor in Social Winter of Code (SWOC).",
+    details: [
+      { label: "Program", value: "Social Winter of Code (SWOC)" },
+      { label: "Role", value: "Open Source Contributor" },
+      { label: "Category", value: "Open Source Contributions" },
+      { label: "Status", value: "Active" },
+    ],
+    acknowledgements: [],
+    links: [
+      {
+        label: "GitHub Profile",
+        href: "https://github.com/uiaryanyadav1109-dev",
+      },
+    ],
+  },
+  {
     id: "ecwoc-2027",
     organization: "Elite Coders",
     monogram: "EC",

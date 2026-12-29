@@ -16,6 +16,36 @@ export const hackathonExperiences = [
     featured: true,
   },
   {
+    id: "studio1-buildathon-2026",
+    title: "Studio1 Buildathon 2026",
+    organization: "Studio1",
+    category: "Hackathons & Buildathons",
+    categoryLabel: "Buildathon / Hackathon",
+    date: "2026",
+    outcome: "Participated",
+    outcomeDetail: "Buildathon / Hackathon",
+    role: "Builder / Participant",
+    summary:
+      "Participated in Studio1 Buildathon 2026, building and iterating on practical software solutions.",
+    link: null,
+    featured: true,
+  },
+  {
+    id: "hackerrank-orchestrate-dec-2026",
+    title: "HackerRank Orchestrate — December 2026",
+    organization: "HackerRank",
+    category: "Hackathons & Buildathons",
+    categoryLabel: "Competitive Coding / Hackathon",
+    date: "December 2026",
+    outcome: "Participated",
+    outcomeDetail: "December 2026 Edition • 24 hours",
+    role: "Competitive Coding / Hackathon Participant",
+    summary:
+      "Participated in the 24-hour HackerRank Orchestrate December 2026 Edition.",
+    link: null,
+    featured: true,
+  },
+  {
     id: "hackinverse-2026",
     title: "HackInverse 1.0",
     organization: "JIS University",
@@ -156,6 +186,20 @@ export const hackathonExperiences = [
       "Recognized for organizing and coordinating InnovoCon technical event activities.",
     link: null,
     featured: false,
+  },
+];
+
+export const codingContests = [
+  {
+    id: "codeforces-codegram-1",
+    title: "Codeforces — CodeGram 1.0",
+    platform: "Codeforces",
+    category: "Competitive Programming / Coding Contest",
+    date: "2026",
+    outcome: "Participated",
+    summary:
+      "Participated in CodeGram 1.0 on Codeforces, solving algorithmic and competitive programming challenges.",
+    link: null,
   },
 ];
 

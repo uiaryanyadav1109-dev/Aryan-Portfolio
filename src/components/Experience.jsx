@@ -136,6 +136,19 @@ export default function Experience() {
                       <ChevronDown size={15} aria-hidden="true" />
                     )}
                   </button>
+
+                  {item.links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="experience-ext-link"
+                    >
+                      <span>{link.label}</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
 
                 <div

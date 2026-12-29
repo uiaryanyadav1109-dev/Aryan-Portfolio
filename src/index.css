@@ -1,58 +1,58 @@
 /* ===================================================================
-   ARYAN — ENGINEERING & EXPERIMENTS
-   Design System: Obsidian & Lime (#0A0A0A / #B6F36A)
+   ARYAN — ENGINEERING & EXPERIMENTS (WINTER EDITION)
+   Design System: Midnight Navy & Glacier Blue (#101C2C / #8DBDD3)
    Typography: Space Grotesk • Inter • JetBrains Mono
    =================================================================== */
 
 :root {
-  /* Obsidian Palette */
-  --bg-primary: #0A0A0A;
-  --bg-secondary: #111111;
-  --bg-surface: #161616;
-  --bg-surface-hover: #1E1E1E;
-  --bg-subtle: #141414;
+  /* Dark Winter Palette */
+  --bg-primary: #101C2C;
+  --bg-secondary: #132235;
+  --bg-surface: #172B40;
+  --bg-surface-hover: #1E354E;
+  --bg-subtle: #142538;
 
   /* Typography Colors */
-  --text-primary: #F2F2F2;
-  --text-secondary: #A0A0A0;
-  --text-muted: #707070;
-  --text-dim: #4A4A4A;
+  --text-primary: #F3F8FC;
+  --text-secondary: #C8D4DF;
+  --text-muted: #AAB8C7;
+  --text-dim: #6C8096;
 
-  /* Accent & Technical Signals */
-  --accent-lime: #B6F36A;
-  --accent-lime-muted: rgba(182, 243, 106, 0.12);
-  --accent-lime-border: rgba(182, 243, 106, 0.28);
-  --accent-lime-glow: rgba(182, 243, 106, 0.2);
+  /* Glacier & Arctic Accents */
+  --accent-lime: #8DBDD3;
+  --accent-lime-muted: rgba(141, 189, 211, 0.14);
+  --accent-lime-border: rgba(141, 189, 211, 0.34);
+  --accent-lime-glow: rgba(121, 215, 232, 0.22);
 
-  /* Coordinated Multi-Accent System */
-  --accent-indigo: #8B9CF6;
-  --accent-indigo-muted: rgba(139, 156, 246, 0.12);
-  --accent-indigo-border: rgba(139, 156, 246, 0.30);
+  /* Coordinated Winter Multi-Accent System */
+  --accent-indigo: #B7BCEB;
+  --accent-indigo-muted: rgba(183, 188, 235, 0.13);
+  --accent-indigo-border: rgba(183, 188, 235, 0.32);
 
-  --accent-teal: #65D6C4;
-  --accent-teal-muted: rgba(101, 214, 196, 0.12);
-  --accent-teal-border: rgba(101, 214, 196, 0.30);
+  --accent-teal: #75C9C2;
+  --accent-teal-muted: rgba(117, 201, 194, 0.13);
+  --accent-teal-border: rgba(117, 201, 194, 0.32);
 
-  --accent-coral: #F2A77D;
-  --accent-coral-muted: rgba(242, 167, 125, 0.12);
-  --accent-coral-border: rgba(242, 167, 125, 0.30);
+  --accent-coral: #79D7E8;
+  --accent-coral-muted: rgba(121, 215, 232, 0.13);
+  --accent-coral-border: rgba(121, 215, 232, 0.32);
 
-  --accent-lavender: #D6A6F5;
-  --accent-lavender-muted: rgba(214, 166, 245, 0.12);
-  --accent-lavender-border: rgba(214, 166, 245, 0.30);
+  --accent-lavender: #B7BCEB;
+  --accent-lavender-muted: rgba(183, 188, 235, 0.13);
+  --accent-lavender-border: rgba(183, 188, 235, 0.32);
 
-  --accent-amber: #F0C76A;
-  --accent-amber-muted: rgba(240, 199, 106, 0.12);
-  --accent-amber-border: rgba(240, 199, 106, 0.30);
+  --accent-amber: #79D7E8;
+  --accent-amber-muted: rgba(121, 215, 232, 0.13);
+  --accent-amber-border: rgba(121, 215, 232, 0.32);
 
-  --accent-rose: #E58FA3;
-  --accent-rose-muted: rgba(229, 143, 163, 0.12);
-  --accent-rose-border: rgba(229, 143, 163, 0.30);
+  --accent-rose: #93C5FD;
+  --accent-rose-muted: rgba(147, 197, 253, 0.13);
+  --accent-rose-border: rgba(147, 197, 253, 0.32);
 
-  /* Borders & Dividers */
-  --border-subtle: #262626;
-  --border-medium: #333333;
-  --border-active: #404040;
+  /* Icy Borders & Dividers */
+  --border-subtle: rgba(213, 222, 231, 0.14);
+  --border-medium: rgba(213, 222, 231, 0.24);
+  --border-active: rgba(141, 189, 211, 0.48);
 
   /* Typography Scales */
   --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -12572,6 +12572,192 @@ pre {
       .inspiration-blockquote {
         padding-left: 1rem;
       }
+    }
+
+    /* ===================================================================
+       WINTER EDITION — GLOBAL LAYERED ATMOSPHERE, FROSTED SURFACES & SCROLLBAR
+       =================================================================== */
+
+    [data-theme="light"] {
+      --bg-primary: #F3F8FC;
+      --bg-secondary: #E7EFF6;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #EDF4FA;
+      --bg-subtle: #EBF2F8;
+
+      --text-primary: #101C2C;
+      --text-secondary: #33485E;
+      --text-muted: #5C7288;
+      --text-dim: #8A9BAE;
+
+      --accent-lime: #2B6E90;
+      --accent-lime-muted: rgba(43, 110, 144, 0.10);
+      --accent-lime-border: rgba(43, 110, 144, 0.32);
+      --accent-lime-glow: rgba(43, 110, 144, 0.18);
+
+      --border-subtle: rgba(16, 28, 44, 0.10);
+      --border-medium: rgba(16, 28, 44, 0.18);
+      --border-active: rgba(43, 110, 144, 0.45);
+    }
+
+    .winter-atmosphere-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(121, 215, 232, 0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 85% 25%, rgba(183, 188, 235, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #101C2C 0%, #132336 52%, #0E1826 100%);
+    }
+
+    [data-theme="light"] .winter-atmosphere-bg {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(141, 189, 211, 0.24) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 15% 30%, rgba(183, 188, 235, 0.14) 0%, transparent 60%),
+        linear-gradient(180deg, #F3F8FC 0%, #ECF3F9 55%, #E6EEF6 100%);
+    }
+
+    .winter-crystal-lattice {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image:
+        repeating-linear-gradient(60deg, #8DBDD3 0 1px, transparent 1px 42px),
+        repeating-linear-gradient(-60deg, #8DBDD3 0 1px, transparent 1px 42px);
+    }
+
+    [data-theme="light"] .winter-crystal-lattice {
+      opacity: 0.04;
+    }
+
+    .winter-horizon-silhouette {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 220px;
+      color: #172B40;
+      opacity: 0.45;
+    }
+
+    [data-theme="light"] .winter-horizon-silhouette {
+      color: #C8D4DF;
+      opacity: 0.4;
+    }
+
+    /* Frosted Navbar & Mobile Drawer */
+    .site-editorial-header {
+      background: rgba(16, 28, 44, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .site-editorial-header.is-scrolled {
+      background: rgba(16, 28, 44, 0.88);
+      box-shadow: 0 8px 30px rgba(6, 12, 22, 0.35);
+    }
+
+    [data-theme="light"] .site-editorial-header {
+      background: rgba(243, 248, 252, 0.82);
+    }
+
+    [data-theme="light"] .site-editorial-header.is-scrolled {
+      background: rgba(243, 248, 252, 0.94);
+      box-shadow: 0 8px 24px rgba(16, 28, 44, 0.08);
+    }
+
+    /* Frosted Cards & Selective Glass Surfaces */
+    .featured-project-block,
+    .experience-card,
+    .toolkit-category-card,
+    .inspiration-card,
+    .lang-stats-panel {
+      background: rgba(23, 43, 64, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: var(--border-subtle);
+      box-shadow: 0 8px 28px rgba(6, 12, 22, 0.24);
+    }
+
+    [data-theme="light"] .featured-project-block,
+    [data-theme="light"] .experience-card,
+    [data-theme="light"] .toolkit-category-card,
+    [data-theme="light"] .inspiration-card,
+    [data-theme="light"] .lang-stats-panel {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 24px rgba(16, 28, 44, 0.06);
+    }
+
+    /* Winter Primary & Secondary Buttons */
+    .btn-lime {
+      background: linear-gradient(135deg, #8DBDD3 0%, #79D7E8 100%);
+      color: #101C2C;
+      border: 1px solid rgba(243, 248, 252, 0.35);
+      box-shadow: 0 4px 16px rgba(121, 215, 232, 0.18);
+    }
+
+    .btn-lime:hover {
+      background: linear-gradient(135deg, #A3CDE0 0%, #92E0EE 100%);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .btn-lime {
+      background: linear-gradient(135deg, #2B6E90 0%, #1E5470 100%);
+      color: #FFFFFF;
+      border-color: rgba(16, 28, 44, 0.12);
+      box-shadow: 0 4px 14px rgba(43, 110, 144, 0.22);
+    }
+
+    [data-theme="light"] .btn-lime:hover {
+      background: linear-gradient(135deg, #235D7A 0%, #18445C 100%);
+    }
+
+    .btn-outline {
+      background: rgba(23, 43, 64, 0.45);
+      border-color: var(--border-medium);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-lime);
+      background: var(--accent-lime-muted);
+    }
+
+    [data-theme="light"] .btn-outline {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    /* GitHub Arctic Contribution Intensity Scale */
+    .contrib-cell.level-0 { background: rgba(200, 212, 223, 0.08); }
+    .contrib-cell.level-1 { background: #1E3E5C; }
+    .contrib-cell.level-2 { background: #33678F; }
+    .contrib-cell.level-3 { background: #5B9EC4; }
+    .contrib-cell.level-4 { background: #79D7E8; }
+
+    [data-theme="light"] .contrib-cell.level-0 { background: rgba(16, 28, 44, 0.07); }
+    [data-theme="light"] .contrib-cell.level-1 { background: #CDE3EF; }
+    [data-theme="light"] .contrib-cell.level-2 { background: #8DBDD3; }
+    [data-theme="light"] .contrib-cell.level-3 { background: #4A8BAC; }
+    [data-theme="light"] .contrib-cell.level-4 { background: #2B6E90; }
+
+    /* Minimal Winter Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(141, 189, 211, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(141, 189, 211, 0.5);
     }
 
     /* Reduced Motion */

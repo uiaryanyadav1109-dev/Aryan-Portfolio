@@ -229,6 +229,21 @@ function AppContent() {
 
   return (
     <div className="portfolio-app-root">
+      {/* WINTER ATMOSPHERIC BACKGROUND LAYERS */}
+      <div className="winter-atmosphere-bg" aria-hidden="true">
+        <div className="winter-crystal-lattice" />
+        <svg
+          className="winter-horizon-silhouette"
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="currentColor"
+            d="M0,185 L140,130 L270,165 L430,95 L590,152 L760,82 L940,148 L1110,104 L1280,158 L1440,118 L1440,220 L0,220 Z"
+          />
+        </svg>
+      </div>
+
       {/* SUBTLE ATMOSPHERIC SNOWFALL OVER BACKGROUND */}
       <Snowfall
         enabled={snowSettings.enabled}

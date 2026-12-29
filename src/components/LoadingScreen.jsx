@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Snowflake } from "lucide-react";
 import { AYMonogram } from "./BrandLogo";
 
 const IDENTITY_LINE = "AI/ML Enthusiast · Full-Stack Developer";
@@ -229,7 +230,10 @@ function LoadingScreen({ onStartTravel, onComplete }) {
             <div className="loading-name-text">ARYAN YADAV</div>
           </div>
 
-          <p className="loading-tagline">{IDENTITY_LINE}</p>
+          <p className="loading-tagline" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Snowflake size={12} aria-hidden="true" style={{ color: "var(--accent-lime)" }} />
+            <span>{IDENTITY_LINE}</span>
+          </p>
 
           <div className="loading-progress-track" aria-hidden="true">
             <div

@@ -12816,6 +12816,86 @@ pre {
       opacity: 0.55;
     }
 
+    /* Custom Six-Armed Snowflake Cursor */
+    .snowflake-cursor-anchor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      margin-left: -11px;
+      margin-top: -11px;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      will-change: transform;
+      display: grid;
+      place-items: center;
+      color: #F3F8FC;
+      filter: drop-shadow(0 0 5px rgba(121, 215, 232, 0.55));
+      transition: color 160ms ease, filter 160ms ease;
+    }
+
+    [data-theme="light"] .snowflake-cursor-anchor {
+      color: #1E5B7A;
+      filter: drop-shadow(0 1px 4px rgba(43, 110, 144, 0.35));
+    }
+
+    .snowflake-cursor-svg {
+      transition: transform 160ms var(--ease-out-expo);
+    }
+
+    .custom-cursor-container[data-visible="false"] .snowflake-cursor-anchor,
+    .custom-cursor-container[data-state="native"] .snowflake-cursor-anchor {
+      opacity: 0;
+    }
+
+    .custom-cursor-container[data-state="link"] .snowflake-cursor-anchor,
+    .custom-cursor-container[data-state="button"] .snowflake-cursor-anchor,
+    .custom-cursor-container[data-state="project"] .snowflake-cursor-anchor {
+      color: #79D7E8;
+      filter: drop-shadow(0 0 8px rgba(121, 215, 232, 0.78));
+    }
+
+    [data-theme="light"] .custom-cursor-container[data-state="link"] .snowflake-cursor-anchor,
+    [data-theme="light"] .custom-cursor-container[data-state="button"] .snowflake-cursor-anchor,
+    [data-theme="light"] .custom-cursor-container[data-state="project"] .snowflake-cursor-anchor {
+      color: #2B6E90;
+    }
+
+    .custom-cursor-container[data-state="link"] .snowflake-cursor-svg,
+    .custom-cursor-container[data-state="button"] .snowflake-cursor-svg,
+    .custom-cursor-container[data-state="project"] .snowflake-cursor-svg {
+      transform: scale(1.24) rotate(18deg);
+    }
+
+    .custom-cursor-container[data-pressed="true"] .snowflake-cursor-svg {
+      transform: scale(0.82) rotate(-12deg) !important;
+    }
+
+    .snowflake-trail-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 3.5px;
+      height: 3.5px;
+      margin-left: -1.75px;
+      margin-top: -1.75px;
+      border-radius: 50%;
+      background: #C8E6F5;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .snowflake-trail-dot.is-burst {
+      width: 4px;
+      height: 4px;
+      background: #79D7E8;
+    }
+
+    [data-theme="light"] .snowflake-trail-dot {
+      background: #5B9EC4;
+    }
+
     /* Static Fallbacks on Mobile / Reduced Motion */
     @media (max-width: 768px), (prefers-reduced-motion: reduce) {
       .winter-fog-band,

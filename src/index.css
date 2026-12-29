@@ -5,22 +5,52 @@
    =================================================================== */
 
 :root {
-  /* Dark Winter Palette */
-  --bg-primary: #101C2C;
-  --bg-secondary: #172B40;
+  /* 13-Colour Winter Foundation Palette */
+  --winter-midnight-navy: #101C2C;
+  --winter-arctic-blue: #172B40;
+  --winter-glacier-blue: #8DBDD3;
+  --winter-frozen-cyan: #79D7E8;
+  --winter-ice-white: #F3F8FC;
+  --winter-snow-white: #FFFFFF;
+  --winter-frost-grey: #C8D4DF;
+  --winter-silver-mist: #AAB8C7;
+  --winter-pale-lavender: #B7BCEB;
+  --winter-arctic-teal: #75C9C2;
+  --winter-icy-periwinkle: #9BADEB;
+  --winter-rose: #D9B8C8;
+  --winter-deep-ice-blue: #315C78;
+
+  /* Dark Winter Semantic Surfaces & Typography */
+  --bg-primary: var(--winter-midnight-navy);
+  --bg-secondary: var(--winter-arctic-blue);
   --bg-surface: #192B40;
   --bg-surface-hover: #20364D;
   --bg-elevated: #20364D;
   --bg-subtle: #152639;
 
-  /* Typography Colors */
-  --text-primary: #F3F8FC;
-  --text-secondary: #C8D4DF;
-  --text-muted: #9FB0C2;
+  --text-primary: var(--winter-ice-white);
+  --text-secondary: var(--winter-frost-grey);
+  --text-muted: var(--winter-silver-mist);
   --text-dim: #6C8096;
 
+  /* Centralized 10-Gradient Winter Library (Dark Winter) */
+  --grad-midnight-aurora: linear-gradient(135deg, #101C2C 0%, #172B40 42%, rgba(49, 92, 120, 0.55) 76%, rgba(183, 188, 235, 0.16) 100%);
+  --grad-frozen-glacier: linear-gradient(135deg, rgba(49, 92, 120, 0.45) 0%, rgba(141, 189, 211, 0.22) 50%, rgba(121, 215, 232, 0.16) 100%);
+  --grad-arctic-night: linear-gradient(135deg, rgba(16, 28, 44, 0.92) 0%, rgba(23, 43, 64, 0.88) 55%, rgba(155, 173, 235, 0.14) 100%);
+  --grad-snowfall: linear-gradient(135deg, rgba(243, 248, 252, 0.10) 0%, rgba(200, 212, 223, 0.08) 50%, rgba(141, 189, 211, 0.12) 100%);
+  --grad-polar-aurora: linear-gradient(125deg, rgba(16, 28, 44, 0.9) 0%, rgba(117, 201, 194, 0.18) 38%, rgba(121, 215, 232, 0.16) 68%, rgba(183, 188, 235, 0.18) 100%);
+  --grad-icy-crystal: linear-gradient(135deg, rgba(141, 189, 211, 0.20) 0%, rgba(155, 173, 235, 0.16) 52%, rgba(121, 215, 232, 0.18) 100%);
+  --grad-winter-twilight: linear-gradient(135deg, rgba(23, 43, 64, 0.92) 0%, rgba(49, 92, 120, 0.55) 48%, rgba(183, 188, 235, 0.20) 100%);
+  --grad-frozen-ocean: linear-gradient(135deg, rgba(16, 28, 44, 0.94) 0%, rgba(49, 92, 120, 0.55) 45%, rgba(117, 201, 194, 0.20) 78%, rgba(121, 215, 232, 0.16) 100%);
+  --grad-frosted-lavender: linear-gradient(135deg, rgba(183, 188, 235, 0.16) 0%, rgba(155, 173, 235, 0.14) 50%, rgba(200, 212, 223, 0.08) 100%);
+  --grad-alpine-sunrise: linear-gradient(135deg, rgba(183, 188, 235, 0.15) 0%, rgba(141, 189, 211, 0.15) 52%, rgba(217, 184, 200, 0.14) 100%);
+
+  --grad-text-glacier: linear-gradient(110deg, #F3F8FC 0%, #8DBDD3 48%, #79D7E8 100%);
+  --grad-text-aurora: linear-gradient(110deg, #75C9C2 0%, #79D7E8 50%, #B7BCEB 100%);
+  --grad-divider-aurora: linear-gradient(90deg, transparent 0%, rgba(141, 189, 211, 0.45) 25%, rgba(121, 215, 232, 0.6) 50%, rgba(183, 188, 235, 0.45) 75%, transparent 100%);
+
   /* Glacier & Arctic Accents */
-  --accent-lime: #79D7E8;
+  --accent-lime: var(--winter-frozen-cyan);
   --accent-lime-muted: rgba(121, 215, 232, 0.14);
   --accent-lime-border: rgba(121, 215, 232, 0.34);
   --accent-lime-glow: rgba(121, 215, 232, 0.22);
@@ -12604,6 +12634,22 @@ pre {
       --border-subtle: #D2DEE8;
       --border-medium: #BCCCD9;
       --border-active: rgba(40, 125, 152, 0.48);
+
+      /* Light Winter Gradient Variants */
+      --grad-midnight-aurora: linear-gradient(135deg, #EAF1F7 0%, #F4F8FC 50%, rgba(155, 173, 235, 0.18) 100%);
+      --grad-frozen-glacier: linear-gradient(135deg, #FFFFFF 0%, #EAF1F7 55%, rgba(141, 189, 211, 0.24) 100%);
+      --grad-arctic-night: linear-gradient(135deg, #F8FBFE 0%, #EAF1F7 65%, rgba(82, 111, 173, 0.10) 100%);
+      --grad-snowfall: linear-gradient(135deg, #FFFFFF 0%, #F4F8FC 48%, #EAF1F7 100%);
+      --grad-polar-aurora: linear-gradient(125deg, #F4F8FC 0%, rgba(117, 201, 194, 0.16) 40%, rgba(141, 189, 211, 0.20) 70%, rgba(183, 188, 235, 0.18) 100%);
+      --grad-icy-crystal: linear-gradient(135deg, #FFFFFF 0%, rgba(141, 189, 211, 0.18) 55%, rgba(155, 173, 235, 0.14) 100%);
+      --grad-winter-twilight: linear-gradient(135deg, #FFFFFF 0%, #EDF3FA 50%, rgba(183, 188, 235, 0.20) 100%);
+      --grad-frozen-ocean: linear-gradient(135deg, #FFFFFF 0%, #EAF4F7 55%, rgba(117, 201, 194, 0.18) 100%);
+      --grad-frosted-lavender: linear-gradient(135deg, #FFFFFF 0%, rgba(183, 188, 235, 0.16) 55%, #EAF1F7 100%);
+      --grad-alpine-sunrise: linear-gradient(135deg, #FFFFFF 0%, rgba(141, 189, 211, 0.15) 50%, rgba(217, 184, 200, 0.18) 100%);
+
+      --grad-text-glacier: linear-gradient(110deg, #172B40 0%, #287D98 55%, #315C78 100%);
+      --grad-text-aurora: linear-gradient(110deg, #287D98 0%, #315C78 52%, #526FAD 100%);
+      --grad-divider-aurora: linear-gradient(90deg, transparent 0%, rgba(40, 125, 152, 0.35) 25%, rgba(82, 111, 173, 0.42) 50%, rgba(117, 201, 194, 0.35) 75%, transparent 100%);
     }
 
     .winter-atmosphere-bg {
@@ -12915,24 +12961,110 @@ pre {
 
     /* Frosted Navbar & Mobile Drawer */
     .site-editorial-header {
-      background: rgba(16, 28, 44, 0.72);
+      background: linear-gradient(90deg, rgba(16, 28, 44, 0.78) 0%, rgba(23, 43, 64, 0.76) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .site-editorial-header.is-scrolled {
-      background: rgba(16, 28, 44, 0.88);
+      background: linear-gradient(90deg, rgba(16, 28, 44, 0.92) 0%, rgba(23, 43, 64, 0.90) 100%);
       box-shadow: 0 8px 30px rgba(6, 12, 22, 0.35);
     }
 
     [data-theme="light"] .site-editorial-header {
-      background: rgba(243, 248, 252, 0.82);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(234, 241, 247, 0.84) 100%);
     }
 
     [data-theme="light"] .site-editorial-header.is-scrolled {
-      background: rgba(243, 248, 252, 0.94);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(234, 241, 247, 0.95) 100%);
       box-shadow: 0 8px 24px rgba(16, 28, 44, 0.08);
+    }
+
+    /* Selective Gradient Typography (Headings & Highlights Only) */
+    .hero-headline .highlight-word,
+    .editorial-title .highlight-word {
+      color: var(--accent-lime);
+      background: var(--grad-text-glacier);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-meta-tag .mono-num {
+      color: var(--winter-arctic-teal);
+    }
+
+    [data-theme="light"] .header-meta-tag .mono-num {
+      color: var(--accent-indigo);
+    }
+
+    /* Multi-Colour Winter Card & Section Surfaces */
+    .passions-card {
+      background: var(--grad-arctic-night);
+    }
+
+    .toolkit-category-card:nth-child(odd) {
+      background: var(--grad-frozen-ocean);
+    }
+
+    .toolkit-category-card:nth-child(even) {
+      background: var(--grad-frosted-lavender);
+    }
+
+    .featured-project-block.layout-gis {
+      background: var(--grad-midnight-aurora);
+    }
+
+    .featured-project-block.layout-clinical {
+      background: var(--grad-alpine-sunrise);
+    }
+
+    .featured-project-block.layout-telemetry {
+      background: var(--grad-frozen-ocean);
+    }
+
+    .featured-project-block.layout-civic,
+    .featured-project-block.layout-focusflow {
+      background: var(--grad-icy-crystal);
+    }
+
+    .experience-card {
+      background: var(--grad-winter-twilight);
+    }
+
+    .journey-spine-fill {
+      background: var(--grad-divider-aurora);
+    }
+
+    .contact-form-panel {
+      background: var(--grad-frozen-ocean);
+    }
+
+    /* Winter Footer Surface & Aurora Gradient Top Separator */
+    .site-editorial-footer {
+      position: relative;
+      border-top: none;
+      background: var(--grad-midnight-aurora);
+    }
+
+    .site-editorial-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad-divider-aurora);
+    }
+
+    [data-theme="light"] .site-editorial-footer {
+      background: var(--grad-snowfall);
+    }
+
+    /* Section Divider using Multi-Stop Aurora Gradient */
+    .section + .section::before {
+      background: var(--grad-divider-aurora);
     }
 
     /* Frosted Cards & Selective Glass Surfaces (All Sections) */

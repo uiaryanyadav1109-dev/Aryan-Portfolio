@@ -48,7 +48,7 @@ function createFlake(w, h, randomY = true) {
     phase: Math.random() * Math.PI * 2,
     angle: Math.random() * Math.PI * 2,
     spin: (Math.random() - 0.5) * 1.2,
-    tone: Math.random() > 0.38 ? 0 : 1,
+    tone: Math.random() < 0.5 ? 0 : Math.random() < 0.7 ? 1 : 2,
   };
 }
 
@@ -284,15 +284,19 @@ export default function Snowfall({
         if (isLight) {
           ctx.fillStyle =
             f.tone === 0
-              ? `rgba(100, 116, 139, ${(f.opacity * 0.8).toFixed(2)})`
-              : `rgba(71, 85, 105, ${(f.opacity * 0.68).toFixed(2)})`;
+              ? `rgba(100, 116, 139, ${(f.opacity * 0.78).toFixed(2)})`
+              : f.tone === 1
+              ? `rgba(71, 85, 105, ${(f.opacity * 0.68).toFixed(2)})`
+              : `rgba(40, 125, 152, ${(f.opacity * 0.55).toFixed(2)})`;
         } else {
           ctx.fillStyle =
             f.tone === 0
-              ? `rgba(241, 245, 249, ${f.opacity.toFixed(2)})`
-              : `rgba(203, 213, 225, ${(f.opacity * 0.85).toFixed(2)})`;
+              ? `rgba(243, 248, 252, ${f.opacity.toFixed(2)})`
+              : f.tone === 1
+              ? `rgba(200, 212, 223, ${(f.opacity * 0.85).toFixed(2)})`
+              : `rgba(141, 189, 211, ${(f.opacity * 0.78).toFixed(2)})`;
           if (f.layer === 2) {
-            ctx.shadowColor = "rgba(241, 245, 249, 0.25)";
+            ctx.shadowColor = "rgba(121, 215, 232, 0.24)";
             ctx.shadowBlur = 4;
           }
         }

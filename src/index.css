@@ -13223,13 +13223,56 @@ pre {
     [data-theme="light"] .lang-stats-panel,
     [data-theme="light"] .passions-card,
     [data-theme="light"] .journey-card,
-    [data-theme="light"] .curated-row,
-    [data-theme="light"] .case-highlight-panel,
     [data-theme="light"] .contact-form-panel,
     [data-theme="light"] .lc-stat-card {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: var(--border-subtle);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px) saturate(115%);
+      -webkit-backdrop-filter: blur(8px) saturate(115%);
+      border-color: rgba(255, 255, 255, 0.75);
       box-shadow: 0 6px 22px rgba(23, 43, 64, 0.06);
+    }
+
+    /* Translucent Frosted-Glass Achievement & Certification Cards */
+    .curated-list {
+      border-top: none;
+      gap: 10px;
+    }
+
+    .curated-row,
+    .case-highlight-panel {
+      background: rgba(23, 43, 64, 0.52);
+      backdrop-filter: blur(6px) saturate(115%);
+      -webkit-backdrop-filter: blur(6px) saturate(115%);
+      border: 1px solid rgba(141, 189, 211, 0.22);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: 0 8px 24px rgba(6, 12, 22, 0.22);
+      transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        transform 220ms var(--ease-out-expo),
+        box-shadow 220ms ease;
+    }
+
+    .curated-row:hover {
+      background: rgba(25, 43, 64, 0.66);
+      border-color: rgba(121, 215, 232, 0.4);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .curated-row,
+    [data-theme="light"] .case-highlight-panel {
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(6px) saturate(115%);
+      -webkit-backdrop-filter: blur(6px) saturate(115%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 24px rgba(40, 65, 85, 0.07);
+    }
+
+    [data-theme="light"] .curated-row:hover {
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(141, 189, 211, 0.72);
+      box-shadow: 0 10px 28px rgba(40, 65, 85, 0.1);
     }
 
     /* Frosted Mobile Navigation Drawer & Active Flake */
@@ -13391,27 +13434,26 @@ pre {
     }
 
     .curated-event-card {
-      background: linear-gradient(
-        155deg,
-        rgba(25, 43, 64, 0.72) 0%,
-        rgba(16, 28, 44, 0.88) 100%
-      );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(141, 189, 211, 0.18);
+      background: rgba(23, 43, 64, 0.52);
+      backdrop-filter: blur(6px) saturate(115%);
+      -webkit-backdrop-filter: blur(6px) saturate(115%);
+      border: 1px solid rgba(141, 189, 211, 0.22);
       border-radius: var(--radius-md);
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: 0 8px 24px rgba(6, 12, 22, 0.22);
       transition:
         transform 220ms var(--ease-out-expo),
+        background-color 220ms ease,
         border-color 220ms ease,
         box-shadow 220ms ease;
     }
 
     .curated-event-card:hover {
       transform: translateY(-2px);
+      background: rgba(25, 43, 64, 0.66);
       border-color: rgba(121, 215, 232, 0.42);
       box-shadow: 0 10px 26px rgba(10, 18, 30, 0.35);
     }
@@ -13424,18 +13466,17 @@ pre {
     }
 
     [data-theme="light"] .curated-event-card {
-      background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(244, 248, 252, 0.9) 100%
-      );
-      border-color: #D2DEE8;
-      box-shadow: 0 4px 16px rgba(23, 43, 64, 0.05);
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(6px) saturate(115%);
+      -webkit-backdrop-filter: blur(6px) saturate(115%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 24px rgba(40, 65, 85, 0.07);
     }
 
     [data-theme="light"] .curated-event-card:hover {
-      border-color: #8DBDD3;
-      box-shadow: 0 10px 24px rgba(23, 43, 64, 0.09);
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(141, 189, 211, 0.72);
+      box-shadow: 0 10px 28px rgba(40, 65, 85, 0.1);
     }
 
     [data-theme="light"] .outcome-tag.outcome-participated {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Layers, Wrench } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp, ExternalLink, Layers, Wrench } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
 import SplitRevealText from "./SplitRevealText";
@@ -74,6 +74,11 @@ function Projects() {
                     <p className="project-problem-line">
                       <strong>Problem:</strong> {project.problem}
                     </p>
+                    {project.whoExperiencesIt && (
+                      <p className="project-why-line">
+                        <strong>Who it serves:</strong> {project.whoExperiencesIt}
+                      </p>
+                    )}
                     <p className="project-story">{project.solution}</p>
                     <p className="project-contribution-line">
                       <strong>My contribution:</strong> {project.contribution}
@@ -166,6 +171,23 @@ function Projects() {
                           </div>
                         )}
 
+                        {project.techDecisions?.length > 0 && (
+                          <div className="project-arch-section">
+                            <div className="project-arch-label">
+                              <Layers size={13} aria-hidden="true" />
+                              <span>TECHNICAL DECISIONS</span>
+                            </div>
+                            <div className="project-arch-grid">
+                              {project.techDecisions.map((d) => (
+                                <div key={d.tech} className="project-arch-item">
+                                  <strong>{d.tech}</strong>
+                                  <p>{d.reason}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {project.challenges?.length > 0 && (
                           <div className="project-arch-section">
                             <div className="project-arch-label">
@@ -180,6 +202,23 @@ function Projects() {
                                 </div>
                               ))}
                             </div>
+                          </div>
+                        )}
+
+                        {project.testingValidation?.length > 0 && (
+                          <div className="project-arch-section">
+                            <div className="project-arch-label">
+                              <CheckCircle2 size={13} aria-hidden="true" />
+                              <span>VERIFICATION &amp; OUTCOMES</span>
+                            </div>
+                            <ul className="project-verify-list">
+                              {project.testingValidation.map((item, vIdx) => (
+                                <li key={vIdx}>
+                                  <CheckCircle2 size={13} aria-hidden="true" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         )}
                       </div>

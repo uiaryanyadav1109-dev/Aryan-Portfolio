@@ -98,7 +98,7 @@ function Hero({ introPhase = "done" }) {
             <p className="hero-role-line">
               <SplitRevealText text="B.Tech Computer Science & Technology" />
               <br />
-              <SplitRevealText text="AI/ML Enthusiast · Full-Stack Developer · Engineering Explorer" />
+              <SplitRevealText text="Full-Stack & Applied AI Developer · Python, FastAPI, React, Next.js" />
             </p>
             <div className="hero-identity-line">
               <span>Kolkata, India</span>

@@ -180,19 +180,19 @@ export const projects = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Recharts"],
     techDecisions: [
       {
-        tech: "PostgreSQL + Prisma ORM",
+        tech: "Next.js + TypeScript",
         reason:
-          "Provides relational integrity between users, departments, tickets, and status audit logs with type-safe query generation.",
+          "Enforces type-safe ticket models, role-guarded routes, and fast server/client transitions across intake and admin views.",
       },
       {
-        tech: "Leaflet GIS",
+        tech: "Tailwind CSS + shadcn/ui",
         reason:
-          "Lightweight, open-source mapping library that lets students pin exact building/lab coordinates without proprietary map billing.",
+          "Provides accessible, composable form and table primitives for rapid mobile reporting and status triage.",
       },
       {
-        tech: "Separate Student & Admin Views",
+        tech: "Recharts + Role-Based Auth",
         reason:
-          "Keeps student ticket submission fast while giving maintenance staff dedicated filtering, assignment, and resolution logging.",
+          "Keeps student ticket submission focused while giving staff structured analytics and ticket progress tracking.",
       },
     ],
     challenges: [

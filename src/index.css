@@ -14062,3 +14062,210 @@ select:focus-visible {
   top: 0;
   z-index: 900;
 }
+
+/* ===================================================================
+   INTERACTIVE 3D DEVELOPER PORTRAIT — WINTER SEASON EDITION
+   =================================================================== */
+
+.hero-portrait-3d-stage {
+  position: relative;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  --rx: 0deg;
+  --ry: 0deg;
+  --tx: 0px;
+  --ty: 0px;
+  --glare-x: 50%;
+  --glare-y: 45%;
+}
+
+.hero-portrait-3d-stage .hero-portrait-ambient {
+  transform: translate3d(calc(var(--tx) * -0.45), calc(var(--ty) * -0.45), -34px);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(121, 215, 232, 0.20) 0%,
+    rgba(183, 188, 235, 0.10) 45%,
+    transparent 74%
+  );
+}
+
+[data-theme="light"] .hero-portrait-3d-stage .hero-portrait-ambient {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(141, 189, 211, 0.26) 0%,
+    rgba(183, 188, 235, 0.16) 46%,
+    transparent 74%
+  );
+}
+
+.hero-portrait-depth-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 20px;
+  border: 1px solid rgba(141, 189, 211, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(121, 215, 232, 0.08) 0%,
+    transparent 50%,
+    rgba(183, 188, 235, 0.08) 100%
+  );
+  transform: translate3d(calc(var(--tx) * -0.22), calc(var(--ty) * -0.22), -18px);
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-portrait-depth-ring {
+  border-color: rgba(40, 125, 152, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    transparent 55%,
+    rgba(183, 188, 235, 0.2) 100%
+  );
+}
+
+.hero-portrait-3d-stage .hero-portrait-card {
+  transform-style: preserve-3d;
+  transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+  background: linear-gradient(
+    145deg,
+    rgba(23, 43, 64, 0.72) 0%,
+    rgba(16, 28, 44, 0.80) 100%
+  );
+  border: 1px solid rgba(141, 189, 211, 0.30);
+  box-shadow:
+    0 24px 52px -18px rgba(6, 12, 22, 0.65),
+    0 0 0 1px rgba(121, 215, 232, 0.12),
+    inset 0 1px 0 rgba(243, 248, 252, 0.18);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+[data-theme="light"] .hero-portrait-3d-stage .hero-portrait-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(234, 241, 247, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 20px 46px -18px rgba(23, 43, 64, 0.18),
+    0 0 0 1px rgba(141, 189, 211, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.hero-portrait-3d-stage .hero-portrait-frame {
+  transform: translateZ(18px);
+  box-shadow: 0 10px 24px rgba(6, 12, 22, 0.32);
+}
+
+[data-theme="light"] .hero-portrait-3d-stage .hero-portrait-frame {
+  box-shadow: 0 10px 24px rgba(23, 43, 64, 0.12);
+}
+
+.hero-portrait-3d-stage .hero-portrait-caption {
+  transform: translateZ(12px);
+}
+
+.hero-portrait-frost-emblem {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 28, 44, 0.68);
+  border: 1px solid rgba(121, 215, 232, 0.38);
+  color: #79D7E8;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translateZ(34px);
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero-portrait-frost-emblem {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(40, 125, 152, 0.35);
+  color: #176B88;
+}
+
+.hero-portrait-specular {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 210px at var(--glare-x) var(--glare-y),
+    rgba(243, 248, 252, 0.18) 0%,
+    rgba(121, 215, 232, 0.08) 38%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .hero-portrait-specular {
+  background: radial-gradient(
+    circle 210px at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(141, 189, 211, 0.12) 42%,
+    transparent 72%
+  );
+}
+
+/* Subtle edge-only frost specks (never covering the face) */
+.hero-portrait-frost-specks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(28px);
+}
+
+.hero-portrait-frost-specks span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(243, 248, 252, 0.72);
+  box-shadow: 0 0 6px rgba(121, 215, 232, 0.65);
+}
+
+.hero-portrait-frost-specks span:nth-child(1) { top: 10%; left: 8%; }
+.hero-portrait-frost-specks span:nth-child(2) { bottom: 14%; left: 9%; width: 3px; height: 3px; }
+.hero-portrait-frost-specks span:nth-child(3) { bottom: 11%; right: 10%; }
+.hero-portrait-frost-specks span:nth-child(4) { top: 22%; right: 7%; width: 3px; height: 3px; }
+
+[data-theme="light"] .hero-portrait-frost-specks span {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 5px rgba(40, 125, 152, 0.45);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero-portrait-3d-stage .hero-portrait-card {
+    animation: portraitFloatIdle 5.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes portraitFloatIdle {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(1deg) rotateY(-1deg);
+  }
+  100% {
+    transform: translate3d(0, -5px, 0) rotateX(-1deg) rotateY(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-3d-stage .hero-portrait-card {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-portrait-3d-stage .hero-portrait-ambient,
+  .hero-portrait-depth-ring,
+  .hero-portrait-3d-stage .hero-portrait-frame,
+  .hero-portrait-3d-stage .hero-portrait-caption,
+  .hero-portrait-frost-emblem,
+  .hero-portrait-frost-specks {
+    transform: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, FileText, Snowflake } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
@@ -7,11 +7,11 @@ import SplitRevealText from "./SplitRevealText";
 
 /**
  * ARYAN YADAV — EDITORIAL HERO SECTION
- * Large editorial typography, clear engineering positioning, subtle desktop
- * portrait parallax (disabled on touch/reduced-motion), and direct CTAs.
+ * Large editorial typography, clear engineering positioning, interactive 3D
+ * winter portrait (disabled on touch/reduced-motion), and direct CTAs.
  */
 function Hero({ introPhase = "done" }) {
-  const portraitRef = useRef(null);
+  const portraitStageRef = useRef(null);
   const [portraitLoaded, setPortraitLoaded] = useState(false);
   const exploreMagnetic = useMagnetic(6);
 
@@ -30,38 +30,85 @@ function Hero({ introPhase = "done" }) {
         ? "intro-revealing"
         : "intro-settled";
 
-  // Subtle natural parallax on desktop only; disabled on touch or reduced motion
+  // Smooth, zero-rerender 3D CSS tilt & glare interpolation on desktop
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (isTouch || reduced) return;
 
+    const stage = portraitStageRef.current;
+    if (!stage) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
     let rafId = null;
-    const handleMove = (e) => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        if (portraitRef.current) {
-          const x = (e.clientX / window.innerWidth - 0.5) * 10;
-          const y = (e.clientY / window.innerHeight - 0.5) * 10;
-          portraitRef.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-        }
+
+    const maxTilt = window.innerWidth <= 1023 ? 3.5 : 6;
+
+    const applyVars = () => {
+      const rx = (-curY * maxTilt).toFixed(3);
+      const ry = (curX * maxTilt).toFixed(3);
+      const tx = (curX * 8).toFixed(2);
+      const ty = (curY * 8).toFixed(2);
+      const glareX = (50 + curX * 32).toFixed(1);
+      const glareY = (45 + curY * 32).toFixed(1);
+
+      stage.style.setProperty("--rx", `${rx}deg`);
+      stage.style.setProperty("--ry", `${ry}deg`);
+      stage.style.setProperty("--tx", `${tx}px`);
+      stage.style.setProperty("--ty", `${ty}px`);
+      stage.style.setProperty("--glare-x", `${glareX}%`);
+      stage.style.setProperty("--glare-y", `${glareY}%`);
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      applyVars();
+
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        curX = targetX;
+        curY = targetY;
+        applyVars();
         rafId = null;
-      });
+      }
+    };
+
+    const scheduleTick = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const handleMove = (e) => {
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(window.innerWidth * 0.42, 260)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(window.innerHeight * 0.42, 240)));
+      targetX = nx;
+      targetY = ny;
+      scheduleTick();
     };
 
     const handleLeave = () => {
-      if (portraitRef.current) {
-        portraitRef.current.style.transform = "translate3d(0, 0, 0)";
-      }
+      targetX = 0;
+      targetY = 0;
+      scheduleTick();
     };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
+
     return () => {
       window.removeEventListener("pointermove", handleMove);
       document.removeEventListener("mouseleave", handleLeave);
-      if (rafId) cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -180,28 +227,43 @@ function Hero({ introPhase = "done" }) {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: ARYAN'S REAL PORTRAIT */}
+        {/* RIGHT COLUMN: INTERACTIVE 3D WINTER PORTRAIT */}
         <div className="hero-editorial-right">
-          <div className="hero-portrait-ambient" aria-hidden="true" />
-          <div ref={portraitRef} className="hero-portrait-card">
-            <div className={`hero-portrait-frame ${portraitLoaded ? "is-loaded" : ""}`}>
-              <img
-                src={portraitPath}
-                alt="Aryan Yadav — Computer Science undergraduate and AI/ML & Full-Stack Developer"
-                width="800"
-                height="848"
-                className="hero-portrait-image"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                onLoad={() => setPortraitLoaded(true)}
-              />
-            </div>
+          <div ref={portraitStageRef} className="hero-portrait-3d-stage">
+            <div className="hero-portrait-ambient" aria-hidden="true" />
+            <div className="hero-portrait-depth-ring" aria-hidden="true" />
 
-            <div className="hero-portrait-caption">
-              <div className="caption-name">Aryan Yadav</div>
-              <div className="caption-detail">
-                JIS College of Engineering · AI/ML &amp; Full-Stack
+            <div className="hero-portrait-card">
+              <div className="hero-portrait-frost-emblem" aria-hidden="true">
+                <Snowflake size={13} />
+              </div>
+
+              <div className={`hero-portrait-frame ${portraitLoaded ? "is-loaded" : ""}`}>
+                <img
+                  src={portraitPath}
+                  alt="Aryan Yadav — Computer Science undergraduate and AI/ML & Full-Stack Developer"
+                  width="800"
+                  height="848"
+                  className="hero-portrait-image"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  onLoad={() => setPortraitLoaded(true)}
+                />
+                <div className="hero-portrait-specular" aria-hidden="true" />
+                <div className="hero-portrait-frost-specks" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+
+              <div className="hero-portrait-caption">
+                <div className="caption-name">Aryan Yadav</div>
+                <div className="caption-detail">
+                  JIS College of Engineering · AI/ML &amp; Full-Stack
+                </div>
               </div>
             </div>
           </div>

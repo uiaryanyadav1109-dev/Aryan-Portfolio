@@ -13975,3 +13975,90 @@ select:focus-visible {
 [data-theme="light"] .project-verify-list svg {
   color: #176B88;
 }
+
+/* ===================================================================
+   WINTER SEASON EDITION — VISUAL & TYPOGRAPHY AMPLIFICATION
+   =================================================================== */
+
+/* Multi-colour aurora scroll progress indicator */
+.top-scroll-line {
+  background: linear-gradient(90deg, #75C9C2 0%, #79D7E8 50%, #B7BCEB 100%);
+  box-shadow: 0 0 10px rgba(121, 215, 232, 0.35);
+}
+
+[data-theme="light"] .top-scroll-line {
+  background: linear-gradient(90deg, #287D98 0%, #315C78 55%, #5B4B9E 100%);
+  box-shadow: 0 1px 6px rgba(40, 125, 152, 0.22);
+}
+
+/* Editorial display typography & accessible winter gradient highlights */
+.hero-headline {
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.hero-headline .highlight-text,
+.editorial-title .highlight-text {
+  background: var(--grad-text-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hero-headline .highlight-text,
+[data-theme="light"] .editorial-title .highlight-text {
+  background: var(--grad-text-glacier);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sculpted frosted-glass hairline & hover depth on primary cards */
+.featured-project-block,
+.experience-card,
+.inspiration-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-project-block::before,
+.experience-card::before,
+.inspiration-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--grad-divider-aurora);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.featured-project-block:hover,
+.experience-card:hover,
+.toolkit-category-card:hover,
+.github-repo-card:hover {
+  border-color: var(--surface-glass-border-hover);
+  box-shadow:
+    0 14px 36px rgba(6, 12, 22, 0.34),
+    0 0 0 1px rgba(121, 215, 232, 0.14);
+}
+
+[data-theme="light"] .featured-project-block:hover,
+[data-theme="light"] .experience-card:hover,
+[data-theme="light"] .toolkit-category-card:hover,
+[data-theme="light"] .github-repo-card:hover {
+  border-color: var(--surface-glass-border-hover);
+  box-shadow:
+    0 12px 30px rgba(23, 43, 64, 0.1),
+    0 0 0 1px rgba(141, 189, 211, 0.28);
+}
+
+/* Keep sticky header crisp over both forest & scrolled content */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}

@@ -81,33 +81,35 @@ function Projects() {
                       ))}
                     </div>
 
-                    <div className="project-links-row">
-                      {project.demo && (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-action-link secondary"
-                        >
-                          <ExternalLink size={14} />
-                          <span>Live Demo</span>
-                          <ArrowUpRight size={13} />
-                        </a>
-                      )}
+                    {(project.demo || project.github) && (
+                      <div className="project-links-row">
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-action-link secondary"
+                          >
+                            <ExternalLink size={14} />
+                            <span>Live Demo</span>
+                            <ArrowUpRight size={13} />
+                          </a>
+                        )}
 
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-action-link secondary"
-                        >
-                          <FaGithub size={14} />
-                          <span>GitHub</span>
-                          <ArrowUpRight size={13} />
-                        </a>
-                      )}
-                    </div>
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-action-link secondary"
+                          >
+                            <FaGithub size={14} />
+                            <span>GitHub</span>
+                            <ArrowUpRight size={13} />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </article>

@@ -14075,6 +14075,7 @@ select:focus-visible {
   --ry: 0deg;
   --tx: 0px;
   --ty: 0px;
+  --prox: 0;
   --glare-x: 50%;
   --glare-y: 45%;
 }
@@ -14256,7 +14257,8 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-portrait-3d-stage .hero-portrait-card {
+  .hero-portrait-3d-stage .hero-portrait-card,
+  .hero-tech-float-badge {
     animation: none !important;
     transform: none !important;
   }
@@ -14267,5 +14269,108 @@ select:focus-visible {
   .hero-portrait-frost-emblem,
   .hero-portrait-frost-specks {
     transform: none !important;
+  }
+}
+
+/* Floating Verified Tech Badges Around the 3D Portrait */
+.hero-tech-float-badge {
+  position: absolute;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 28, 44, 0.72);
+  border: 1px solid rgba(141, 189, 211, 0.34);
+  color: #79D7E8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(6, 12, 22, 0.38);
+  pointer-events: auto;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+  animation: techBadgeFloat 5.2s ease-in-out infinite alternate;
+}
+
+.hero-tech-float-badge:hover {
+  border-color: rgba(121, 215, 232, 0.75);
+  color: #F3F8FC;
+  box-shadow: 0 12px 28px rgba(121, 215, 232, 0.25);
+}
+
+.hero-tech-float-badge.pos-tl {
+  top: 22px;
+  left: -16px;
+  transform: translate3d(calc(var(--tx) * 0.45), calc(var(--ty) * 0.45), 38px);
+  animation-delay: 0s;
+}
+
+.hero-tech-float-badge.pos-tr {
+  top: 76px;
+  right: -16px;
+  color: #B7BCEB;
+  transform: translate3d(calc(var(--tx) * 0.35), calc(var(--ty) * 0.35), 32px);
+  animation-delay: -1.4s;
+}
+
+.hero-tech-float-badge.pos-bl {
+  bottom: 72px;
+  left: -16px;
+  color: #75C9C2;
+  transform: translate3d(calc(var(--tx) * 0.65), calc(var(--ty) * 0.65), 42px);
+  animation-delay: -2.6s;
+}
+
+.hero-tech-float-badge.pos-br {
+  bottom: 24px;
+  right: -14px;
+  color: #8DBDD3;
+  transform: translate3d(calc(var(--tx) * 0.55), calc(var(--ty) * 0.55), 36px);
+  animation-delay: -3.8s;
+}
+
+@keyframes techBadgeFloat {
+  0% {
+    margin-top: 0px;
+  }
+  100% {
+    margin-top: -6px;
+  }
+}
+
+[data-theme="light"] .hero-tech-float-badge {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(40, 125, 152, 0.32);
+  color: #176B88;
+  box-shadow: 0 8px 20px rgba(23, 43, 64, 0.12);
+}
+
+[data-theme="light"] .hero-tech-float-badge:hover {
+  border-color: #287D98;
+  color: #172B40;
+  box-shadow: 0 10px 24px rgba(40, 125, 152, 0.22);
+}
+
+.hero-editorial-section.intro-awaiting .hero-tech-float-badge {
+  opacity: 0;
+}
+
+.hero-editorial-section.intro-revealing .hero-tech-float-badge {
+  animation:
+    heroDropIn 420ms var(--ease-out-expo) 360ms both,
+    techBadgeFloat 5.2s ease-in-out 800ms infinite alternate;
+}
+
+@media (max-width: 480px) {
+  .hero-tech-float-badge.pos-tl,
+  .hero-tech-float-badge.pos-bl {
+    left: -8px;
+  }
+  .hero-tech-float-badge.pos-tr,
+  .hero-tech-float-badge.pos-br {
+    right: -8px;
   }
 }

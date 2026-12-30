@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, FileText, Snowflake } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
+import { SiFastapi, SiJavascript, SiLeetcode, SiPython, SiReact } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
 import SplitRevealText from "./SplitRevealText";
 
@@ -42,8 +42,11 @@ function Hero({ introPhase = "done" }) {
 
     let targetX = 0;
     let targetY = 0;
+    let targetProx = 0;
     let curX = 0;
     let curY = 0;
+    let curProx = 0;
+    let scrollShift = 0;
     let rafId = null;
 
     const maxTilt = window.innerWidth <= 1023 ? 3.5 : 6;
@@ -51,8 +54,8 @@ function Hero({ introPhase = "done" }) {
     const applyVars = () => {
       const rx = (-curY * maxTilt).toFixed(3);
       const ry = (curX * maxTilt).toFixed(3);
-      const tx = (curX * 8).toFixed(2);
-      const ty = (curY * 8).toFixed(2);
+      const tx = (curX * (8 + curProx * 4)).toFixed(2);
+      const ty = (curY * (8 + curProx * 4) + scrollShift).toFixed(2);
       const glareX = (50 + curX * 32).toFixed(1);
       const glareY = (45 + curY * 32).toFixed(1);
 
@@ -60,6 +63,7 @@ function Hero({ introPhase = "done" }) {
       stage.style.setProperty("--ry", `${ry}deg`);
       stage.style.setProperty("--tx", `${tx}px`);
       stage.style.setProperty("--ty", `${ty}px`);
+      stage.style.setProperty("--prox", curProx.toFixed(3));
       stage.style.setProperty("--glare-x", `${glareX}%`);
       stage.style.setProperty("--glare-y", `${glareY}%`);
     };
@@ -67,13 +71,19 @@ function Hero({ introPhase = "done" }) {
     const tick = () => {
       curX += (targetX - curX) * 0.12;
       curY += (targetY - curY) * 0.12;
+      curProx += (targetProx - curProx) * 0.12;
       applyVars();
 
-      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+      if (
+        Math.abs(targetX - curX) > 0.002 ||
+        Math.abs(targetY - curY) > 0.002 ||
+        Math.abs(targetProx - curProx) > 0.005
+      ) {
         rafId = requestAnimationFrame(tick);
       } else {
         curX = targetX;
         curY = targetY;
+        curProx = targetProx;
         applyVars();
         rafId = null;
       }
@@ -89,8 +99,12 @@ function Hero({ introPhase = "done" }) {
       const rect = stage.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(window.innerWidth * 0.42, 260)));
-      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(window.innerHeight * 0.42, 240)));
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const nx = Math.max(-1, Math.min(1, dx / Math.max(window.innerWidth * 0.42, 260)));
+      const ny = Math.max(-1, Math.min(1, dy / Math.max(window.innerHeight * 0.42, 240)));
+      const dist = Math.hypot(dx, dy);
+      targetProx = Math.max(0, Math.min(1, 1 - dist / 340));
       targetX = nx;
       targetY = ny;
       scheduleTick();
@@ -99,14 +113,23 @@ function Hero({ introPhase = "done" }) {
     const handleLeave = () => {
       targetX = 0;
       targetY = 0;
+      targetProx = 0;
+      scheduleTick();
+    };
+
+    const handleScroll = () => {
+      const y = window.scrollY || 0;
+      scrollShift = Math.min(18, y * 0.035);
       scheduleTick();
     };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
 
     return () => {
       window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mouseleave", handleLeave);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
@@ -232,6 +255,36 @@ function Hero({ introPhase = "done" }) {
           <div ref={portraitStageRef} className="hero-portrait-3d-stage">
             <div className="hero-portrait-ambient" aria-hidden="true" />
             <div className="hero-portrait-depth-ring" aria-hidden="true" />
+
+            {/* Floating Verified Stack Badges at Varying 3D Depths */}
+            <div
+              className="hero-tech-float-badge pos-tl"
+              title="Python"
+              aria-hidden="true"
+            >
+              <SiPython size={16} />
+            </div>
+            <div
+              className="hero-tech-float-badge pos-tr"
+              title="FastAPI"
+              aria-hidden="true"
+            >
+              <SiFastapi size={15} />
+            </div>
+            <div
+              className="hero-tech-float-badge pos-bl"
+              title="React"
+              aria-hidden="true"
+            >
+              <SiReact size={16} />
+            </div>
+            <div
+              className="hero-tech-float-badge pos-br"
+              title="JavaScript"
+              aria-hidden="true"
+            >
+              <SiJavascript size={15} />
+            </div>
 
             <div className="hero-portrait-card">
               <div className="hero-portrait-frost-emblem" aria-hidden="true">

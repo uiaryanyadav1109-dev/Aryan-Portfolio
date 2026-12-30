@@ -1,20 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bookmark,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   ExternalLink,
   History,
-  RotateCcw,
   Share2,
-  Shuffle,
 } from "lucide-react";
-import { QUOTE_CATEGORIES, quotes } from "../data/quotes";
+import { quotes } from "../data/quotes";
 import {
-  formatKolkataDisplayDate,
-  getDailyQuoteIndex,
+  formatKolkataDisplayDateFromKey,
+  getDailyQuoteIndexForKey,
+  getKolkataDateKey,
+  getMsUntilNextKolkataMidnight,
   getRecentDailyQuotes,
 } from "../utils/dailyQuote";
 import SplitRevealText from "./SplitRevealText";
@@ -22,15 +20,13 @@ import SplitRevealText from "./SplitRevealText";
 const FAVORITES_KEY = "portfolio_favorite_quotes";
 
 export default function DailyInspiration() {
-  const dailyIndex = useMemo(() => getDailyQuoteIndex(new Date()), []);
-  const todayDateLabel = useMemo(() => formatKolkataDisplayDate(new Date()), []);
-  const recentHistory = useMemo(() => getRecentDailyQuotes(7), []);
-
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [kolkataDateKey, setKolkataDateKey] = useState(() =>
+    getKolkataDateKey(new Date())
+  );
+  const [showSavedDrawer, setShowSavedDrawer] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
-  const [activeId, setActiveId] = useState(() => quotes[dailyIndex]?.id || "");
-  const [copied, setCopied] = useState(false);
+  const [expandedArchiveKey, setExpandedArchiveKey] = useState(null);
+  const [copiedId, setCopiedId] = useState(null);
   const [favorites, setFavorites] = useState(() => {
     if (typeof window === "undefined") return [];
     try {
@@ -42,32 +38,62 @@ export default function DailyInspiration() {
     }
   });
 
+  // Automatically rotate at midnight Asia/Kolkata and on tab/window focus
+  useEffect(() => {
+    const syncDate = () => {
+      const latestKey = getKolkataDateKey(new Date());
+      setKolkataDateKey((prev) => (prev === latestKey ? prev : latestKey));
+    };
+
+    const ms = getMsUntilNextKolkataMidnight(new Date());
+    const midnightTimer = setTimeout(syncDate, ms);
+    const interval = setInterval(syncDate, 30_000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") syncDate();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("focus", syncDate);
+
+    return () => {
+      clearTimeout(midnightTimer);
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("focus", syncDate);
+    };
+  }, [kolkataDateKey]);
+
+  const dailyIndex = useMemo(
+    () => getDailyQuoteIndexForKey(kolkataDateKey),
+    [kolkataDateKey]
+  );
+  const todayDateLabel = useMemo(
+    () => formatKolkataDisplayDateFromKey(kolkataDateKey),
+    [kolkataDateKey]
+  );
+  const recentHistory = useMemo(
+    () =>
+      getRecentDailyQuotes(7, new Date(`${kolkataDateKey}T12:00:00+05:30`)).filter(
+        (item) => !item.isToday
+      ),
+    [kolkataDateKey]
+  );
+
   const dailyQuote = quotes[dailyIndex];
+  const savedQuotes = useMemo(
+    () => quotes.filter((q) => favorites.includes(q.id)),
+    [favorites]
+  );
 
-  const pool = useMemo(() => {
-    return quotes.filter((q) => {
-      const catMatch = selectedCategory === "All" || q.category === selectedCategory;
-      const favMatch = !showSavedOnly || favorites.includes(q.id);
-      return catMatch && favMatch;
-    });
-  }, [selectedCategory, showSavedOnly, favorites]);
+  const isFavorite = Boolean(dailyQuote && favorites.includes(dailyQuote.id));
 
-  const currentQuote = useMemo(() => {
-    const found = pool.find((q) => q.id === activeId);
-    if (found) return found;
-    return pool[0] || dailyQuote;
-  }, [pool, activeId, dailyQuote]);
-
-  const currentPoolIdx = pool.findIndex((q) => q.id === currentQuote?.id);
-  const isOfficialDaily = currentQuote?.id === dailyQuote?.id;
-  const isFavorite = Boolean(currentQuote && favorites.includes(currentQuote.id));
-
-  const toggleFavorite = () => {
-    if (!currentQuote) return;
+  const toggleFavorite = (quoteId) => {
+    if (!quoteId) return;
     setFavorites((prev) => {
-      const next = prev.includes(currentQuote.id)
-        ? prev.filter((id) => id !== currentQuote.id)
-        : [...prev, currentQuote.id];
+      const next = prev.includes(quoteId)
+        ? prev.filter((id) => id !== quoteId)
+        : [...prev, quoteId];
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
       } catch {
@@ -77,37 +103,21 @@ export default function DailyInspiration() {
     });
   };
 
-  const handleStep = (delta) => {
-    if (pool.length === 0) return;
-    const base = currentPoolIdx >= 0 ? currentPoolIdx : 0;
-    const nextIdx = (base + delta + pool.length) % pool.length;
-    setActiveId(pool[nextIdx].id);
-  };
-
-  const handleRandom = () => {
-    if (pool.length <= 1) return;
-    let nextIdx = Math.floor(Math.random() * pool.length);
-    if (nextIdx === currentPoolIdx) {
-      nextIdx = (nextIdx + 1) % pool.length;
-    }
-    setActiveId(pool[nextIdx].id);
-  };
-
-  const handleCopy = async () => {
-    if (!currentQuote) return;
-    const text = `"${currentQuote.text}" — ${currentQuote.author}`;
+  const handleCopy = async (quote) => {
+    if (!quote) return;
+    const text = `"${quote.text}" — ${quote.author}`;
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopiedId(quote.id);
+      setTimeout(() => setCopiedId(null), 2000);
     } catch {
       /* noop */
     }
   };
 
-  const handleShare = async () => {
-    if (!currentQuote) return;
-    const text = `"${currentQuote.text}" — ${currentQuote.author}`;
+  const handleShare = async (quote) => {
+    if (!quote) return;
+    const text = `"${quote.text}" — ${quote.author}`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
@@ -120,7 +130,7 @@ export default function DailyInspiration() {
         /* user cancelled or fallback */
       }
     }
-    await handleCopy();
+    await handleCopy(quote);
   };
 
   return (
@@ -146,247 +156,269 @@ export default function DailyInspiration() {
           </h2>
 
           <p className="editorial-lead">
-            Verified words from scientists, philosophers, poets, and leaders —
-            rotated daily in Asia/Kolkata time.
+            One verified quote each day from scientists, philosophers, poets,
+            and leaders — updated daily at midnight Asia/Kolkata.
           </p>
         </div>
 
-        {/* CATEGORY & SAVED FILTERS */}
-        <div className="inspiration-filter-bar" role="tablist" aria-label="Filter quotes by category">
-          {QUOTE_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={!showSavedOnly && selectedCategory === cat}
-              onClick={() => {
-                setShowSavedOnly(false);
-                setSelectedCategory(cat);
-              }}
-              className={`filter-pill-btn ${
-                !showSavedOnly && selectedCategory === cat ? "is-active" : ""
-              }`}
-            >
-              <span>{cat}</span>
-            </button>
-          ))}
-
-          <button
-            type="button"
-            onClick={() => setShowSavedOnly((v) => !v)}
-            aria-pressed={showSavedOnly}
-            className={`filter-pill-btn ${showSavedOnly ? "is-active" : ""}`}
-          >
-            <Bookmark size={12} aria-hidden="true" />
-            <span>Saved ({favorites.length})</span>
-          </button>
-        </div>
-
-        {/* MAIN QUOTE CARD */}
-        {pool.length === 0 ? (
-          <div className="inspiration-card">
-            <p className="inspiration-empty-msg">
-              No saved quotes yet. Click the bookmark icon on any quote to save it locally.
-            </p>
-            <button
-              type="button"
-              className="inspiration-ctrl-btn"
-              onClick={() => {
-                setShowSavedOnly(false);
-                setSelectedCategory("All");
-                if (dailyQuote) setActiveId(dailyQuote.id);
-              }}
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Return to Today&apos;s Quote</span>
-            </button>
-          </div>
-        ) : (
-          currentQuote && (
-            <article className="inspiration-card" key={currentQuote.id}>
-              <div className="inspiration-card-top">
-                <div className="inspiration-badges">
-                  <span className="inspiration-category-tag">
-                    {currentQuote.category}
-                  </span>
-                  {currentQuote.theme && (
-                    <span className="inspiration-theme-tag">
-                      {currentQuote.theme}
-                    </span>
-                  )}
-                </div>
-
-                <div className="inspiration-date-meta">
-                  {isOfficialDaily ? (
-                    <span className="inspiration-daily-pill">
-                      Today · {todayDateLabel} (IST)
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      className="inspiration-return-btn"
-                      onClick={() => {
-                        setSelectedCategory("All");
-                        setShowSavedOnly(false);
-                        if (dailyQuote) setActiveId(dailyQuote.id);
-                      }}
-                    >
-                      <RotateCcw size={12} aria-hidden="true" />
-                      <span>Today&apos;s Quote</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <blockquote className="inspiration-blockquote">
-                <span className="inspiration-quote-mark" aria-hidden="true">
-                  &ldquo;
+        {/* TODAY'S SINGLE QUOTE OF THE DAY */}
+        {dailyQuote && (
+          <article className="inspiration-card" key={kolkataDateKey}>
+            <div className="inspiration-card-top">
+              <div className="inspiration-badges">
+                <span className="inspiration-category-tag">
+                  {dailyQuote.category}
                 </span>
-                <p className="inspiration-quote-text">{currentQuote.text}</p>
-              </blockquote>
-
-              <div className="inspiration-attribution">
-                <div>
-                  <cite className="inspiration-author">{currentQuote.author}</cite>
-                  <div className="inspiration-author-bio">
-                    {currentQuote.authorBio}
-                    {currentQuote.context ? ` · ${currentQuote.context}` : ""}
-                  </div>
-                </div>
-
-                {currentQuote.sourceUrl && (
-                  <a
-                    href={currentQuote.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inspiration-source-link"
-                    aria-label={`Source reference for ${currentQuote.author} (opens in new tab)`}
-                  >
-                    <span>Source</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
+                {dailyQuote.theme && (
+                  <span className="inspiration-theme-tag">
+                    {dailyQuote.theme}
+                  </span>
                 )}
               </div>
 
-              {/* INTERACTIVE CONTROLS */}
-              <div className="inspiration-controls-row">
-                <div className="inspiration-nav-group">
-                  <button
-                    type="button"
-                    className="inspiration-ctrl-btn"
-                    onClick={() => handleStep(-1)}
-                    aria-label="Previous quote"
-                    title="Previous quote"
-                  >
-                    <ChevronLeft size={15} aria-hidden="true" />
-                    <span>Prev</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="inspiration-ctrl-btn"
-                    onClick={() => handleStep(1)}
-                    aria-label="Next quote"
-                    title="Next quote"
-                  >
-                    <span>Next</span>
-                    <ChevronRight size={15} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="inspiration-ctrl-btn"
-                    onClick={handleRandom}
-                    aria-label="Random quote"
-                    title="Random quote"
-                  >
-                    <Shuffle size={14} aria-hidden="true" />
-                    <span>Random</span>
-                  </button>
-                </div>
+              <div className="inspiration-date-meta">
+                <span className="inspiration-daily-pill">
+                  Today · {todayDateLabel} (IST)
+                </span>
+              </div>
+            </div>
 
-                <div className="inspiration-action-group">
-                  <button
-                    type="button"
-                    className={`inspiration-ctrl-btn ${isFavorite ? "is-saved" : ""}`}
-                    onClick={toggleFavorite}
-                    aria-pressed={isFavorite}
-                    aria-label={isFavorite ? "Remove from saved quotes" : "Save quote"}
-                    title={isFavorite ? "Saved" : "Save quote"}
-                  >
-                    <Bookmark
-                      size={14}
-                      fill={isFavorite ? "currentColor" : "none"}
-                      aria-hidden="true"
-                    />
-                    <span>{isFavorite ? "Saved" : "Save"}</span>
-                  </button>
+            <blockquote className="inspiration-blockquote">
+              <span className="inspiration-quote-mark" aria-hidden="true">
+                &ldquo;
+              </span>
+              <p className="inspiration-quote-text">{dailyQuote.text}</p>
+            </blockquote>
 
-                  <button
-                    type="button"
-                    className="inspiration-ctrl-btn"
-                    onClick={handleCopy}
-                    aria-label="Copy quote to clipboard"
-                    title="Copy quote"
-                  >
-                    {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                    <span>{copied ? "Copied" : "Copy"}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="inspiration-ctrl-btn"
-                    onClick={handleShare}
-                    aria-label="Share quote"
-                    title="Share quote"
-                  >
-                    <Share2 size={14} aria-hidden="true" />
-                    <span>Share</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`inspiration-ctrl-btn ${showHistory ? "is-saved" : ""}`}
-                    onClick={() => setShowHistory((v) => !v)}
-                    aria-expanded={showHistory}
-                    aria-label="Toggle previously displayed daily quotes"
-                  >
-                    <History size={14} aria-hidden="true" />
-                    <span>Recent Days</span>
-                  </button>
+            <div className="inspiration-attribution">
+              <div>
+                <cite className="inspiration-author">{dailyQuote.author}</cite>
+                <div className="inspiration-author-bio">
+                  {dailyQuote.authorBio}
+                  {dailyQuote.context ? ` · ${dailyQuote.context}` : ""}
                 </div>
               </div>
 
-              {/* PREVIOUSLY DISPLAYED DAILY QUOTES */}
-              {showHistory && (
-                <div className="inspiration-history-drawer">
-                  <div className="inspiration-history-title">
-                    Previously Featured Daily Quotes (Asia/Kolkata)
-                  </div>
+              {dailyQuote.sourceUrl && (
+                <a
+                  href={dailyQuote.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inspiration-source-link"
+                  aria-label={`Source reference for ${dailyQuote.author} (opens in new tab)`}
+                >
+                  <span>Source</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+
+            {/* DAILY ACTIONS (NO MULTIPLE-QUOTE PREV/NEXT/RANDOM CONTROLS) */}
+            <div className="inspiration-controls-row">
+              <div className="inspiration-action-group">
+                <button
+                  type="button"
+                  className={`inspiration-ctrl-btn ${isFavorite ? "is-saved" : ""}`}
+                  onClick={() => toggleFavorite(dailyQuote.id)}
+                  aria-pressed={isFavorite}
+                  aria-label={isFavorite ? "Remove from saved quotes" : "Save quote"}
+                  title={isFavorite ? "Saved" : "Save quote"}
+                >
+                  <Bookmark
+                    size={14}
+                    fill={isFavorite ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
+                  <span>{isFavorite ? "Saved" : "Save"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="inspiration-ctrl-btn"
+                  onClick={() => handleCopy(dailyQuote)}
+                  aria-label="Copy quote to clipboard"
+                  title="Copy quote"
+                >
+                  {copiedId === dailyQuote.id ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  <span>{copiedId === dailyQuote.id ? "Copied" : "Copy"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="inspiration-ctrl-btn"
+                  onClick={() => handleShare(dailyQuote)}
+                  aria-label="Share quote"
+                  title="Share quote"
+                >
+                  <Share2 size={14} aria-hidden="true" />
+                  <span>Share</span>
+                </button>
+              </div>
+
+              <div className="inspiration-action-group">
+                <button
+                  type="button"
+                  className={`inspiration-ctrl-btn ${showSavedDrawer ? "is-saved" : ""}`}
+                  onClick={() => {
+                    setShowSavedDrawer((v) => !v);
+                    setShowHistory(false);
+                  }}
+                  aria-expanded={showSavedDrawer}
+                  aria-label="Toggle saved quotes"
+                >
+                  <Bookmark size={14} aria-hidden="true" />
+                  <span>Saved ({favorites.length})</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`inspiration-ctrl-btn ${showHistory ? "is-saved" : ""}`}
+                  onClick={() => {
+                    setShowHistory((v) => !v);
+                    setShowSavedDrawer(false);
+                  }}
+                  aria-expanded={showHistory}
+                  aria-label="Toggle recent days archive"
+                >
+                  <History size={14} aria-hidden="true" />
+                  <span>Recent Days</span>
+                </button>
+              </div>
+            </div>
+
+            {/* SEPARATE SAVED QUOTES DRAWER (READ-ONLY; NEVER ALTERS TODAY'S QUOTE) */}
+            {showSavedDrawer && (
+              <div className="inspiration-history-drawer">
+                <div className="inspiration-history-title">
+                  Saved Quotes ({savedQuotes.length})
+                </div>
+                {savedQuotes.length === 0 ? (
+                  <p className="inspiration-empty-msg">
+                    No saved quotes yet. Click Save on today&apos;s quote or any archived day.
+                  </p>
+                ) : (
                   <ul className="inspiration-history-list">
-                    {recentHistory.map((item) => (
+                    {savedQuotes.map((sq) => (
+                      <li key={sq.id} className="inspiration-archive-detail">
+                        <div className="inspiration-archive-quote">
+                          &ldquo;{sq.text}&rdquo; — <strong>{sq.author}</strong>
+                        </div>
+                        <div className="inspiration-archive-actions">
+                          <button
+                            type="button"
+                            className="inspiration-ctrl-btn"
+                            onClick={() => handleCopy(sq)}
+                          >
+                            {copiedId === sq.id ? <Check size={12} /> : <Copy size={12} />}
+                            <span>{copiedId === sq.id ? "Copied" : "Copy"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="inspiration-ctrl-btn is-saved"
+                            onClick={() => toggleFavorite(sq.id)}
+                          >
+                            <Bookmark size={12} fill="currentColor" />
+                            <span>Remove</span>
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {/* SEPARATE RECENT DAYS ARCHIVE (NEVER ALTERS TODAY'S QUOTE) */}
+            {showHistory && (
+              <div className="inspiration-history-drawer">
+                <div className="inspiration-history-title">
+                  Recent Days Archive (Asia/Kolkata · Past Daily Quotes)
+                </div>
+                <ul className="inspiration-history-list">
+                  {recentHistory.map((item) => {
+                    const isOpen = expandedArchiveKey === item.dateKey;
+                    const archivedSaved = favorites.includes(item.quote.id);
+                    return (
                       <li key={item.dateKey}>
                         <button
                           type="button"
-                          className="inspiration-history-item"
-                          onClick={() => {
-                            setSelectedCategory("All");
-                            setShowSavedOnly(false);
-                            setActiveId(item.quote.id);
-                          }}
+                          className={`inspiration-history-item ${
+                            isOpen ? "is-selected" : ""
+                          }`}
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setExpandedArchiveKey(isOpen ? null : item.dateKey)
+                          }
                         >
                           <span className="history-date">
-                            {item.isToday ? "Today" : item.displayDate}
+                            {item.displayDate}
                           </span>
                           <span className="history-quote-preview">
                             &ldquo;{item.quote.text}&rdquo; — {item.quote.author}
                           </span>
                         </button>
+
+                        {isOpen && (
+                          <div className="inspiration-archive-detail">
+                            <div className="inspiration-archive-quote">
+                              &ldquo;{item.quote.text}&rdquo;
+                            </div>
+                            <div className="inspiration-author-bio">
+                              <strong>{item.quote.author}</strong> · {item.quote.authorBio}
+                            </div>
+                            <div className="inspiration-archive-actions">
+                              <button
+                                type="button"
+                                className={`inspiration-ctrl-btn ${
+                                  archivedSaved ? "is-saved" : ""
+                                }`}
+                                onClick={() => toggleFavorite(item.quote.id)}
+                              >
+                                <Bookmark
+                                  size={12}
+                                  fill={archivedSaved ? "currentColor" : "none"}
+                                />
+                                <span>{archivedSaved ? "Saved" : "Save"}</span>
+                              </button>
+                              <button
+                                type="button"
+                                className="inspiration-ctrl-btn"
+                                onClick={() => handleCopy(item.quote)}
+                              >
+                                {copiedId === item.quote.id ? (
+                                  <Check size={12} />
+                                ) : (
+                                  <Copy size={12} />
+                                )}
+                                <span>
+                                  {copiedId === item.quote.id ? "Copied" : "Copy"}
+                                </span>
+                              </button>
+                              {item.quote.sourceUrl && (
+                                <a
+                                  href={item.quote.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inspiration-source-link"
+                                >
+                                  <span>Source</span>
+                                  <ExternalLink size={11} />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </article>
-          )
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </article>
         )}
       </div>
     </section>

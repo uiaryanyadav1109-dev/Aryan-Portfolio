@@ -1,4 +1,5 @@
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Layers, Wrench } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
 import SplitRevealText from "./SplitRevealText";
@@ -9,9 +10,14 @@ import SplitRevealText from "./SplitRevealText";
  * 01. NLAMS AI Engine, 02. MedicalAI, 03. GreenOps, 04. CampusFixIt, 05. FocusFlow.
  */
 function Projects() {
+  const [expandedArchIds, setExpandedArchIds] = useState({});
   const orderedProjects = [...projects].sort(
     (a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)
   );
+
+  const toggleArch = (id) => {
+    setExpandedArchIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section id="projects" className="section projects-editorial-section">
@@ -81,7 +87,7 @@ function Projects() {
                       ))}
                     </div>
 
-                    {(project.demo || project.github) && (
+                    {(project.demo || project.github || project.architectureFlow?.length > 0) && (
                       <div className="project-links-row">
                         {project.demo && (
                           <a
@@ -107,6 +113,74 @@ function Projects() {
                             <span>GitHub</span>
                             <ArrowUpRight size={13} />
                           </a>
+                        )}
+
+                        {(project.architectureFlow?.length > 0 || project.challenges?.length > 0) && (
+                          <button
+                            type="button"
+                            className="project-action-link secondary project-arch-toggle"
+                            onClick={() => toggleArch(project.id)}
+                            aria-expanded={Boolean(expandedArchIds[project.id])}
+                            aria-controls={`project-arch-${project.id}`}
+                          >
+                            <Layers size={14} aria-hidden="true" />
+                            <span>
+                              {expandedArchIds[project.id]
+                                ? "Hide Architecture"
+                                : "Architecture & Challenges"}
+                            </span>
+                            {expandedArchIds[project.id] ? (
+                              <ChevronUp size={14} aria-hidden="true" />
+                            ) : (
+                              <ChevronDown size={14} aria-hidden="true" />
+                            )}
+                          </button>
+                        )}
+                      </div>
+                    )}
+
+                    {expandedArchIds[project.id] && (
+                      <div
+                        id={`project-arch-${project.id}`}
+                        className="project-arch-drawer"
+                      >
+                        {project.architectureFlow?.length > 0 && (
+                          <div className="project-arch-section">
+                            <div className="project-arch-label">
+                              <Layers size={13} aria-hidden="true" />
+                              <span>SYSTEM ARCHITECTURE</span>
+                            </div>
+                            <div className="case-arch-diagram">
+                              {project.architectureFlow.map((node, nIdx) => (
+                                <div key={node.layer} className="arch-node-group">
+                                  <div className="arch-node">
+                                    <span className="arch-node-layer">{node.layer}</span>
+                                    <span className="arch-node-detail">{node.detail}</span>
+                                  </div>
+                                  {nIdx < project.architectureFlow.length - 1 && (
+                                    <span className="arch-arrow" aria-hidden="true">→</span>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {project.challenges?.length > 0 && (
+                          <div className="project-arch-section">
+                            <div className="project-arch-label">
+                              <Wrench size={13} aria-hidden="true" />
+                              <span>ENGINEERING CHALLENGES</span>
+                            </div>
+                            <div className="project-arch-grid">
+                              {project.challenges.map((c) => (
+                                <div key={c.challenge} className="project-arch-item">
+                                  <strong>{c.challenge}</strong>
+                                  <p>{c.resolution}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
                         )}
                       </div>
                     )}

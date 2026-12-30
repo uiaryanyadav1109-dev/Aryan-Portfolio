@@ -13856,3 +13856,75 @@ select:focus-visible {
   color: #287D98;
   opacity: 0.72;
 }
+
+/* Inline Project Architecture & Engineering Challenges Drawer */
+.project-arch-drawer {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-arch-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-arch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-lime);
+  font-weight: 600;
+}
+
+.project-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.project-arch-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+}
+
+.project-arch-item strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.project-arch-item p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+[data-theme="light"] .project-arch-label {
+  color: #176B88;
+}
+
+[data-theme="light"] .project-arch-item {
+  background: rgba(244, 248, 252, 0.78);
+  border-color: rgba(23, 43, 64, 0.16);
+}
+
+[data-theme="light"] .project-arch-item strong {
+  color: #172B40;
+}
+
+[data-theme="light"] .project-arch-item p {
+  color: #334B60;
+}

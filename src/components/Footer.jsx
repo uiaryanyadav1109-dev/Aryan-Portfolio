@@ -79,8 +79,8 @@ export default function Footer({ onNavigate, isSubPage = false }) {
               />
             </h2>
             <p className="footer-closing-desc">
-              B.Tech CST undergraduate (CGPA: 8.1) · ECWoC 2027 Open-Source
-              Contributor · Full-Stack &amp; AI Builder.
+              B.Tech CST undergraduate · Open-Source Contributor (SWOC &amp;
+              ECWoC) · Full-Stack &amp; AI Builder.
             </p>
           </div>
 

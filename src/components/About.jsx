@@ -1,4 +1,4 @@
-import { GraduationCap, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import SplitRevealText from "./SplitRevealText";
 
 const technicalInterests = [
@@ -58,12 +58,8 @@ function About() {
 
             <div className="about-quick-meta">
               <span>
-                <GraduationCap size={14} className="meta-inline-icon" />
-                B.Tech CST — JIS College of Engineering, Kalyani (2025–Present · CGPA: 8.1/10)
-              </span>
-              <span>
                 <MapPin size={14} className="meta-inline-icon" />
-                Kolkata, India
+                Kolkata, West Bengal, India
               </span>
             </div>
           </div>

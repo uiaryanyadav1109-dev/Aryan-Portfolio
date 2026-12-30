@@ -14374,3 +14374,76 @@ select:focus-visible {
     right: -8px;
   }
 }
+
+/* ===================================================================
+   WINTER SEASON LOADING SCREEN & 404 REFINEMENTS
+   =================================================================== */
+
+.loading-winter-forest {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  filter: brightness(0.72) contrast(1.08);
+}
+
+[data-theme="light"] .loading-winter-forest {
+  opacity: 0.72;
+  filter: brightness(1) contrast(1.02);
+}
+
+.loading-winter-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 25% 15%, rgba(117, 201, 194, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 80% 20%, rgba(183, 188, 235, 0.18) 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.loading-winter-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 28, 44, 0.48) 0%, rgba(16, 28, 44, 0.34) 50%, rgba(16, 28, 44, 0.58) 100%);
+}
+
+[data-theme="light"] .loading-winter-scrim {
+  background: linear-gradient(180deg, rgba(244, 248, 252, 0.36) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(234, 241, 247, 0.42) 100%);
+}
+
+.loading-progress-bar {
+  background: linear-gradient(90deg, #75C9C2 0%, #79D7E8 50%, #B7BCEB 100%);
+}
+
+[data-theme="light"] .loading-progress-bar {
+  background: linear-gradient(90deg, #287D98 0%, #315C78 55%, #5B4B9E 100%);
+}
+
+.notfound-clean-viewport {
+  background-color: transparent;
+  z-index: 2;
+}
+
+.notfound-meta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notfound-subtitle {
+  margin-top: 10px;
+  max-width: 440px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .notfound-subtitle {
+  color: #334B60;
+}
+
+[data-theme="light"] .notfound-meta-eyebrow {
+  color: #176B88;
+}

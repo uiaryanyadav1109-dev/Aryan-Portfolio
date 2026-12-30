@@ -22,7 +22,7 @@ function CategoryIcon({ category, size = 13 }) {
   return <Compass size={size} aria-hidden="true" />;
 }
 
-export default function JourneyTimeline({ onOpenProject }) {
+export default function JourneyTimeline() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedId, setExpandedId] = useState(null);
@@ -119,13 +119,6 @@ export default function JourneyTimeline({ onOpenProject }) {
     const targetEl = cardRefs.current[clamped];
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
-
-  const handleLinkAction = (e, link) => {
-    if (link.type === "case-study" && onOpenProject) {
-      e.preventDefault();
-      onOpenProject(link.projectId);
     }
   };
 
@@ -323,31 +316,18 @@ export default function JourneyTimeline({ onOpenProject }) {
 
                         {item.links.length > 0 && (
                           <div className="journey-action-links">
-                            {item.links.map((link) => {
-                              const href =
-                                link.type === "case-study"
-                                  ? `/projects/${link.projectId}`
-                                  : link.href;
-                              const isExternal = link.type === "external";
-
-                              return (
-                                <a
-                                  key={link.label}
-                                  href={href}
-                                  onClick={(e) => handleLinkAction(e, link)}
-                                  {...(isExternal
-                                    ? {
-                                        target: "_blank",
-                                        rel: "noopener noreferrer",
-                                      }
-                                    : {})}
-                                  className="journey-action-link"
-                                >
-                                  <span>{link.label}</span>
-                                  <ExternalLink size={12} aria-hidden="true" />
-                                </a>
-                              );
-                            })}
+                            {item.links.map((link) => (
+                              <a
+                                key={link.label}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="journey-action-link"
+                              >
+                                <span>{link.label}</span>
+                                <ExternalLink size={12} aria-hidden="true" />
+                              </a>
+                            ))}
                           </div>
                         )}
                       </div>

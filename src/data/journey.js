@@ -123,7 +123,6 @@ export const journeyMilestones = [
         href: "https://niladri21.github.io/NLAMS-1/",
         type: "external",
       },
-      { label: "Case Study", projectId: "nlams", type: "case-study" },
     ],
   },
   {
@@ -149,7 +148,6 @@ export const journeyMilestones = [
         href: "https://medicalai-1.onrender.com/",
         type: "external",
       },
-      { label: "Case Study", projectId: "medicalai", type: "case-study" },
     ],
   },
   {
@@ -178,7 +176,6 @@ export const journeyMilestones = [
         href: "https://github.com/uiaryanyadav1109-dev/GreenOps",
         type: "external",
       },
-      { label: "Case Study", projectId: "greenops", type: "case-study" },
     ],
   },
   {
@@ -205,7 +202,6 @@ export const journeyMilestones = [
         href: "https://github.com/uiaryanyadav1109-dev/CampusFixIt",
         type: "external",
       },
-      { label: "Case Study", projectId: "campusfixit", type: "case-study" },
     ],
   },
   {
@@ -236,7 +232,6 @@ export const journeyMilestones = [
         href: "https://focusflow-focusly.vercel.app/",
         type: "external",
       },
-      { label: "Case Study", projectId: "focusflow", type: "case-study" },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/projects";
 import SplitRevealText from "./SplitRevealText";
@@ -8,17 +8,10 @@ import SplitRevealText from "./SplitRevealText";
  * Displays all five core projects in consistent chronological/priority order:
  * 01. NLAMS AI Engine, 02. MedicalAI, 03. GreenOps, 04. CampusFixIt, 05. FocusFlow.
  */
-function Projects({ onOpenProject }) {
+function Projects() {
   const orderedProjects = [...projects].sort(
     (a, b) => (a.featuredRank || 99) - (b.featuredRank || 99)
   );
-
-  const handleOpenCaseStudy = (e, id) => {
-    e.preventDefault();
-    if (onOpenProject) {
-      onOpenProject(id);
-    }
-  };
 
   return (
     <section id="projects" className="section projects-editorial-section">
@@ -41,7 +34,6 @@ function Projects({ onOpenProject }) {
           <p className="editorial-lead">
             Five engineering builds across AI/GIS verification, healthcare AI,
             infrastructure telemetry, campus issue tracking, and productivity.
-            Open any project for its full architecture and case study.
           </p>
         </div>
 
@@ -90,15 +82,6 @@ function Projects({ onOpenProject }) {
                     </div>
 
                     <div className="project-links-row">
-                      <a
-                        href={`/projects/${project.id}`}
-                        onClick={(e) => handleOpenCaseStudy(e, project.id)}
-                        className="project-action-link primary"
-                      >
-                        <span>Read Case Study</span>
-                        <ArrowRight size={14} />
-                      </a>
-
                       {project.demo && (
                         <a
                           href={project.demo}

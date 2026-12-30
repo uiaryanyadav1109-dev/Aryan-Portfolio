@@ -13760,3 +13760,99 @@ select:focus-visible {
 [data-theme="light"] .winter-icon-btn:hover {
   color: #176B88;
 }
+
+[data-theme="light"] .winter-track-chip {
+  background: rgba(234, 241, 247, 0.85);
+  border-color: rgba(23, 43, 64, 0.18);
+  color: #334B60;
+}
+
+[data-theme="light"] .winter-track-chip:hover,
+[data-theme="light"] .winter-track-chip.is-selected {
+  color: #176B88;
+  border-color: #287D98;
+  background: rgba(40, 125, 152, 0.14);
+}
+
+[data-theme="light"] .stat-icon.flame {
+  color: #B45309;
+}
+
+[data-theme="light"] .stat-icon.trophy {
+  color: #9A4A06;
+}
+
+[data-theme="light"] .journey-cat-badge.cat-hackathons {
+  color: #9A4A06;
+  border-color: rgba(154, 74, 6, 0.34);
+  background: rgba(154, 74, 6, 0.08);
+}
+
+[data-theme="light"] .journey-cat-badge.cat-certifications,
+[data-theme="light"] .journey-cat-badge.cat-achievements {
+  color: #5B4B9E;
+  border-color: rgba(91, 75, 158, 0.34);
+  background: rgba(91, 75, 158, 0.08);
+}
+
+[data-theme="light"] .journey-cat-badge.cat-opensource {
+  color: #176B88;
+  border-color: rgba(23, 107, 136, 0.34);
+  background: rgba(23, 107, 136, 0.08);
+}
+
+[data-theme="light"] .alert-error {
+  background: rgba(185, 28, 28, 0.08);
+  border-color: rgba(185, 28, 28, 0.32);
+  color: #991B1B;
+}
+
+[data-theme="light"] .ps-tag.problem {
+  color: #991B1B;
+}
+
+[data-theme="light"] .ticket-badge-progress,
+[data-theme="light"] .ticket-status-pill.investigating {
+  color: #9A4A06;
+  background: rgba(154, 74, 6, 0.1);
+  border-color: rgba(154, 74, 6, 0.32);
+}
+
+[data-theme="light"] .note-section-card.problem {
+  border-left-color: #9A4A06;
+}
+
+[data-theme="light"] .card-icon.problem {
+  color: #9A4A06;
+}
+
+[data-theme="light"] .nav-link {
+  color: #334B60;
+}
+
+[data-theme="light"] .nav-link:hover {
+  color: #172B40;
+  background: rgba(40, 125, 152, 0.1);
+}
+
+[data-theme="light"] .nav-link.is-active {
+  color: #176B88;
+}
+
+[data-theme="light"] .nav-link-icon {
+  opacity: 0.9;
+}
+
+[data-theme="light"] .mobile-nav-link {
+  color: #172B40;
+}
+
+[data-theme="light"] .mobile-nav-link.is-active,
+[data-theme="light"] .mobile-nav-link:hover {
+  color: #176B88;
+}
+
+[data-theme="light"] .inspiration-quote-mark {
+  color: #287D98;
+  opacity: 0.72;
+}

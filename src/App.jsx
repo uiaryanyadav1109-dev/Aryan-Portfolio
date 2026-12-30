@@ -211,6 +211,14 @@ function AppContent() {
   if (isNotFound) {
     return (
       <div className="portfolio-app-root notfound-root">
+        <div className="winter-atmosphere-bg" aria-hidden="true">
+          <div
+            className="winter-forest-photo"
+            style={{ backgroundImage: `url("${basePath}/images/winter-forest.jpg")` }}
+          />
+          <div className="winter-forest-scrim" />
+          <div className="winter-fog-band" />
+        </div>
         <Snowfall
           enabled={snowSettings.enabled}
           intensity={snowSettings.intensity}

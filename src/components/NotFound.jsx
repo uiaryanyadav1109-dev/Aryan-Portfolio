@@ -1,73 +1,82 @@
 import { useEffect, useState, useRef } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Snowflake } from "lucide-react";
 import { AYMonogram } from "./BrandLogo";
 
 /**
- * ARYAN — FINAL REFINED 404 PAGE
+ * ARYAN — CUSTOM WINTER 404 PAGE
  * Clean, minimal, and personal editorial 404 experience.
- *
- * Content strictly limited to:
- * - 404 (with Aryan's real personal portrait)
- * - PAGE NOT FOUND
- * - Lost somewhere?
- * - Back to Home
- * - Explore Projects
- * - ARYAN YADAV (footer)
  */
 export default function NotFound({ onNavigate }) {
   const [portraitLoaded, setPortraitLoaded] = useState(false);
   const lockupRef = useRef(null);
-  const animFrameRef = useRef(null);
 
   // Set document title cleanly and restore previous title on unmount
   useEffect(() => {
     if (typeof window !== "undefined") {
       const prevTitle = document.title;
-      document.title = "404 // Lost Somewhere? — Aryan Yadav";
+      document.title = "404 // Lost in the Winter? — Aryan Yadav";
       return () => {
         document.title = prevTitle;
       };
     }
   }, []);
 
-  // Subtle mouse-based parallax on desktop without triggering React re-renders
+  // Smooth 3D tilt bound directly to the 404 lockup stage
   useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
     const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (isTouch || prefersReducedMotion) return;
 
-    const handleMouseMove = (e) => {
-      if (animFrameRef.current) return;
+    const el = lockupRef.current;
+    if (!el) return;
 
-      animFrameRef.current = requestAnimationFrame(() => {
-        if (lockupRef.current) {
-          const x = (e.clientX / window.innerWidth - 0.5) * 14;
-          const y = (e.clientY / window.innerHeight - 0.5) * -14;
-          lockupRef.current.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
-        }
-        animFrameRef.current = null;
-      });
-    };
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = null;
 
-    const handleMouseLeave = () => {
-      if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
-        animFrameRef.current = null;
-      }
-      if (lockupRef.current) {
-        lockupRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    const tick = () => {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      el.style.transform = `perspective(960px) rotateX(${(-curY * 6).toFixed(2)}deg) rotateY(${(curX * 6).toFixed(2)}deg)`;
+
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
+    const schedule = () => {
+      if (rafId === null) rafId = requestAnimationFrame(tick);
+    };
+
+    const handleMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      targetX = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(rect.width * 0.5, 140)));
+      targetY = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(rect.height * 0.5, 110)));
+      schedule();
+    };
+
+    const handleLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      schedule();
+    };
+
+    el.addEventListener("pointermove", handleMove, { passive: true });
+    el.addEventListener("pointerleave", handleLeave);
+    el.addEventListener("pointercancel", handleLeave);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
-      }
+      el.removeEventListener("pointermove", handleMove);
+      el.removeEventListener("pointerleave", handleLeave);
+      el.removeEventListener("pointercancel", handleLeave);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -123,8 +132,14 @@ export default function NotFound({ onNavigate }) {
 
         {/* REFINED EDITORIAL METADATA & HEADLINE */}
         <div className="notfound-copy-block">
-          <div className="notfound-meta-eyebrow">PAGE NOT FOUND</div>
-          <h1 className="notfound-clean-title">Lost somewhere?</h1>
+          <div className="notfound-meta-eyebrow">
+            <Snowflake size={12} aria-hidden="true" />
+            <span>ERROR 404</span>
+          </div>
+          <h1 className="notfound-clean-title">Lost in the Winter?</h1>
+          <p className="notfound-subtitle">
+            The page you&apos;re looking for may have moved, been removed, or never existed.
+          </p>
         </div>
 
         {/* TWO FUNCTIONAL ACTION BUTTONS */}

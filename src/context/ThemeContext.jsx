@@ -7,45 +7,82 @@ const ThemeContext = createContext({
   setTheme: () => { },
 });
 
+function readStoredTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    return saved === "light" || saved === "dark" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredTheme(theme) {
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+function getSystemTheme() {
+  try {
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     if (typeof window === "undefined") return "dark";
     const existingAttr = document.documentElement.getAttribute("data-theme");
     if (existingAttr === "light" || existingAttr === "dark") return existingAttr;
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return readStoredTheme() || getSystemTheme();
   });
 
-  const setTheme = (newTheme) => {
+  const applyTheme = (newTheme, persist = true) => {
     const validTheme = newTheme === "light" ? "light" : "dark";
     setThemeState(validTheme);
     if (typeof window !== "undefined") {
       document.documentElement.setAttribute("data-theme", validTheme);
-      localStorage.setItem("theme", validTheme);
+      if (persist) {
+        writeStoredTheme(validTheme);
+      }
       window.dispatchEvent(new CustomEvent("theme-change", { detail: validTheme }));
     }
   };
 
+  const setTheme = (newTheme) => applyTheme(newTheme, true);
+
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    applyTheme(theme === "dark" ? "light" : "dark", true);
   };
 
-  // Sync data-theme on mount & handle OS theme changes when no manual override
+  // Sync data-theme on mount & follow OS theme changes only when no manual override exists
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
     const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
     const handleSystemChange = (e) => {
-      const saved = localStorage.getItem("theme");
-      if (!saved) {
-        setTheme(e.matches ? "light" : "dark");
+      if (!readStoredTheme()) {
+        applyTheme(e.matches ? "light" : "dark", false);
       }
     };
 
-    mediaQuery.addEventListener("change", handleSystemChange);
-    return () => mediaQuery.removeEventListener("change", handleSystemChange);
-  }, [theme]);
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", handleSystemChange);
+      return () => mediaQuery.removeEventListener("change", handleSystemChange);
+    }
+    if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(handleSystemChange);
+      return () => mediaQuery.removeListener(handleSystemChange);
+    }
+  }, []);
 
   const value = {
     theme,

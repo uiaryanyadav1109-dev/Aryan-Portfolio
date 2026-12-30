@@ -101,10 +101,10 @@ function Hero({ introPhase = "done" }) {
       const cy = rect.top + rect.height / 2;
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
-      const nx = Math.max(-1, Math.min(1, dx / Math.max(window.innerWidth * 0.42, 260)));
-      const ny = Math.max(-1, Math.min(1, dy / Math.max(window.innerHeight * 0.42, 240)));
+      const nx = Math.max(-1, Math.min(1, dx / Math.max(rect.width * 0.5, 140)));
+      const ny = Math.max(-1, Math.min(1, dy / Math.max(rect.height * 0.5, 160)));
       const dist = Math.hypot(dx, dy);
-      targetProx = Math.max(0, Math.min(1, 1 - dist / 340));
+      targetProx = Math.max(0, Math.min(1, 1 - dist / 260));
       targetX = nx;
       targetY = ny;
       scheduleTick();
@@ -123,14 +123,16 @@ function Hero({ introPhase = "done" }) {
       scheduleTick();
     };
 
-    window.addEventListener("pointermove", handleMove, { passive: true });
+    stage.addEventListener("pointermove", handleMove, { passive: true });
+    stage.addEventListener("pointerleave", handleLeave);
+    stage.addEventListener("pointercancel", handleLeave);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    document.addEventListener("mouseleave", handleLeave);
 
     return () => {
-      window.removeEventListener("pointermove", handleMove);
+      stage.removeEventListener("pointermove", handleMove);
+      stage.removeEventListener("pointerleave", handleLeave);
+      stage.removeEventListener("pointercancel", handleLeave);
       window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("mouseleave", handleLeave);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);

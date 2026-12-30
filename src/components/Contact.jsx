@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Mail,
   Copy,
@@ -26,14 +26,54 @@ function Contact() {
   const [feedback, setFeedback] = useState({ type: null, message: "" });
   const [sending, setSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef(null);
 
   const directEmail = PROFILE_LINKS.email;
 
-  const handleCopyEmail = (e) => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async (e) => {
     e.preventDefault();
-    navigator.clipboard.writeText(directEmail);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2400);
+    let copied = false;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(directEmail);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied && typeof document !== "undefined") {
+      try {
+        const el = document.createElement("textarea");
+        el.value = directEmail;
+        el.setAttribute("readonly", "");
+        el.style.position = "absolute";
+        el.style.left = "-9999px";
+        document.body.appendChild(el);
+        el.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(el);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedEmail(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2400);
+    } else {
+      setFeedback({
+        type: "error",
+        message: `Clipboard access was blocked. You can email ${directEmail} directly.`,
+      });
+    }
   };
 
   const handleChange = (e) => {
@@ -46,6 +86,7 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     setSending(true);
     setFeedback({ type: null, message: "" });
 

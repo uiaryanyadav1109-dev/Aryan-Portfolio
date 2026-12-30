@@ -126,6 +126,16 @@ function recordSubmissionTimestamp() {
   }
 }
 
+async function fetchWithTimeout(url, options, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 /**
  * Submits the contact form through the best available channel
  * @param {Object} formData - Form input object { name, email, message, botcheck }
@@ -164,14 +174,18 @@ export async function submitContactForm(formData) {
   // 3. Strategy A: Custom Backend API (HTTPS or localhost only)
   if (isSafeEndpointUrl(customApiUrl)) {
     try {
-      const response = await fetch(customApiUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      const response = await fetchWithTimeout(
+        customApiUrl,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ name, email, message }),
         },
-        body: JSON.stringify({ name, email, message }),
-      });
+        10000
+      );
 
       if (!response.ok) {
         throw new Error(`Server returned HTTP ${response.status}`);
@@ -192,27 +206,26 @@ export async function submitContactForm(formData) {
   // 4. Strategy B: Web3Forms (zero backend, directly delivers to your email)
   if (web3FormsKey) {
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
-
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      const response = await fetchWithTimeout(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name,
+            email,
+            message,
+            subject: `New Portfolio Message from ${name}`,
+            from_name: "Aryan Yadav Portfolio",
+          }),
         },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          name,
-          email,
-          message,
-          subject: `New Portfolio Message from ${name}`,
-          from_name: "Aryan Yadav Portfolio",
-        }),
-        signal: controller.signal,
-      });
+        10000
+      );
 
-      clearTimeout(timeoutId);
       const data = await response.json();
 
       if (response.ok && data.success) {
@@ -234,20 +247,19 @@ export async function submitContactForm(formData) {
   // 5. Strategy C: Formspree (HTTPS only)
   if (isSafeEndpointUrl(formspreeEndpoint)) {
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-      const response = await fetch(formspreeEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      const response = await fetchWithTimeout(
+        formspreeEndpoint,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ name, email, message }),
         },
-        body: JSON.stringify({ name, email, message }),
-        signal: controller.signal,
-      });
+        10000
+      );
 
-      clearTimeout(timeoutId);
       if (response.ok) {
         recordSubmissionTimestamp();
         return {
@@ -267,10 +279,7 @@ export async function submitContactForm(formData) {
     import.meta.env.VITE_CONTACT_EMAIL || "uiaryanyadav1109@gmail.com";
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
       {
         method: "POST",
@@ -286,18 +295,15 @@ export async function submitContactForm(formData) {
           _template: "table",
           _captcha: "false",
         }),
-        signal: controller.signal,
-      }
+      },
+      12000
     );
 
-    clearTimeout(timeoutId);
     const data = await response.json();
 
     if (
       response.ok &&
-      (data.success === "true" ||
-        data.success === true ||
-        data.message)
+      (data.success === "true" || data.success === true)
     ) {
       recordSubmissionTimestamp();
 

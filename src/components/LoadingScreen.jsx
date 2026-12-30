@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Snowflake } from "lucide-react";
 import { AYMonogram } from "./BrandLogo";
 
-const IDENTITY_LINE = "AI/ML Enthusiast · Full-Stack Developer";
+const IDENTITY_LINE = "Full-Stack & Applied AI Developer";
 
 /**
  * ARYAN YADAV — SYNCHRONIZED LOADING SCREEN
@@ -211,6 +211,12 @@ function LoadingScreen({ onStartTravel, onComplete }) {
     };
   }, []);
 
+  const basePrefix =
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/aryan-portfolio")
+      ? "/aryan-portfolio"
+      : "";
+
   return (
     <div
       className={`loading-screen-viewport ${isTraveling ? "is-traveling" : ""}`}
@@ -218,7 +224,14 @@ function LoadingScreen({ onStartTravel, onComplete }) {
       aria-live="polite"
       aria-label={`Loading Aryan Yadav portfolio: ${progress}%`}
     >
-      <div className="loading-backdrop-layer" aria-hidden="true" />
+      <div className="loading-backdrop-layer" aria-hidden="true">
+        <div
+          className="loading-winter-forest"
+          style={{ backgroundImage: `url("${basePrefix}/images/winter-forest.jpg")` }}
+        />
+        <div className="loading-winter-aurora" />
+        <div className="loading-winter-scrim" />
+      </div>
 
       <div className="loading-center-stage">
         <div ref={logoStageRef} className="loading-logo-stage" aria-hidden="true">

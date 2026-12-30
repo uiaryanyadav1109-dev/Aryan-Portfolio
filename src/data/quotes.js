@@ -1,12 +1,3 @@
-export const QUOTE_CATEGORIES = [
-  "All",
-  "Scholars & Philosophers",
-  "Poets & Authors",
-  "Scientists & Inventors",
-  "Leaders & Freedom Fighters",
-  "Innovators & Creators",
-];
-
 /**
  * Curated, locally available collection of verified quotations.
  * All attributions include historical/publication context and reference links.

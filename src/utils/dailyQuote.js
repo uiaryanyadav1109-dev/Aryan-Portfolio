@@ -81,27 +81,6 @@ export function getDailyQuoteIndex(date = new Date()) {
   return getDailyQuoteIndexForKey(getKolkataDateKey(date));
 }
 
-export function getRecentDailyQuotes(days = 7, referenceDate = new Date()) {
-  const todayKey = getKolkataDateKey(referenceDate);
-  const seen = new Set();
-  const list = [];
-
-  for (let i = 0; i < days; i++) {
-    const dateKey = shiftKolkataDateKey(todayKey, -i);
-    if (seen.has(dateKey)) continue;
-    seen.add(dateKey);
-
-    const idx = getDailyQuoteIndexForKey(dateKey);
-    list.push({
-      dateKey,
-      displayDate: formatKolkataDisplayDateFromKey(dateKey),
-      isToday: i === 0,
-      quote: quotes[idx],
-    });
-  }
-  return list;
-}
-
 /**
  * Returns milliseconds until the next midnight in Asia/Kolkata (UTC+05:30),
  * plus a 2-second buffer to avoid boundary race conditions.

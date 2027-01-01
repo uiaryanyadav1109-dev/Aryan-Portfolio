@@ -362,17 +362,13 @@ pre {
 
 .header-container {
   pointer-events: auto;
-  max-width: var(--container-max);
-  min-height: 54px;
   max-width: min(1360px, calc(100vw - 32px));
   min-height: 52px;
   margin: 0 auto;
-  padding: 7px 14px 7px 18px;
   padding: 6px 14px 6px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
   gap: 12px;
   border-radius: 14px;
   background: rgba(14, 14, 14, 0.56);
@@ -482,7 +478,6 @@ pre {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 4px;
   gap: 2px;
   list-style: none;
 }
@@ -490,16 +485,12 @@ pre {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   gap: 5px;
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.03em;
   font-size: 0.72rem;
   letter-spacing: 0.02em;
   color: var(--text-secondary);
-  padding: 7px 10px;
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
@@ -11104,14 +11095,12 @@ textarea:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
   padding: 0.2rem 0.58rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface-hover);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
   font-size: 0.68rem;
 }
 
@@ -14620,7 +14609,115 @@ select:focus-visible {
   .toolkit-skill-pill:hover,
   .journey-card:hover,
   .leetcode-stat-card:hover,
-  .social-reach-card:hover {
+  .social-reach-card:hover,
+  .navbar-theme-btn:hover svg {
     transform: none !important;
   }
+}
+
+/* ===================================================================
+   SHARED INTERACTION TOKENS & STATE PATTERNS
+   =================================================================== */
+
+:root {
+  --interaction-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --interaction-duration: 180ms;
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-lime);
+  --hover-glow-winter: 0 8px 24px rgba(121, 215, 232, 0.16);
+  --grad-hover-glacier: linear-gradient(
+    135deg,
+    rgba(141, 189, 211, 0.22) 0%,
+    rgba(121, 215, 232, 0.20) 55%,
+    rgba(183, 188, 235, 0.18) 100%
+  );
+}
+
+[data-theme="light"] {
+  --hover-glow-winter: 0 8px 22px rgba(40, 125, 152, 0.14);
+  --grad-hover-glacier: linear-gradient(
+    135deg,
+    rgba(141, 189, 211, 0.26) 0%,
+    rgba(121, 215, 232, 0.24) 55%,
+    rgba(183, 188, 235, 0.22) 100%
+  );
+}
+
+/* Theme Toggle Icon Micro-Animation */
+.navbar-theme-btn svg {
+  transition: transform 220ms var(--interaction-ease);
+}
+
+.navbar-theme-btn:hover svg {
+  transform: rotate(16deg) scale(1.08);
+}
+
+/* Glacier-to-Cyan Hover Gradient for Secondary & Expandable Buttons */
+.btn-outline:hover,
+.btn-lime-outline:hover,
+.project-action-link.secondary:hover,
+.experience-expand-btn:hover,
+.journey-expand-btn:hover,
+.journey-ctrl-btn:hover:not(:disabled) {
+  background: var(--grad-hover-glacier);
+  border-color: var(--accent-lime-border);
+  box-shadow: var(--hover-glow-winter);
+}
+
+/* Unified Accessible Keyboard Focus Rings */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.filter-pill-btn:focus-visible,
+.journey-filter-btn:focus-visible,
+.year-tab-btn:focus-visible,
+.navbar-theme-btn:focus-visible,
+.navbar-snow-btn:focus-visible,
+.experience-expand-btn:focus-visible,
+.journey-expand-btn:focus-visible,
+.project-action-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Reusable State Patterns: Disabled, Loading, Selected, Success, Error */
+.btn:disabled,
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.is-loading {
+  opacity: 0.78;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.is-selected,
+[aria-selected="true"].filter-pill-btn,
+[aria-pressed="true"].journey-filter-btn {
+  border-color: var(--accent-lime-border);
+}
+
+.is-success {
+  border-color: var(--accent-teal-border);
+  color: var(--accent-teal);
+}
+
+.is-error {
+  border-color: rgba(185, 28, 28, 0.42);
+}
+
+/* Non-Blocking Scroll Reveal Safety (Content remains visible without layout shift) */
+.section.reveal-ready {
+  opacity: 0.94;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 360ms var(--interaction-ease),
+    transform 360ms var(--interaction-ease);
+}
+
+.section.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }

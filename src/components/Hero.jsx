@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, FileText, Snowflake } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiFastapi, SiJavascript, SiLeetcode, SiPython, SiReact } from "react-icons/si";
+import { SiLeetcode } from "react-icons/si";
 import { useMagnetic } from "../utils/useMagnetic";
 import SplitRevealText from "./SplitRevealText";
 
@@ -258,41 +258,7 @@ function Hero({ introPhase = "done" }) {
             <div className="hero-portrait-ambient" aria-hidden="true" />
             <div className="hero-portrait-depth-ring" aria-hidden="true" />
 
-            {/* Floating Verified Stack Badges at Varying 3D Depths */}
-            <div
-              className="hero-tech-float-badge pos-tl"
-              title="Python"
-              aria-hidden="true"
-            >
-              <SiPython size={16} />
-            </div>
-            <div
-              className="hero-tech-float-badge pos-tr"
-              title="FastAPI"
-              aria-hidden="true"
-            >
-              <SiFastapi size={15} />
-            </div>
-            <div
-              className="hero-tech-float-badge pos-bl"
-              title="React"
-              aria-hidden="true"
-            >
-              <SiReact size={16} />
-            </div>
-            <div
-              className="hero-tech-float-badge pos-br"
-              title="JavaScript"
-              aria-hidden="true"
-            >
-              <SiJavascript size={15} />
-            </div>
-
             <div className="hero-portrait-card">
-              <div className="hero-portrait-frost-emblem" aria-hidden="true">
-                <Snowflake size={13} />
-              </div>
-
               <div className={`hero-portrait-frame ${portraitLoaded ? "is-loaded" : ""}`}>
                 <img
                   src={portraitPath}
@@ -306,12 +272,6 @@ function Hero({ introPhase = "done" }) {
                   onLoad={() => setPortraitLoaded(true)}
                 />
                 <div className="hero-portrait-specular" aria-hidden="true" />
-                <div className="hero-portrait-frost-specks" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
               </div>
 
               <div className="hero-portrait-caption">

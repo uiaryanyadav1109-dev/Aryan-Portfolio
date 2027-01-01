@@ -14454,6 +14454,51 @@ select:focus-visible {
   gap: 6px;
 }
 
+/* Journey Timeline Expanded Category & Status Badges */
+.journey-cat-badge.cat-growth {
+  border-color: var(--accent-teal-border);
+  color: var(--accent-teal);
+}
+
+.journey-status-chip.status-shortlisted {
+  border-color: var(--accent-amber-border);
+  background: var(--accent-amber-muted);
+  color: var(--accent-amber);
+}
+
+.journey-status-chip.status-participated,
+.journey-status-chip.status-contributed,
+.journey-status-chip.status-live {
+  border-color: var(--accent-lime-border);
+  background: var(--accent-lime-muted);
+  color: var(--accent-lime);
+}
+
+.journey-status-chip.status-organized {
+  border-color: var(--accent-indigo-border);
+  background: var(--accent-indigo-muted);
+  color: var(--accent-indigo);
+}
+
+.journey-status-chip.status-in-development {
+  border-color: var(--accent-amber-border);
+  background: var(--accent-amber-muted);
+  color: var(--accent-amber);
+}
+
+.journey-status-chip.status-completed,
+.journey-status-chip.status-ongoing {
+  border-color: var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .journey-status-chip.status-completed,
+[data-theme="light"] .journey-status-chip.status-ongoing {
+  background: rgba(234, 241, 247, 0.85);
+  color: #334B60;
+}
+
 .notfound-subtitle {
   margin-top: 10px;
   max-width: 440px;

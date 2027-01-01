@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Award,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -7,7 +8,10 @@ import {
   Code2,
   Compass,
   ExternalLink,
+  GitPullRequest,
   GraduationCap,
+  Sparkles,
+  Trophy,
 } from "lucide-react";
 import { JOURNEY_CATEGORIES, journeyMilestones } from "../data/journey";
 import SplitRevealText from "./SplitRevealText";
@@ -18,6 +22,18 @@ function CategoryIcon({ category, size = 13 }) {
   }
   if (category === "projects") {
     return <Code2 size={size} aria-hidden="true" />;
+  }
+  if (category === "opensource") {
+    return <GitPullRequest size={size} aria-hidden="true" />;
+  }
+  if (category === "hackathons") {
+    return <Trophy size={size} aria-hidden="true" />;
+  }
+  if (category === "certifications") {
+    return <Award size={size} aria-hidden="true" />;
+  }
+  if (category === "growth") {
+    return <Sparkles size={size} aria-hidden="true" />;
   }
   return <Compass size={size} aria-hidden="true" />;
 }
@@ -36,14 +52,17 @@ export default function JourneyTimeline() {
     return journeyMilestones.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
-  const categoryCounts = useMemo(
-    () => ({
-      all: journeyMilestones.length,
-      education: journeyMilestones.filter((m) => m.category === "education").length,
-      projects: journeyMilestones.filter((m) => m.category === "projects").length,
-    }),
-    []
-  );
+  const categoryCounts = useMemo(() => {
+    const counts = { all: journeyMilestones.length };
+    JOURNEY_CATEGORIES.forEach((cat) => {
+      if (cat.id !== "all") {
+        counts[cat.id] = journeyMilestones.filter(
+          (m) => m.category === cat.id
+        ).length;
+      }
+    });
+    return counts;
+  }, []);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -249,9 +268,13 @@ export default function JourneyTimeline() {
                           <CategoryIcon category={item.category} size={12} />
                           <span>{item.categoryLabel}</span>
                         </span>
-                        {item.status === "In Development" && (
-                          <span className="journey-status-chip is-dev">
-                            In Development
+                        {item.status && (
+                          <span
+                            className={`journey-status-chip status-${item.status
+                              .toLowerCase()
+                              .replace(/\s+/g, "-")}`}
+                          >
+                            {item.status}
                           </span>
                         )}
                       </div>

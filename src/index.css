@@ -14480,3 +14480,147 @@ select:focus-visible {
 [data-theme="light"] .notfound-meta-eyebrow {
   color: #176B88;
 }
+
+/* ===================================================================
+   UNIFIED INTERACTION & COMPACT CONTROL POLISH (WINTER EDITION)
+   =================================================================== */
+
+/* Consistent tactile press & focus feedback across interactive controls */
+.btn:active:not(:disabled),
+.filter-pill-btn:active,
+.journey-filter-btn:active,
+.year-tab-btn:active,
+.journey-ctrl-btn:active:not(:disabled),
+.experience-expand-btn:active,
+.journey-expand-btn:active,
+.project-action-link:active,
+.navbar-theme-btn:active,
+.navbar-snow-btn:active,
+.mobile-nav-toggle:active,
+.winter-play-btn:active,
+.winter-icon-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Compact pill & tab controls */
+.filter-pill-btn,
+.journey-filter-btn,
+.year-tab-btn {
+  min-height: 34px;
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 140ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.filter-pill-btn:hover,
+.journey-filter-btn:hover,
+.year-tab-btn:hover {
+  border-color: var(--accent-lime-border);
+  transform: translateY(-1px);
+}
+
+.filter-pill-btn.is-active,
+.journey-filter-btn.is-active,
+.year-tab-btn.active {
+  background: linear-gradient(
+    135deg,
+    rgba(121, 215, 232, 0.18) 0%,
+    rgba(183, 188, 235, 0.14) 100%
+  );
+  border-color: rgba(121, 215, 232, 0.55);
+  box-shadow: 0 2px 10px rgba(121, 215, 232, 0.14);
+}
+
+[data-theme="light"] .filter-pill-btn.is-active,
+[data-theme="light"] .journey-filter-btn.is-active,
+[data-theme="light"] .year-tab-btn.active {
+  background: linear-gradient(
+    135deg,
+    rgba(141, 189, 211, 0.24) 0%,
+    rgba(183, 188, 235, 0.20) 100%
+  );
+  border-color: #287D98;
+  color: #176B88;
+  box-shadow: 0 2px 10px rgba(40, 125, 152, 0.12);
+}
+
+/* Frosted winter technology tags & skill chips */
+.tech-tag,
+.toolkit-skill-pill,
+.cert-skill-chip {
+  transition:
+    border-color 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 160ms var(--ease-out-expo);
+}
+
+.tech-tag:hover,
+.toolkit-skill-pill:hover,
+.cert-skill-chip:hover {
+  border-color: var(--accent-lime-border);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .tech-tag:hover,
+[data-theme="light"] .toolkit-skill-pill:hover,
+[data-theme="light"] .cert-skill-chip:hover {
+  background: rgba(234, 241, 247, 0.96);
+  border-color: #287D98;
+  color: #176B88;
+}
+
+/* Unified subtle elevation across interactive cards */
+.journey-card,
+.leetcode-stat-card,
+.social-reach-card,
+.direct-email-card,
+.contact-specs-card {
+  transition:
+    transform 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo);
+}
+
+.journey-card:hover,
+.leetcode-stat-card:hover,
+.social-reach-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--surface-glass-border-hover);
+}
+
+/* Consistent navbar icon button sizing & hover */
+.navbar-theme-btn,
+.navbar-snow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo),
+    transform 140ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled),
+  .filter-pill-btn:active,
+  .journey-filter-btn:active,
+  .year-tab-btn:active,
+  .filter-pill-btn:hover,
+  .journey-filter-btn:hover,
+  .year-tab-btn:hover,
+  .tech-tag:hover,
+  .toolkit-skill-pill:hover,
+  .journey-card:hover,
+  .leetcode-stat-card:hover,
+  .social-reach-card:hover {
+    transform: none !important;
+  }
+}
